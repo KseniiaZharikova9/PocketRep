@@ -56,7 +56,7 @@ struct YearsOfTraining {
     private var strength: InventedStrength
     private var random: RepeatableRandom
 
-    init(_ person: InventedPerson, answers: Answers, seed: UInt64, calendar: Calendar) throws {
+    init(_ person: InventedPerson, answers: Answers, seed: UInt64, calendar: Calendar) async throws {
         self.person = person
         self.answers = answers
         self.calendar = calendar
@@ -66,7 +66,8 @@ struct YearsOfTraining {
         editor = TrainingPlanEditor(rules: rules)
         advisor = NewBlockAdvisor(rules: rules, editor: editor, dayCounter: CalendarDays(calendar: calendar))
         validator = PlanValidator(rules: rules)
-        plan = TrainingPlan(profile: person.profile, schedule: try TrainingPlanBuilder(rules: rules).makeSchedule(for: person.profile))
+        plan = TrainingPlan(
+            profile: person.profile, schedule: try await TrainingPlanBuilder.withModel(rules).makeSchedule(for: person.profile))
         strength = InventedStrength(person)
         random = RepeatableRandom(seed: seed)
     }

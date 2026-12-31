@@ -10,8 +10,8 @@ struct AppDependencies {
     let workoutBuilder: NextWorkoutBuilder
     let editor: any TrainingPlanEditing
     let advisor: any NewBlockAdvising
-    /// Orders the choices of a swap once its file is read.
-    let ranking: ExerciseRankingAdapter
+    /// Chooses the exercises of a new plan and orders the choices of a swap.
+    let movementModel: any MovementScoring
     let ruleBook: TrainingRuleBook?
     let startingWeights: StartingWeightTable?
     let restAlerts: any RestNotifying
@@ -30,25 +30,34 @@ struct AppDependencies {
         let rules = TrainingRules(
             catalog: catalog, starting: StartingWeightAdvisor(rules: startingWeightRules(logger), table: weights),
             numbers: ruleNumbers(book, logger), scheme: setScheme(logger), walks: walkRules(logger), progress: progressRules(logger))
-        let ranking = ExerciseRankingAdapter(logger: logger)
-        let editor = TrainingPlanEditor(rules: rules, ranking: ranking)
+        let model = MovementModelAdapter(logger: logger)
+        let editor = TrainingPlanEditor(rules: rules, ranking: ModelExerciseRanking(catalog: catalog, scoring: model))
         return AppDependencies(
             catalog: catalog,
-            generator: ValidatedPlanGenerator(
-                base: RulesPlanGenerator(planBuilder: TrainingPlanBuilder(rules: rules)),
-                validator: PlanValidator(rules: rules)
-            ),
+            generator: planGenerator(rules, model, logger),
             openStore: openStore,
             workoutBuilder: NextWorkoutBuilder(rules: rules, predictor: PersonalAbilityAdapter()),
             editor: editor,
             advisor: NewBlockAdvisor(rules: rules, editor: editor),
-            ranking: ranking,
+            movementModel: model,
             ruleBook: book,
             startingWeights: weights,
             restAlerts: RestNotificationService(language: language, logger: logger),
             language: language,
             logger: logger
         )
+    }
+
+    /// The model chooses the exercises of a new plan. Without it, or when its plan does not pass the check, the rules make the plan alone.
+    private static func planGenerator(_ rules: TrainingRules, _ model: any MovementScoring, _ logger: Logger) -> any PlanGenerating {
+        let validator = PlanValidator(rules: rules)
+        let chooser = ModelExerciseChooser(selector: rules.selector, scoring: model)
+        return PlanGeneratorWithFallback(
+            preferred: ValidatedPlanGenerator(
+                base: ModelPlanGenerator(planBuilder: TrainingPlanBuilder(rules: rules, chooser: chooser), scoring: model),
+                validator: validator),
+            fallback: ValidatedPlanGenerator(base: RulesPlanGenerator(planBuilder: TrainingPlanBuilder(rules: rules)), validator: validator)
+        ) { logger.error("Plan of the model: \(String(describing: $0), privacy: .public)") }
     }
 
     /// An empty catalog makes every new plan fail with a message instead of a crash.

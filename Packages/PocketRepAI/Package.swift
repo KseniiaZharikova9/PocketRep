@@ -6,13 +6,13 @@ let package = Package(
     platforms: [.iOS(.v26), .macOS(.v26)],
     products: [
         .library(name: "PersonalAbility", targets: ["PersonalAbility"]),
-        .library(name: "MovementRanking", targets: ["MovementRanking"]),
+        .library(name: "MovementChoice", targets: ["MovementChoice"]),
     ],
     targets: [
         .target(name: "PersonalAbility"),
-        .target(name: "MovementRanking", resources: [.process("Resources")]),
+        .target(name: "MovementChoice", resources: [.process("Resources")]),
         .testTarget(name: "PersonalAbilityTests", dependencies: ["PersonalAbility"]),
-        .testTarget(name: "MovementRankingTests", dependencies: ["MovementRanking"], resources: [.process("Resources")]),
+        .testTarget(name: "MovementChoiceTests", dependencies: ["MovementChoice"], resources: [.process("Resources")]),
     ],
     swiftLanguageModes: [.v6]
 )

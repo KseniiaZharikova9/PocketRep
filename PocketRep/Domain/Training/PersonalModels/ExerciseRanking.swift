@@ -1,4 +1,4 @@
-/// Puts the choices of a swap in an order. It never adds one, and plans do not use it.
+/// Puts the choices of a swap in an order. It never adds one.
 protocol ExerciseRanking: Sendable {
     /// - Parameters:
     ///   - workout: all exercises of the same day.

@@ -5213,13 +5213,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The rules build your program and choose every weight. A small model on this iPhone only compares its forecast with your results, and nothing leaves the phone."
+            "value" : "Fixed rules choose every weight. A small model on this iPhone only compares its forecast with your results, and nothing leaves the phone."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Программу и все веса выбирают правила. Маленькая модель на этом iPhone только сравнивает свой прогноз с вашими результатами, и всё остаётся на телефоне."
+            "value" : "Все веса выбирают правила. Маленькая модель на этом iPhone только сравнивает свой прогноз с вашими результатами, и всё остаётся на телефоне."
           }
         }
       }
@@ -6909,20 +6909,20 @@
         }
       }
     },
-    "sources.swapOrder" : {
+    "sources.exerciseChoice" : {
       "comment" : "Used in the app as: sources.swapOrder",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Swap suggestions: a small model trained on 814 strength programmes described in open-access articles from PubMed Central. The authors of these articles have not reviewed or endorsed the app."
+            "value" : "A small model on this iPhone picks the exercises of a new plan, and fixed rules check them. It also puts swap suggestions in order. It was trained on 1,219 strength programmes from open-access articles. Being close to these programmes does not prove better results. No coach has reviewed the model, and the authors of the articles have not endorsed the app."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подсказки при замене: небольшая модель, обученная на 814 силовых программах из открытых статей PubMed Central. Авторы статей не проверяли и не одобряли приложение."
+            "value" : "Упражнения для нового плана подбирает небольшая модель на этом iPhone, а правила их проверяют. Она же расставляет по порядку варианты замены. Модель обучена на 1219 силовых программах из открытых статей. Сходство с этими программами не доказывает, что результат будет лучше. Тренер модель не проверял, а авторы статей не одобряли приложение."
           }
         }
       }

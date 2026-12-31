@@ -41,9 +41,9 @@ struct FirstWorkoutCases {
     let workoutBuilder: NextWorkoutBuilder
     let planBuilder: TrainingPlanBuilder
 
-    init() throws {
+    init() async throws {
         workoutBuilder = try .test()
-        planBuilder = TrainingPlanBuilder(rules: try .test())
+        planBuilder = await .withModel(try .test())
     }
 
     /// Both sexes, three levels, three ages, and by turns light or heavy, full body or a split.

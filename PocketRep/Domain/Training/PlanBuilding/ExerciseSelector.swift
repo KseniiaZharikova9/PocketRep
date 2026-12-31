@@ -2,7 +2,12 @@
 struct ExerciseSelector: Sendable {
     let catalog: ExerciseCatalog
     let starting: any StartingWeightAdvising
-    var ordering: any ExerciseOrdering = CatalogExerciseOrdering()
+    private let ordering = CatalogExerciseOrdering()
+
+    init(catalog: ExerciseCatalog, starting: any StartingWeightAdvising) {
+        self.catalog = catalog
+        self.starting = starting
+    }
 
     /// - Parameter confirmed: exercises the user said are possible. Protected areas still count.
     func isAllowed(_ exercise: Exercise, for profile: UserProfile, confirmed: Set<Exercise.ID> = []) -> Bool {

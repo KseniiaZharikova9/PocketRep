@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import PocketRep
 
-struct ExerciseRankingAdapterTests {
+struct ModelExerciseRankingTests {
     private let rules: TrainingRules
     private let plain: TrainingPlanEditor
     private let ranked: TrainingPlanEditor
@@ -10,7 +10,7 @@ struct ExerciseRankingAdapterTests {
     init() async throws {
         rules = try .test()
         plain = TrainingPlanEditor(rules: rules)
-        ranked = TrainingPlanEditor(rules: rules, ranking: await ExerciseRankingAdapter.loaded())
+        ranked = TrainingPlanEditor(rules: rules, ranking: try await ModelExerciseRanking.loaded())
     }
 
     private static let areas: [Set<Limitation>] = [
@@ -107,8 +107,8 @@ struct ExerciseRankingAdapterTests {
         #expect(try options("back-squat", hurts: true).allSatisfy { $0.pattern != .squat })
     }
 
-    /// Plans are still made in today's order.
-    @Test func plansDoNotUseTheRanking() throws {
+    /// Changes to a plan stay with the fixed rotation.
+    @Test func changesDoNotUseTheModel() throws {
         for level in Experience.allCases {
             let profile = UserProfile(experience: level)
             let plan = TrainingPlan(profile: profile, schedule: try TrainingPlanBuilder(rules: rules).makeSchedule(for: profile))
@@ -121,8 +121,9 @@ struct ExerciseRankingAdapterTests {
     }
 
     @Test func beforeTheFileIsReadThePresentOrderStays() async throws {
-        let loading = ExerciseRankingAdapter(logger: .test)
-        let profile = UserProfile(), editor = TrainingPlanEditor(rules: rules, ranking: loading)
+        let loading = MovementModelAdapter(logger: .test)
+        let profile = UserProfile(),
+            editor = TrainingPlanEditor(rules: rules, ranking: ModelExerciseRanking(catalog: rules.catalog, scoring: loading))
         let plan = TrainingPlan(profile: profile, schedule: try TrainingPlanBuilder(rules: rules).makeSchedule(for: profile))
         let day = plan.schedule.days[0], id = day.exercises[0].exerciseID
         func ids(_ editor: TrainingPlanEditor) -> [String] {

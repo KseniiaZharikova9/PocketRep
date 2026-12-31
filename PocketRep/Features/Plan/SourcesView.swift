@@ -10,7 +10,7 @@ struct SourcesView: View {
         CardScreen {
             Text(.sourcesNotReviewed).font(Typography.rowTitle).card()
             Note(text: .safetyAskDoctor)
-            Text(.sourcesSwapOrder).font(Typography.rowTitle).card()
+            Text(.sourcesExerciseChoice).font(Typography.rowTitle).card()
             if let setSources {
                 VStack(alignment: .leading, spacing: Spacing.medium) {
                     Text(.sourcesSetsTitle).font(Typography.cardTitle).accessibilityAddTraits(.isHeader)

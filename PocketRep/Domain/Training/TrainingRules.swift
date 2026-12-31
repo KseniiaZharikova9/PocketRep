@@ -14,12 +14,12 @@ struct TrainingRules: Sendable {
 
     init(
         catalog: ExerciseCatalog, starting: any StartingWeightAdvising, numbers: TrainingRuleValues, scheme: SetScheme, walks: WalkRules?,
-        progress: ProgressRules?, ordering: any ExerciseOrdering = CatalogExerciseOrdering()
+        progress: ProgressRules?
     ) {
         self.catalog = catalog
         self.starting = starting
         effort = EffortRules()
-        selector = ExerciseSelector(catalog: catalog, starting: starting, ordering: ordering)
+        selector = ExerciseSelector(catalog: catalog, starting: starting)
         order = ExerciseOrderRules(catalog: catalog, numbers: numbers)
         self.numbers = numbers
         self.scheme = scheme

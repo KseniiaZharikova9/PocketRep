@@ -13,13 +13,20 @@ extension ExerciseCatalog {
 }
 
 extension TrainingRules {
-    static func test(catalog: ExerciseCatalog? = nil, ordering: any ExerciseOrdering = CatalogExerciseOrdering()) throws -> TrainingRules {
+    static func test(catalog: ExerciseCatalog? = nil, starting: (any StartingWeightAdvising)? = nil) throws -> TrainingRules {
         let numbers = try TrainingRuleValues(try JSONFileLoader<TrainingRuleBook>(name: ResourceNames.trainingRules).load())
         return TrainingRules(
             catalog: try catalog ?? .test(),
-            starting: StartingWeightAdvisor(rules: try JSONFileLoader(name: ResourceNames.startingWeightRules).load(), table: try .test()),
+            starting: try starting
+                ?? StartingWeightAdvisor.test(),
             numbers: numbers, scheme: try .test(), walks: try JSONFileLoader(name: ResourceNames.walkRules).load(),
-            progress: try JSONFileLoader(name: ResourceNames.progressRules).load(), ordering: ordering)
+            progress: try JSONFileLoader(name: ResourceNames.progressRules).load())
+    }
+}
+
+extension StartingWeightAdvisor {
+    static func test() throws -> StartingWeightAdvisor {
+        StartingWeightAdvisor(rules: try JSONFileLoader(name: ResourceNames.startingWeightRules).load(), table: try .test())
     }
 }
 
@@ -31,10 +38,24 @@ extension SetScheme {
     static func test() throws -> SetScheme { try JSONFileLoader<SetScheme>(name: ResourceNames.setSchemes).load() }
 }
 
-extension ExerciseRankingAdapter {
-    static func loaded() async -> ExerciseRankingAdapter {
-        let ranking = ExerciseRankingAdapter(logger: .test)
-        await ranking.load()
-        return ranking
+extension MovementModelAdapter {
+    static func loaded() async -> MovementModelAdapter {
+        let model = MovementModelAdapter(logger: .test)
+        await model.load()
+        return model
+    }
+}
+
+extension ModelExerciseRanking {
+    static func loaded() async throws -> ModelExerciseRanking {
+        ModelExerciseRanking(catalog: try .test(), scoring: await MovementModelAdapter.loaded())
+    }
+}
+
+extension TrainingPlanBuilder {
+    /// As a new plan is made in the app.
+    static func withModel(_ rules: TrainingRules) async -> TrainingPlanBuilder {
+        TrainingPlanBuilder(
+            rules: rules, chooser: ModelExerciseChooser(selector: rules.selector, scoring: await MovementModelAdapter.loaded()))
     }
 }

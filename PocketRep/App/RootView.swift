@@ -27,7 +27,7 @@ struct RootView: View {
             }
         }
         .task { await coordinator.start() }
-        .task { await dependencies.ranking.load() }
+        .task { await dependencies.movementModel.load() }
         .alert(Text(.alertTitle), isPresented: hasError, presenting: coordinator.error) { _ in
             Button(.alertDismiss, role: .cancel) {}
         } message: { error in

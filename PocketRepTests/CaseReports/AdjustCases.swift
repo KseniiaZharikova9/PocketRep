@@ -73,7 +73,7 @@ struct AdjustCases {
     init() async throws {
         rules = try .test()
         workoutBuilder = NextWorkoutBuilder(rules: rules, predictor: PersonalAbilityAdapter())
-        editor = TrainingPlanEditor(rules: rules, ranking: await ExerciseRankingAdapter.loaded())
+        editor = TrainingPlanEditor(rules: rules, ranking: try await ModelExerciseRanking.loaded())
     }
 
     private func made() async throws -> [Case] {

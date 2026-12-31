@@ -8,7 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		A1C0AC400000000000000073 /* PersonalAbility in Frameworks */ = {isa = PBXBuildFile; productRef = A1C0AC400000000000000071 /* PersonalAbility */; };
-		A1C0AC400000000000000074 /* MovementRanking in Frameworks */ = {isa = PBXBuildFile; productRef = A1C0AC400000000000000072 /* MovementRanking */; };
+		A1C0AC400000000000000074 /* MovementChoice in Frameworks */ = {isa = PBXBuildFile; productRef = A1C0AC400000000000000072 /* MovementChoice */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -84,7 +84,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1C0AC400000000000000073 /* PersonalAbility in Frameworks */,
-				A1C0AC400000000000000074 /* MovementRanking in Frameworks */,
+				A1C0AC400000000000000074 /* MovementChoice in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -148,7 +148,7 @@
 			name = PocketRep;
 			packageProductDependencies = (
 				A1C0AC400000000000000071 /* PersonalAbility */,
-				A1C0AC400000000000000072 /* MovementRanking */,
+				A1C0AC400000000000000072 /* MovementChoice */,
 			);
 			productName = PocketRep;
 			productReference = A1C0AC400000000000000006 /* PocketRep.app */;
@@ -508,9 +508,9 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = PersonalAbility;
 		};
-		A1C0AC400000000000000072 /* MovementRanking */ = {
+		A1C0AC400000000000000072 /* MovementChoice */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = MovementRanking;
+			productName = MovementChoice;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

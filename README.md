@@ -15,9 +15,9 @@ An iOS 27 strength coach that runs entirely on the device.
 - Shows the history with a chart for each exercise, and the results of each block.
 - English by default, Russian with one tap.
 
-The plan, the weights, the sets and the walks come from **rules**, not from AI. The exact numbers of sets and repetitions are the judgement of this project, based on the sources in the app. Starting weights are conservative estimates, not medical or professional advice.
+A small **model** on the device chooses the exercises of a new plan. It was trained on programmes from open research articles. **Rules** decide what it may choose from and check the result, and they alone set the days, the order, the sets, the weights and the walks. No coach has reviewed the model, and being close to the programmes of studies does not prove better results. The exact numbers of sets and repetitions are the judgement of this project, based on the sources in the app. Starting weights are conservative estimates, not medical or professional advice.
 
-Two small models are in the local package `PocketRepAI`. One only records its forecast beside every result and changes nothing: all weights come from the rules. The other puts the choices for a swap in order, after the same movement. The [README of the package](Packages/PocketRepAI/README.md) says what they do and do not do.
+Two small models are in the local package `PocketRepAI`. One chooses the exercises of a new plan and puts the choices for a swap in order, after the same movement. When it cannot be used, or its plan does not pass the check, the rules make the plan alone. The other only records its forecast beside every result and changes nothing: all weights come from the rules. The [README of the package](Packages/PocketRepAI/README.md) says what they do and do not do.
 
 ![Three screens of the app: Today with the next session, the plan for that day, and the workout with its sets](Docs/Screenshots/screens.png)
 
@@ -113,7 +113,7 @@ PocketRep is a personal portfolio project, not a medical device and not medical 
 - **Exercise animations:** made for this app. The body, its rig and skin weights come from the assets of [MakeHuman](https://static.makehumancommunity.org) and [MPFB](https://static.makehumancommunity.org/mpfb.html), which are CC0; part of them was taken from the copy inside [Anny](https://github.com/naver/anny) by NAVER. The gym machines are generic models without brands. The technique was compared with published guides, but no human trainer has reviewed it.
 - **Starting weights:** one source is the data of "Long-term time-course of strength adaptation to minimal dose resistance training" by James Steele, James Fisher, Jürgen Giessing, Patroklos Androulakis-Korakakis, Milo Wolf, Bram Kroeske and Rob Reuters, with training logs of fit20 International BV ([OSF](https://osf.io/jn6ay/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Changes: only percentiles of first sessions were calculated for this app, and the data itself is not here. The authors have not reviewed or endorsed the app. All sources are in `StartingWeights.json`.
 - **Rules:** the sources are listed in the app under "Sources", and in the JSON files of `Resources/TrainingData`.
-- **The two models:** data and licences are in the [README of the package](Packages/PocketRepAI/README.md).
+- **The two models:** data and licences are in the [README of the package](Packages/PocketRepAI/README.md). The 1,219 articles behind the choice of exercises are credited in [ProgrammeSources.csv](Packages/PocketRepAI/ProgrammeSources.csv).
 
 The raw research data and the training scripts are not in this repository.
 

@@ -1,0 +1,5673 @@
+{
+ "note": "The exercises of each day in the order they were chosen. The app sorts them afterwards with its own order rules.",
+ "cases": [
+  {
+   "sex": "male",
+   "age": 45,
+   "level": "beginner",
+   "split": "fullBody",
+   "days": 2,
+   "limitations": [],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "ab-crunch-machine",
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "lat-pulldown",
+     "leg-press",
+     "seated-leg-curl"
+    ],
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "seated-cable-row",
+     "goblet-squat",
+     "dumbbell-rdl",
+     "dead-bug"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 34,
+   "level": "intermediate",
+   "split": "fullBody",
+   "days": 3,
+   "limitations": [],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "goblet-squat",
+     "dumbbell-rdl",
+     "one-arm-row",
+     "ab-crunch-machine"
+    ],
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "goblet-squat",
+     "lat-pulldown",
+     "side-plank",
+     "seated-leg-curl"
+    ],
+    [
+     "ab-crunch-machine",
+     "dumbbell-rdl",
+     "one-arm-row",
+     "dumbbell-split-squat",
+     "assisted-dip",
+     "dumbbell-lateral-raise"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 45,
+   "level": "advanced",
+   "split": "fullBody",
+   "days": 4,
+   "limitations": [
+    "knee",
+    "lowerBack"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "bench-press",
+     "lat-pulldown",
+     "wall-sit",
+     "side-plank",
+     "hip-abduction-machine"
+    ],
+    [
+     "dumbbell-press",
+     "bench-press",
+     "wall-sit",
+     "one-arm-row",
+     "side-plank",
+     "hip-abduction-machine"
+    ],
+    [
+     "wall-sit",
+     "lat-pulldown",
+     "assisted-dip",
+     "dead-bug",
+     "reverse-pec-deck",
+     "hip-abduction-machine"
+    ],
+    [
+     "wall-sit",
+     "one-arm-row",
+     "dead-bug",
+     "assisted-dip",
+     "reverse-pec-deck",
+     "hip-abduction-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 35,
+   "level": "beginner",
+   "split": "fullBody",
+   "days": 5,
+   "limitations": [
+    "lowerBack"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "lat-pulldown",
+     "leg-press",
+     "seated-leg-curl"
+    ],
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "chest-supported-row",
+     "leg-press",
+     "seated-leg-curl"
+    ],
+    [
+     "lat-pulldown",
+     "goblet-squat",
+     "lateral-raise-machine",
+     "hip-abduction-machine",
+     "incline-chest-press-machine"
+    ],
+    [
+     "chest-supported-row",
+     "goblet-squat",
+     "dead-bug",
+     "hip-abduction-machine",
+     "incline-chest-press-machine"
+    ],
+    [
+     "dumbbell-bench-press",
+     "assisted-pull-up",
+     "seated-leg-curl",
+     "leg-extension",
+     "dead-bug"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 34,
+   "level": "intermediate",
+   "split": "upperLower",
+   "days": 3,
+   "limitations": [
+    "knee",
+    "lowerBack"
+   ],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "lat-pulldown",
+     "one-arm-row",
+     "dumbbell-curl",
+     "pec-deck"
+    ],
+    [
+     "seated-calf-raise",
+     "wall-sit",
+     "side-plank",
+     "hip-abduction-machine",
+     "glute-bridge"
+    ],
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "wall-sit",
+     "lat-pulldown",
+     "side-plank",
+     "hip-abduction-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 18,
+   "level": "advanced",
+   "split": "upperLower",
+   "days": 4,
+   "limitations": [
+    "knee",
+    "lowerBack"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ],
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "lat-pulldown",
+     "dumbbell-press",
+     "bench-press",
+     "one-arm-row",
+     "barbell-curl",
+     "pec-deck"
+    ],
+    [
+     "seated-calf-raise",
+     "wall-sit",
+     "side-plank",
+     "hip-abduction-machine",
+     "glute-bridge"
+    ],
+    [
+     "lat-pulldown",
+     "dumbbell-press",
+     "bench-press",
+     "one-arm-row",
+     "triceps-pushdown",
+     "pec-deck"
+    ],
+    [
+     "seated-calf-raise",
+     "wall-sit",
+     "side-plank",
+     "hip-abduction-machine",
+     "glute-bridge"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 45,
+   "level": "beginner",
+   "split": "upperLower",
+   "days": 5,
+   "limitations": [],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "seated-cable-row",
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "lat-pulldown",
+     "pec-deck"
+    ],
+    [
+     "ab-crunch-machine",
+     "seated-leg-curl",
+     "leg-press",
+     "leg-extension",
+     "hip-thrust-machine"
+    ],
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "seated-cable-row",
+     "leg-press",
+     "seated-leg-curl"
+    ],
+    [
+     "lat-pulldown",
+     "chest-supported-row",
+     "lateral-raise-machine",
+     "incline-chest-press-machine",
+     "pec-deck"
+    ],
+    [
+     "goblet-squat",
+     "hip-thrust-machine",
+     "dead-bug",
+     "lying-leg-curl",
+     "leg-extension"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 59,
+   "level": "intermediate",
+   "split": "fullBody",
+   "days": 2,
+   "limitations": [],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "overhead-press",
+     "bench-press",
+     "lat-pulldown",
+     "back-squat",
+     "ab-crunch-machine",
+     "barbell-rdl"
+    ],
+    [
+     "overhead-press",
+     "bench-press",
+     "back-squat",
+     "barbell-row",
+     "side-plank",
+     "seated-leg-curl"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 60,
+   "level": "advanced",
+   "split": "fullBody",
+   "days": 3,
+   "limitations": [
+    "lowerBack"
+   ],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "one-arm-row",
+     "goblet-squat",
+     "side-plank",
+     "seated-leg-curl"
+    ],
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "lat-pulldown",
+     "goblet-squat",
+     "side-plank",
+     "seated-leg-curl"
+    ],
+    [
+     "one-arm-row",
+     "dead-bug",
+     "assisted-dip",
+     "dumbbell-split-squat",
+     "reverse-pec-deck",
+     "hip-abduction-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 72,
+   "level": "beginner",
+   "split": "fullBody",
+   "days": 4,
+   "limitations": [],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "seated-cable-row",
+     "leg-press",
+     "seated-leg-curl"
+    ],
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "lat-pulldown",
+     "leg-press",
+     "dumbbell-rdl"
+    ],
+    [
+     "ab-crunch-machine",
+     "seated-cable-row",
+     "seated-leg-curl",
+     "goblet-squat",
+     "incline-chest-press-machine"
+    ],
+    [
+     "lat-pulldown",
+     "goblet-squat",
+     "dumbbell-rdl",
+     "dead-bug",
+     "incline-chest-press-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 18,
+   "level": "intermediate",
+   "split": "fullBody",
+   "days": 5,
+   "limitations": [],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "overhead-press",
+     "bench-press",
+     "back-squat",
+     "barbell-rdl",
+     "barbell-row",
+     "ab-crunch-machine"
+    ],
+    [
+     "overhead-press",
+     "bench-press",
+     "back-squat",
+     "lat-pulldown",
+     "side-plank",
+     "seated-leg-curl"
+    ],
+    [
+     "ab-crunch-machine",
+     "barbell-rdl",
+     "barbell-row",
+     "dumbbell-split-squat",
+     "assisted-dip",
+     "dumbbell-lateral-raise"
+    ],
+    [
+     "lat-pulldown",
+     "side-plank",
+     "dumbbell-split-squat",
+     "assisted-dip",
+     "reverse-pec-deck",
+     "seated-leg-curl"
+    ],
+    [
+     "cable-crunch",
+     "one-arm-row",
+     "hip-thrust",
+     "dumbbell-lateral-raise",
+     "incline-dumbbell-press",
+     "leg-press"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 35,
+   "level": "advanced",
+   "split": "upperLower",
+   "days": 3,
+   "limitations": [
+    "knee"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "overhead-press",
+     "lat-pulldown",
+     "bench-press",
+     "barbell-row",
+     "barbell-curl",
+     "assisted-dip"
+    ],
+    [
+     "standing-calf-raise",
+     "wall-sit",
+     "hip-thrust",
+     "ab-crunch-machine",
+     "barbell-rdl"
+    ],
+    [
+     "overhead-press",
+     "bench-press",
+     "lat-pulldown",
+     "wall-sit",
+     "barbell-rdl",
+     "side-plank"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 60,
+   "level": "beginner",
+   "split": "upperLower",
+   "days": 4,
+   "limitations": [
+    "knee"
+   ],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "seated-cable-row",
+     "machine-shoulder-press",
+     "machine-chest-press",
+     "lat-pulldown",
+     "pec-deck"
+    ],
+    [
+     "ab-crunch-machine",
+     "back-extension",
+     "wall-sit",
+     "hip-abduction-machine"
+    ],
+    [
+     "seated-cable-row",
+     "machine-shoulder-press",
+     "machine-chest-press",
+     "lat-pulldown",
+     "pec-deck"
+    ],
+    [
+     "wall-sit",
+     "hip-thrust-machine",
+     "dead-bug",
+     "dumbbell-rdl"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 45,
+   "level": "intermediate",
+   "split": "upperLower",
+   "days": 5,
+   "limitations": [
+    "knee",
+    "lowerBack"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "lat-pulldown",
+     "bench-press",
+     "one-arm-row",
+     "barbell-curl",
+     "assisted-dip"
+    ],
+    [
+     "seated-calf-raise",
+     "wall-sit",
+     "side-plank",
+     "hip-abduction-machine",
+     "glute-bridge"
+    ],
+    [
+     "dumbbell-press",
+     "bench-press",
+     "lat-pulldown",
+     "wall-sit",
+     "side-plank",
+     "hip-abduction-machine"
+    ],
+    [
+     "one-arm-row",
+     "assisted-pull-up",
+     "triceps-pushdown",
+     "dumbbell-lateral-raise",
+     "incline-dumbbell-press",
+     "pec-deck"
+    ],
+    [
+     "seated-calf-raise",
+     "wall-sit",
+     "dead-bug",
+     "hip-abduction-machine",
+     "glute-bridge"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 18,
+   "level": "advanced",
+   "split": "fullBody",
+   "days": 2,
+   "limitations": [
+    "knee"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "overhead-press",
+     "bench-press",
+     "lat-pulldown",
+     "wall-sit",
+     "barbell-rdl",
+     "ab-crunch-machine"
+    ],
+    [
+     "overhead-press",
+     "bench-press",
+     "wall-sit",
+     "barbell-rdl",
+     "barbell-row",
+     "side-plank"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 72,
+   "level": "beginner",
+   "split": "fullBody",
+   "days": 3,
+   "limitations": [
+    "shoulder"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "machine-chest-press",
+     "seated-cable-row",
+     "wall-slide",
+     "leg-press",
+     "seated-leg-curl"
+    ],
+    [
+     "ab-crunch-machine",
+     "machine-chest-press",
+     "seated-cable-row",
+     "leg-press",
+     "dumbbell-rdl"
+    ],
+    [
+     "wall-slide",
+     "chest-supported-row",
+     "machine-chest-press",
+     "goblet-squat",
+     "dead-bug"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 24,
+   "level": "intermediate",
+   "split": "fullBody",
+   "days": 4,
+   "limitations": [
+    "knee"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "overhead-press",
+     "bench-press",
+     "lat-pulldown",
+     "wall-sit",
+     "barbell-rdl",
+     "ab-crunch-machine"
+    ],
+    [
+     "overhead-press",
+     "bench-press",
+     "wall-sit",
+     "barbell-rdl",
+     "barbell-row",
+     "side-plank"
+    ],
+    [
+     "wall-sit",
+     "lat-pulldown",
+     "ab-crunch-machine",
+     "assisted-dip",
+     "hip-thrust",
+     "dumbbell-lateral-raise"
+    ],
+    [
+     "wall-sit",
+     "barbell-row",
+     "assisted-dip",
+     "side-plank",
+     "hip-thrust",
+     "reverse-pec-deck"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 45,
+   "level": "advanced",
+   "split": "fullBody",
+   "days": 5,
+   "limitations": [],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "overhead-press",
+     "bench-press",
+     "lat-pulldown",
+     "back-squat",
+     "ab-crunch-machine",
+     "barbell-rdl"
+    ],
+    [
+     "overhead-press",
+     "bench-press",
+     "back-squat",
+     "barbell-row",
+     "side-plank",
+     "seated-leg-curl"
+    ],
+    [
+     "lat-pulldown",
+     "ab-crunch-machine",
+     "leg-press",
+     "barbell-rdl",
+     "assisted-dip",
+     "reverse-pec-deck"
+    ],
+    [
+     "barbell-row",
+     "dumbbell-split-squat",
+     "assisted-dip",
+     "side-plank",
+     "reverse-pec-deck",
+     "seated-leg-curl"
+    ],
+    [
+     "assisted-pull-up",
+     "cable-crunch",
+     "leg-press",
+     "dumbbell-lateral-raise",
+     "incline-dumbbell-press",
+     "hip-thrust"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 35,
+   "level": "beginner",
+   "split": "upperLower",
+   "days": 3,
+   "limitations": [],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "seated-cable-row",
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "lat-pulldown",
+     "pec-deck"
+    ],
+    [
+     "ab-crunch-machine",
+     "seated-leg-curl",
+     "leg-press",
+     "leg-extension",
+     "hip-thrust-machine"
+    ],
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "seated-cable-row",
+     "goblet-squat",
+     "dead-bug",
+     "seated-leg-curl"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 35,
+   "level": "intermediate",
+   "split": "upperLower",
+   "days": 4,
+   "limitations": [],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ],
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "lat-pulldown",
+     "overhead-press",
+     "bench-press",
+     "barbell-row",
+     "barbell-curl",
+     "assisted-dip"
+    ],
+    [
+     "standing-calf-raise",
+     "back-squat",
+     "ab-crunch-machine",
+     "hip-thrust",
+     "dumbbell-split-squat",
+     "seated-leg-curl"
+    ],
+    [
+     "lat-pulldown",
+     "overhead-press",
+     "bench-press",
+     "barbell-row",
+     "triceps-pushdown",
+     "pec-deck"
+    ],
+    [
+     "standing-calf-raise",
+     "back-squat",
+     "hip-thrust",
+     "dumbbell-split-squat",
+     "side-plank",
+     "seated-leg-curl"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 24,
+   "level": "advanced",
+   "split": "upperLower",
+   "days": 5,
+   "limitations": [],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "lat-pulldown",
+     "overhead-press",
+     "bench-press",
+     "barbell-row",
+     "barbell-curl",
+     "pec-deck"
+    ],
+    [
+     "standing-calf-raise",
+     "back-squat",
+     "barbell-rdl",
+     "ab-crunch-machine",
+     "dumbbell-split-squat",
+     "seated-leg-curl"
+    ],
+    [
+     "overhead-press",
+     "bench-press",
+     "lat-pulldown",
+     "back-squat",
+     "barbell-rdl",
+     "side-plank"
+    ],
+    [
+     "barbell-row",
+     "assisted-pull-up",
+     "dumbbell-lateral-raise",
+     "triceps-pushdown",
+     "incline-dumbbell-press",
+     "pec-deck"
+    ],
+    [
+     "standing-calf-raise",
+     "ab-crunch-machine",
+     "seated-leg-curl",
+     "leg-press",
+     "leg-extension",
+     "hip-thrust"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 72,
+   "level": "beginner",
+   "split": "fullBody",
+   "days": 2,
+   "limitations": [],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "ab-crunch-machine",
+     "machine-chest-press",
+     "seated-cable-row",
+     "machine-shoulder-press",
+     "leg-press",
+     "seated-leg-curl"
+    ],
+    [
+     "machine-shoulder-press",
+     "machine-chest-press",
+     "lat-pulldown",
+     "leg-press",
+     "dead-bug",
+     "dumbbell-rdl"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 45,
+   "level": "intermediate",
+   "split": "fullBody",
+   "days": 3,
+   "limitations": [
+    "shoulder"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "wall-slide",
+     "machine-chest-press",
+     "goblet-squat",
+     "barbell-rdl",
+     "barbell-row",
+     "ab-crunch-machine"
+    ],
+    [
+     "wall-slide",
+     "machine-chest-press",
+     "goblet-squat",
+     "barbell-row",
+     "dead-bug",
+     "seated-leg-curl"
+    ],
+    [
+     "wall-slide",
+     "machine-chest-press",
+     "one-arm-row",
+     "ab-crunch-machine",
+     "barbell-rdl",
+     "leg-press"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 18,
+   "level": "advanced",
+   "split": "fullBody",
+   "days": 4,
+   "limitations": [],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "goblet-squat",
+     "dumbbell-rdl",
+     "one-arm-row",
+     "ab-crunch-machine"
+    ],
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "goblet-squat",
+     "lat-pulldown",
+     "side-plank",
+     "seated-leg-curl"
+    ],
+    [
+     "ab-crunch-machine",
+     "dumbbell-rdl",
+     "one-arm-row",
+     "dumbbell-split-squat",
+     "assisted-dip",
+     "dumbbell-lateral-raise"
+    ],
+    [
+     "lat-pulldown",
+     "side-plank",
+     "dumbbell-split-squat",
+     "assisted-dip",
+     "reverse-pec-deck",
+     "seated-leg-curl"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 60,
+   "level": "beginner",
+   "split": "fullBody",
+   "days": 5,
+   "limitations": [
+    "knee",
+    "lowerBack"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "chest-supported-row",
+     "wall-sit",
+     "hip-abduction-machine"
+    ],
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "lat-pulldown",
+     "wall-sit",
+     "hip-abduction-machine"
+    ],
+    [
+     "chest-supported-row",
+     "wall-sit",
+     "lateral-raise-machine",
+     "incline-chest-press-machine",
+     "hip-abduction-machine"
+    ],
+    [
+     "lat-pulldown",
+     "wall-sit",
+     "dead-bug",
+     "hip-abduction-machine",
+     "incline-chest-press-machine"
+    ],
+    [
+     "dumbbell-bench-press",
+     "one-arm-row",
+     "wall-sit",
+     "dead-bug",
+     "hip-abduction-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 45,
+   "level": "intermediate",
+   "split": "upperLower",
+   "days": 3,
+   "limitations": [
+    "lowerBack"
+   ],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "lat-pulldown",
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "one-arm-row",
+     "dumbbell-curl",
+     "assisted-dip"
+    ],
+    [
+     "seated-calf-raise",
+     "goblet-squat",
+     "dumbbell-split-squat",
+     "side-plank",
+     "seated-leg-curl",
+     "hip-abduction-machine"
+    ],
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "lat-pulldown",
+     "goblet-squat",
+     "side-plank",
+     "seated-leg-curl"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 45,
+   "level": "advanced",
+   "split": "upperLower",
+   "days": 4,
+   "limitations": [],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ],
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "lat-pulldown",
+     "dumbbell-bench-press",
+     "one-arm-row",
+     "dumbbell-curl",
+     "assisted-dip"
+    ],
+    [
+     "standing-calf-raise",
+     "goblet-squat",
+     "hip-thrust-machine",
+     "dumbbell-split-squat",
+     "side-plank",
+     "seated-leg-curl"
+    ],
+    [
+     "dumbbell-press",
+     "lat-pulldown",
+     "dumbbell-bench-press",
+     "one-arm-row",
+     "triceps-pushdown",
+     "pec-deck"
+    ],
+    [
+     "standing-calf-raise",
+     "goblet-squat",
+     "hip-thrust-machine",
+     "dumbbell-split-squat",
+     "ab-crunch-machine",
+     "seated-leg-curl"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 59,
+   "level": "beginner",
+   "split": "upperLower",
+   "days": 5,
+   "limitations": [
+    "lowerBack"
+   ],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "chest-supported-row",
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "lat-pulldown",
+     "pec-deck"
+    ],
+    [
+     "seated-leg-curl",
+     "leg-press",
+     "leg-extension",
+     "hip-abduction-machine",
+     "dead-bug"
+    ],
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "chest-supported-row",
+     "leg-press",
+     "seated-leg-curl"
+    ],
+    [
+     "lat-pulldown",
+     "one-arm-row",
+     "lateral-raise-machine",
+     "incline-chest-press-machine",
+     "pec-deck"
+    ],
+    [
+     "goblet-squat",
+     "leg-extension",
+     "hip-abduction-machine",
+     "seated-leg-curl",
+     "dead-bug"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 72,
+   "level": "intermediate",
+   "split": "fullBody",
+   "days": 2,
+   "limitations": [],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "overhead-press",
+     "bench-press",
+     "lat-pulldown",
+     "ab-crunch-machine",
+     "leg-press",
+     "seated-leg-curl"
+    ],
+    [
+     "overhead-press",
+     "bench-press",
+     "barbell-row",
+     "back-squat",
+     "barbell-rdl",
+     "side-plank"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 45,
+   "level": "advanced",
+   "split": "fullBody",
+   "days": 3,
+   "limitations": [
+    "lowerBack"
+   ],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "lat-pulldown",
+     "goblet-squat",
+     "side-plank",
+     "seated-leg-curl"
+    ],
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "goblet-squat",
+     "one-arm-row",
+     "side-plank",
+     "seated-leg-curl"
+    ],
+    [
+     "lat-pulldown",
+     "dead-bug",
+     "assisted-dip",
+     "dumbbell-split-squat",
+     "reverse-pec-deck",
+     "hip-abduction-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 60,
+   "level": "beginner",
+   "split": "fullBody",
+   "days": 4,
+   "limitations": [],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "seated-cable-row",
+     "leg-press",
+     "seated-leg-curl"
+    ],
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "lat-pulldown",
+     "leg-press",
+     "dumbbell-rdl"
+    ],
+    [
+     "ab-crunch-machine",
+     "seated-cable-row",
+     "seated-leg-curl",
+     "goblet-squat",
+     "incline-chest-press-machine"
+    ],
+    [
+     "lat-pulldown",
+     "goblet-squat",
+     "dumbbell-rdl",
+     "dead-bug",
+     "incline-chest-press-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 18,
+   "level": "intermediate",
+   "split": "fullBody",
+   "days": 5,
+   "limitations": [
+    "shoulder"
+   ],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "wall-slide",
+     "machine-chest-press",
+     "goblet-squat",
+     "dumbbell-rdl",
+     "one-arm-row",
+     "ab-crunch-machine"
+    ],
+    [
+     "wall-slide",
+     "machine-chest-press",
+     "goblet-squat",
+     "one-arm-row",
+     "dead-bug",
+     "seated-leg-curl"
+    ],
+    [
+     "wall-slide",
+     "machine-chest-press",
+     "dumbbell-rdl",
+     "seated-cable-row",
+     "ab-crunch-machine",
+     "leg-press"
+    ],
+    [
+     "wall-slide",
+     "machine-chest-press",
+     "seated-cable-row",
+     "leg-press",
+     "seated-leg-curl",
+     "dead-bug"
+    ],
+    [
+     "wall-slide",
+     "machine-chest-press",
+     "chest-supported-row",
+     "cable-crunch",
+     "dumbbell-split-squat",
+     "hip-thrust-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 18,
+   "level": "advanced",
+   "split": "upperLower",
+   "days": 3,
+   "limitations": [
+    "lowerBack"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "lat-pulldown",
+     "dumbbell-press",
+     "bench-press",
+     "one-arm-row",
+     "barbell-curl",
+     "pec-deck"
+    ],
+    [
+     "seated-calf-raise",
+     "goblet-squat",
+     "dumbbell-split-squat",
+     "side-plank",
+     "seated-leg-curl",
+     "hip-abduction-machine"
+    ],
+    [
+     "dumbbell-press",
+     "bench-press",
+     "lat-pulldown",
+     "goblet-squat",
+     "side-plank",
+     "seated-leg-curl"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 59,
+   "level": "beginner",
+   "split": "upperLower",
+   "days": 4,
+   "limitations": [],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "seated-cable-row",
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "lat-pulldown",
+     "pec-deck"
+    ],
+    [
+     "ab-crunch-machine",
+     "leg-press",
+     "leg-extension",
+     "seated-leg-curl",
+     "dumbbell-rdl"
+    ],
+    [
+     "seated-cable-row",
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "lat-pulldown",
+     "pec-deck"
+    ],
+    [
+     "seated-leg-curl",
+     "leg-press",
+     "leg-extension",
+     "dead-bug",
+     "hip-thrust-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 60,
+   "level": "intermediate",
+   "split": "upperLower",
+   "days": 5,
+   "limitations": [
+    "shoulder"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "barbell-row",
+     "wall-slide",
+     "machine-chest-press",
+     "barbell-curl",
+     "incline-push-up",
+     "one-arm-row"
+    ],
+    [
+     "seated-calf-raise",
+     "goblet-squat",
+     "hip-thrust",
+     "dumbbell-split-squat",
+     "dead-bug",
+     "seated-leg-curl"
+    ],
+    [
+     "wall-slide",
+     "machine-chest-press",
+     "barbell-row",
+     "goblet-squat",
+     "barbell-rdl",
+     "ab-crunch-machine"
+    ],
+    [
+     "one-arm-row",
+     "wall-slide",
+     "machine-chest-press",
+     "triceps-pushdown",
+     "incline-push-up",
+     "seated-cable-row"
+    ],
+    [
+     "seated-calf-raise",
+     "seated-leg-curl",
+     "leg-press",
+     "leg-extension",
+     "hip-thrust",
+     "dead-bug"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 35,
+   "level": "advanced",
+   "split": "fullBody",
+   "days": 2,
+   "limitations": [],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "overhead-press",
+     "bench-press",
+     "lat-pulldown",
+     "back-squat",
+     "ab-crunch-machine",
+     "barbell-rdl"
+    ],
+    [
+     "overhead-press",
+     "bench-press",
+     "back-squat",
+     "barbell-row",
+     "side-plank",
+     "seated-leg-curl"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 18,
+   "level": "beginner",
+   "split": "fullBody",
+   "days": 3,
+   "limitations": [],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "seated-cable-row",
+     "goblet-squat",
+     "dumbbell-rdl"
+    ],
+    [
+     "ab-crunch-machine",
+     "machine-chest-press",
+     "lat-pulldown",
+     "leg-press",
+     "seated-leg-curl"
+    ],
+    [
+     "machine-shoulder-press",
+     "seated-cable-row",
+     "goblet-squat",
+     "dead-bug",
+     "incline-chest-press-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 60,
+   "level": "intermediate",
+   "split": "fullBody",
+   "days": 4,
+   "limitations": [
+    "knee",
+    "lowerBack"
+   ],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "lat-pulldown",
+     "wall-sit",
+     "side-plank",
+     "hip-abduction-machine"
+    ],
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "one-arm-row",
+     "wall-sit",
+     "side-plank",
+     "hip-abduction-machine"
+    ],
+    [
+     "lat-pulldown",
+     "wall-sit",
+     "assisted-dip",
+     "dead-bug",
+     "dumbbell-lateral-raise",
+     "hip-abduction-machine"
+    ],
+    [
+     "one-arm-row",
+     "wall-sit",
+     "assisted-dip",
+     "dead-bug",
+     "dumbbell-lateral-raise",
+     "hip-abduction-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 18,
+   "level": "advanced",
+   "split": "fullBody",
+   "days": 5,
+   "limitations": [],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "lat-pulldown",
+     "goblet-squat",
+     "dumbbell-rdl",
+     "ab-crunch-machine"
+    ],
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "goblet-squat",
+     "one-arm-row",
+     "side-plank",
+     "seated-leg-curl"
+    ],
+    [
+     "dumbbell-rdl",
+     "lat-pulldown",
+     "ab-crunch-machine",
+     "assisted-dip",
+     "dumbbell-split-squat",
+     "dumbbell-lateral-raise"
+    ],
+    [
+     "one-arm-row",
+     "seated-leg-curl",
+     "leg-press",
+     "dumbbell-lateral-raise",
+     "incline-dumbbell-press",
+     "side-plank"
+    ],
+    [
+     "assisted-pull-up",
+     "cable-crunch",
+     "leg-press",
+     "assisted-dip",
+     "hip-thrust-machine",
+     "reverse-pec-deck"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 35,
+   "level": "beginner",
+   "split": "upperLower",
+   "days": 3,
+   "limitations": [
+    "knee",
+    "lowerBack"
+   ],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "chest-supported-row",
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "lat-pulldown",
+     "pec-deck"
+    ],
+    [
+     "wall-sit",
+     "dead-bug",
+     "hip-abduction-machine",
+     "glute-bridge"
+    ],
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "chest-supported-row",
+     "wall-sit",
+     "dead-bug",
+     "hip-abduction-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 34,
+   "level": "intermediate",
+   "split": "upperLower",
+   "days": 4,
+   "limitations": [],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ],
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "lat-pulldown",
+     "one-arm-row",
+     "dumbbell-curl",
+     "pec-deck"
+    ],
+    [
+     "standing-calf-raise",
+     "goblet-squat",
+     "dumbbell-split-squat",
+     "hip-thrust-machine",
+     "ab-crunch-machine",
+     "seated-leg-curl"
+    ],
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "lat-pulldown",
+     "one-arm-row",
+     "triceps-pushdown",
+     "pec-deck"
+    ],
+    [
+     "standing-calf-raise",
+     "goblet-squat",
+     "dumbbell-split-squat",
+     "hip-thrust-machine",
+     "side-plank",
+     "seated-leg-curl"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 24,
+   "level": "advanced",
+   "split": "upperLower",
+   "days": 5,
+   "limitations": [
+    "lowerBack"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "bench-press",
+     "lat-pulldown",
+     "one-arm-row",
+     "barbell-curl",
+     "pec-deck"
+    ],
+    [
+     "seated-calf-raise",
+     "goblet-squat",
+     "dumbbell-split-squat",
+     "side-plank",
+     "seated-leg-curl",
+     "hip-abduction-machine"
+    ],
+    [
+     "dumbbell-press",
+     "bench-press",
+     "goblet-squat",
+     "lat-pulldown",
+     "side-plank",
+     "seated-leg-curl"
+    ],
+    [
+     "one-arm-row",
+     "assisted-pull-up",
+     "triceps-pushdown",
+     "incline-dumbbell-press",
+     "dumbbell-lateral-raise",
+     "pec-deck"
+    ],
+    [
+     "seated-calf-raise",
+     "dumbbell-split-squat",
+     "dead-bug",
+     "leg-press",
+     "hip-abduction-machine",
+     "seated-leg-curl"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 72,
+   "level": "beginner",
+   "split": "fullBody",
+   "days": 2,
+   "limitations": [
+    "knee"
+   ],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "machine-shoulder-press",
+     "machine-chest-press",
+     "seated-cable-row",
+     "ab-crunch-machine",
+     "wall-sit",
+     "dumbbell-rdl"
+    ],
+    [
+     "machine-shoulder-press",
+     "machine-chest-press",
+     "lat-pulldown",
+     "wall-sit",
+     "dumbbell-rdl",
+     "dead-bug"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 34,
+   "level": "intermediate",
+   "split": "fullBody",
+   "days": 3,
+   "limitations": [],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "lat-pulldown",
+     "goblet-squat",
+     "dumbbell-rdl",
+     "ab-crunch-machine"
+    ],
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "goblet-squat",
+     "one-arm-row",
+     "side-plank",
+     "seated-leg-curl"
+    ],
+    [
+     "dumbbell-rdl",
+     "lat-pulldown",
+     "ab-crunch-machine",
+     "assisted-dip",
+     "dumbbell-split-squat",
+     "dumbbell-lateral-raise"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 59,
+   "level": "advanced",
+   "split": "fullBody",
+   "days": 4,
+   "limitations": [
+    "knee",
+    "lowerBack"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "bench-press",
+     "lat-pulldown",
+     "wall-sit",
+     "side-plank",
+     "hip-abduction-machine"
+    ],
+    [
+     "dumbbell-press",
+     "bench-press",
+     "wall-sit",
+     "one-arm-row",
+     "side-plank",
+     "hip-abduction-machine"
+    ],
+    [
+     "wall-sit",
+     "lat-pulldown",
+     "assisted-dip",
+     "dead-bug",
+     "reverse-pec-deck",
+     "hip-abduction-machine"
+    ],
+    [
+     "wall-sit",
+     "one-arm-row",
+     "dead-bug",
+     "assisted-dip",
+     "reverse-pec-deck",
+     "hip-abduction-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 45,
+   "level": "beginner",
+   "split": "fullBody",
+   "days": 5,
+   "limitations": [],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "lat-pulldown",
+     "leg-press",
+     "seated-leg-curl"
+    ],
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "seated-cable-row",
+     "leg-press",
+     "dumbbell-rdl"
+    ],
+    [
+     "lat-pulldown",
+     "seated-leg-curl",
+     "goblet-squat",
+     "lateral-raise-machine",
+     "incline-chest-press-machine"
+    ],
+    [
+     "ab-crunch-machine",
+     "seated-cable-row",
+     "goblet-squat",
+     "dumbbell-rdl",
+     "incline-chest-press-machine"
+    ],
+    [
+     "dumbbell-bench-press",
+     "assisted-pull-up",
+     "lying-leg-curl",
+     "leg-extension",
+     "dead-bug"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 24,
+   "level": "intermediate",
+   "split": "upperLower",
+   "days": 3,
+   "limitations": [
+    "knee",
+    "lowerBack"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "bench-press",
+     "lat-pulldown",
+     "one-arm-row",
+     "barbell-curl",
+     "pec-deck"
+    ],
+    [
+     "seated-calf-raise",
+     "wall-sit",
+     "side-plank",
+     "hip-abduction-machine",
+     "glute-bridge"
+    ],
+    [
+     "dumbbell-press",
+     "bench-press",
+     "wall-sit",
+     "lat-pulldown",
+     "side-plank",
+     "hip-abduction-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 18,
+   "level": "advanced",
+   "split": "upperLower",
+   "days": 4,
+   "limitations": [
+    "knee"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ],
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "lat-pulldown",
+     "overhead-press",
+     "bench-press",
+     "barbell-row",
+     "barbell-curl",
+     "pec-deck"
+    ],
+    [
+     "standing-calf-raise",
+     "wall-sit",
+     "barbell-rdl",
+     "ab-crunch-machine",
+     "hip-thrust"
+    ],
+    [
+     "lat-pulldown",
+     "overhead-press",
+     "bench-press",
+     "barbell-row",
+     "triceps-pushdown",
+     "pec-deck"
+    ],
+    [
+     "standing-calf-raise",
+     "wall-sit",
+     "barbell-rdl",
+     "hip-thrust",
+     "side-plank"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 45,
+   "level": "beginner",
+   "split": "upperLower",
+   "days": 5,
+   "limitations": [
+    "shoulder"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "seated-cable-row",
+     "machine-chest-press",
+     "wall-slide",
+     "incline-push-up",
+     "chest-supported-row"
+    ],
+    [
+     "ab-crunch-machine",
+     "leg-press",
+     "leg-extension",
+     "seated-leg-curl",
+     "dumbbell-rdl"
+    ],
+    [
+     "machine-chest-press",
+     "wall-slide",
+     "seated-cable-row",
+     "leg-press",
+     "seated-leg-curl"
+    ],
+    [
+     "chest-supported-row",
+     "machine-chest-press",
+     "wall-slide",
+     "incline-push-up",
+     "one-arm-row"
+    ],
+    [
+     "goblet-squat",
+     "dumbbell-rdl",
+     "lying-leg-curl",
+     "leg-extension",
+     "dead-bug"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 72,
+   "level": "intermediate",
+   "split": "fullBody",
+   "days": 2,
+   "limitations": [
+    "lowerBack"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "bench-press",
+     "lat-pulldown",
+     "goblet-squat",
+     "seated-leg-curl",
+     "side-plank"
+    ],
+    [
+     "dumbbell-press",
+     "bench-press",
+     "one-arm-row",
+     "goblet-squat",
+     "side-plank",
+     "seated-leg-curl"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 60,
+   "level": "advanced",
+   "split": "fullBody",
+   "days": 3,
+   "limitations": [],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "overhead-press",
+     "bench-press",
+     "barbell-row",
+     "back-squat",
+     "barbell-rdl",
+     "ab-crunch-machine"
+    ],
+    [
+     "overhead-press",
+     "bench-press",
+     "lat-pulldown",
+     "back-squat",
+     "side-plank",
+     "seated-leg-curl"
+    ],
+    [
+     "barbell-row",
+     "ab-crunch-machine",
+     "barbell-rdl",
+     "assisted-dip",
+     "dumbbell-split-squat",
+     "dumbbell-lateral-raise"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 34,
+   "level": "beginner",
+   "split": "fullBody",
+   "days": 4,
+   "limitations": [],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "dumbbell-rdl",
+     "goblet-squat",
+     "seated-cable-row"
+    ],
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "lat-pulldown",
+     "leg-press",
+     "seated-leg-curl"
+    ],
+    [
+     "ab-crunch-machine",
+     "seated-cable-row",
+     "dumbbell-rdl",
+     "goblet-squat",
+     "incline-chest-press-machine"
+    ],
+    [
+     "lat-pulldown",
+     "leg-press",
+     "seated-leg-curl",
+     "dead-bug",
+     "incline-chest-press-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 24,
+   "level": "intermediate",
+   "split": "fullBody",
+   "days": 5,
+   "limitations": [
+    "knee"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "overhead-press",
+     "bench-press",
+     "wall-sit",
+     "barbell-rdl",
+     "barbell-row",
+     "ab-crunch-machine"
+    ],
+    [
+     "overhead-press",
+     "bench-press",
+     "wall-sit",
+     "barbell-rdl",
+     "lat-pulldown",
+     "side-plank"
+    ],
+    [
+     "wall-sit",
+     "barbell-row",
+     "ab-crunch-machine",
+     "hip-thrust",
+     "assisted-dip",
+     "reverse-pec-deck"
+    ],
+    [
+     "wall-sit",
+     "lat-pulldown",
+     "side-plank",
+     "hip-thrust",
+     "assisted-dip",
+     "reverse-pec-deck"
+    ],
+    [
+     "wall-sit",
+     "one-arm-row",
+     "dead-bug",
+     "dumbbell-lateral-raise",
+     "incline-dumbbell-press",
+     "back-extension"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 35,
+   "level": "advanced",
+   "split": "upperLower",
+   "days": 3,
+   "limitations": [
+    "lowerBack"
+   ],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "lat-pulldown",
+     "dumbbell-bench-press",
+     "one-arm-row",
+     "dumbbell-curl",
+     "assisted-dip"
+    ],
+    [
+     "seated-calf-raise",
+     "goblet-squat",
+     "dumbbell-split-squat",
+     "side-plank",
+     "seated-leg-curl",
+     "hip-abduction-machine"
+    ],
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "lat-pulldown",
+     "goblet-squat",
+     "side-plank",
+     "seated-leg-curl"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 34,
+   "level": "beginner",
+   "split": "upperLower",
+   "days": 4,
+   "limitations": [
+    "shoulder"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "seated-cable-row",
+     "machine-chest-press",
+     "wall-slide",
+     "incline-push-up",
+     "chest-supported-row"
+    ],
+    [
+     "ab-crunch-machine",
+     "goblet-squat",
+     "dumbbell-rdl",
+     "seated-leg-curl",
+     "leg-press"
+    ],
+    [
+     "seated-cable-row",
+     "machine-chest-press",
+     "wall-slide",
+     "incline-push-up",
+     "chest-supported-row"
+    ],
+    [
+     "goblet-squat",
+     "dumbbell-rdl",
+     "seated-leg-curl",
+     "leg-extension",
+     "dead-bug"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 72,
+   "level": "intermediate",
+   "split": "upperLower",
+   "days": 5,
+   "limitations": [],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "one-arm-row",
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "lat-pulldown",
+     "dumbbell-curl",
+     "incline-dumbbell-press"
+    ],
+    [
+     "standing-calf-raise",
+     "goblet-squat",
+     "hip-thrust-machine",
+     "dumbbell-split-squat",
+     "side-plank",
+     "seated-leg-curl"
+    ],
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "one-arm-row",
+     "goblet-squat",
+     "dumbbell-rdl",
+     "ab-crunch-machine"
+    ],
+    [
+     "lat-pulldown",
+     "seated-cable-row",
+     "triceps-pushdown",
+     "incline-dumbbell-press",
+     "dumbbell-lateral-raise",
+     "pec-deck"
+    ],
+    [
+     "standing-calf-raise",
+     "seated-leg-curl",
+     "leg-press",
+     "leg-extension",
+     "hip-thrust-machine",
+     "side-plank"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 72,
+   "level": "advanced",
+   "split": "fullBody",
+   "days": 2,
+   "limitations": [
+    "lowerBack"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "bench-press",
+     "lat-pulldown",
+     "goblet-squat",
+     "seated-leg-curl",
+     "side-plank"
+    ],
+    [
+     "dumbbell-press",
+     "bench-press",
+     "one-arm-row",
+     "goblet-squat",
+     "side-plank",
+     "seated-leg-curl"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 18,
+   "level": "beginner",
+   "split": "fullBody",
+   "days": 3,
+   "limitations": [],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "dumbbell-rdl",
+     "goblet-squat",
+     "seated-cable-row"
+    ],
+    [
+     "ab-crunch-machine",
+     "machine-chest-press",
+     "lat-pulldown",
+     "leg-press",
+     "seated-leg-curl"
+    ],
+    [
+     "machine-shoulder-press",
+     "goblet-squat",
+     "seated-cable-row",
+     "dead-bug",
+     "incline-chest-press-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 45,
+   "level": "intermediate",
+   "split": "fullBody",
+   "days": 4,
+   "limitations": [
+    "knee",
+    "lowerBack"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "bench-press",
+     "lat-pulldown",
+     "wall-sit",
+     "side-plank",
+     "hip-abduction-machine"
+    ],
+    [
+     "dumbbell-press",
+     "bench-press",
+     "wall-sit",
+     "one-arm-row",
+     "side-plank",
+     "hip-abduction-machine"
+    ],
+    [
+     "lat-pulldown",
+     "wall-sit",
+     "assisted-dip",
+     "dead-bug",
+     "reverse-pec-deck",
+     "hip-abduction-machine"
+    ],
+    [
+     "wall-sit",
+     "one-arm-row",
+     "assisted-dip",
+     "dead-bug",
+     "reverse-pec-deck",
+     "hip-abduction-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 24,
+   "level": "advanced",
+   "split": "fullBody",
+   "days": 5,
+   "limitations": [
+    "lowerBack"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "bench-press",
+     "lat-pulldown",
+     "goblet-squat",
+     "side-plank",
+     "seated-leg-curl"
+    ],
+    [
+     "dumbbell-press",
+     "bench-press",
+     "goblet-squat",
+     "one-arm-row",
+     "side-plank",
+     "seated-leg-curl"
+    ],
+    [
+     "lat-pulldown",
+     "leg-press",
+     "dumbbell-lateral-raise",
+     "assisted-dip",
+     "dead-bug",
+     "hip-abduction-machine"
+    ],
+    [
+     "one-arm-row",
+     "leg-press",
+     "dumbbell-lateral-raise",
+     "dead-bug",
+     "assisted-dip",
+     "hip-abduction-machine"
+    ],
+    [
+     "assisted-pull-up",
+     "seated-leg-curl",
+     "plank",
+     "dumbbell-split-squat",
+     "reverse-pec-deck",
+     "incline-dumbbell-press"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 45,
+   "level": "beginner",
+   "split": "upperLower",
+   "days": 3,
+   "limitations": [
+    "knee"
+   ],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "seated-cable-row",
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "lat-pulldown",
+     "pec-deck"
+    ],
+    [
+     "ab-crunch-machine",
+     "wall-sit",
+     "dumbbell-rdl",
+     "hip-thrust-machine"
+    ],
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "seated-cable-row",
+     "wall-sit",
+     "dumbbell-rdl",
+     "dead-bug"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 60,
+   "level": "intermediate",
+   "split": "upperLower",
+   "days": 4,
+   "limitations": [],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ],
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "one-arm-row",
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "lat-pulldown",
+     "dumbbell-curl",
+     "incline-dumbbell-press"
+    ],
+    [
+     "standing-calf-raise",
+     "goblet-squat",
+     "hip-thrust-machine",
+     "dumbbell-split-squat",
+     "side-plank",
+     "seated-leg-curl"
+    ],
+    [
+     "one-arm-row",
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "lat-pulldown",
+     "triceps-pushdown",
+     "incline-dumbbell-press"
+    ],
+    [
+     "standing-calf-raise",
+     "goblet-squat",
+     "hip-thrust-machine",
+     "dumbbell-split-squat",
+     "ab-crunch-machine",
+     "seated-leg-curl"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 60,
+   "level": "advanced",
+   "split": "upperLower",
+   "days": 5,
+   "limitations": [
+    "knee"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "barbell-row",
+     "overhead-press",
+     "bench-press",
+     "lat-pulldown",
+     "barbell-curl",
+     "incline-dumbbell-press"
+    ],
+    [
+     "standing-calf-raise",
+     "wall-sit",
+     "hip-thrust",
+     "ab-crunch-machine",
+     "barbell-rdl"
+    ],
+    [
+     "overhead-press",
+     "bench-press",
+     "barbell-row",
+     "wall-sit",
+     "barbell-rdl",
+     "side-plank"
+    ],
+    [
+     "lat-pulldown",
+     "one-arm-row",
+     "triceps-pushdown",
+     "incline-dumbbell-press",
+     "dumbbell-lateral-raise",
+     "pec-deck"
+    ],
+    [
+     "standing-calf-raise",
+     "wall-sit",
+     "hip-thrust",
+     "ab-crunch-machine",
+     "hip-abduction-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 24,
+   "level": "beginner",
+   "split": "fullBody",
+   "days": 2,
+   "limitations": [
+    "shoulder"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "ab-crunch-machine",
+     "machine-chest-press",
+     "wall-slide",
+     "seated-cable-row",
+     "goblet-squat",
+     "dumbbell-rdl"
+    ],
+    [
+     "machine-chest-press",
+     "wall-slide",
+     "seated-cable-row",
+     "goblet-squat",
+     "dead-bug",
+     "seated-leg-curl"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 45,
+   "level": "intermediate",
+   "split": "fullBody",
+   "days": 3,
+   "limitations": [
+    "knee",
+    "lowerBack"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "bench-press",
+     "lat-pulldown",
+     "wall-sit",
+     "side-plank",
+     "hip-abduction-machine"
+    ],
+    [
+     "dumbbell-press",
+     "bench-press",
+     "wall-sit",
+     "one-arm-row",
+     "side-plank",
+     "hip-abduction-machine"
+    ],
+    [
+     "lat-pulldown",
+     "wall-sit",
+     "assisted-dip",
+     "dead-bug",
+     "reverse-pec-deck",
+     "hip-abduction-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 34,
+   "level": "advanced",
+   "split": "fullBody",
+   "days": 4,
+   "limitations": [],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "overhead-press",
+     "bench-press",
+     "lat-pulldown",
+     "back-squat",
+     "barbell-rdl",
+     "ab-crunch-machine"
+    ],
+    [
+     "overhead-press",
+     "bench-press",
+     "back-squat",
+     "barbell-row",
+     "side-plank",
+     "seated-leg-curl"
+    ],
+    [
+     "barbell-rdl",
+     "lat-pulldown",
+     "ab-crunch-machine",
+     "assisted-dip",
+     "dumbbell-split-squat",
+     "dumbbell-lateral-raise"
+    ],
+    [
+     "barbell-row",
+     "seated-leg-curl",
+     "leg-press",
+     "dumbbell-lateral-raise",
+     "incline-dumbbell-press",
+     "side-plank"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 34,
+   "level": "beginner",
+   "split": "fullBody",
+   "days": 5,
+   "limitations": [],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "dumbbell-rdl",
+     "goblet-squat",
+     "seated-cable-row"
+    ],
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "lat-pulldown",
+     "leg-press",
+     "seated-leg-curl"
+    ],
+    [
+     "dumbbell-rdl",
+     "goblet-squat",
+     "seated-cable-row",
+     "lateral-raise-machine",
+     "incline-chest-press-machine"
+    ],
+    [
+     "ab-crunch-machine",
+     "lat-pulldown",
+     "leg-press",
+     "seated-leg-curl",
+     "incline-chest-press-machine"
+    ],
+    [
+     "dumbbell-bench-press",
+     "chest-supported-row",
+     "leg-extension",
+     "dead-bug",
+     "hip-thrust-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 45,
+   "level": "intermediate",
+   "split": "upperLower",
+   "days": 3,
+   "limitations": [
+    "lowerBack"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "lat-pulldown",
+     "bench-press",
+     "one-arm-row",
+     "barbell-curl",
+     "assisted-dip"
+    ],
+    [
+     "seated-calf-raise",
+     "goblet-squat",
+     "dumbbell-split-squat",
+     "side-plank",
+     "seated-leg-curl",
+     "hip-abduction-machine"
+    ],
+    [
+     "dumbbell-press",
+     "bench-press",
+     "lat-pulldown",
+     "goblet-squat",
+     "side-plank",
+     "seated-leg-curl"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 34,
+   "level": "advanced",
+   "split": "upperLower",
+   "days": 4,
+   "limitations": [],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ],
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "lat-pulldown",
+     "overhead-press",
+     "bench-press",
+     "barbell-row",
+     "barbell-curl",
+     "pec-deck"
+    ],
+    [
+     "standing-calf-raise",
+     "back-squat",
+     "barbell-rdl",
+     "ab-crunch-machine",
+     "dumbbell-split-squat",
+     "seated-leg-curl"
+    ],
+    [
+     "lat-pulldown",
+     "overhead-press",
+     "bench-press",
+     "barbell-row",
+     "triceps-pushdown",
+     "pec-deck"
+    ],
+    [
+     "standing-calf-raise",
+     "back-squat",
+     "barbell-rdl",
+     "dumbbell-split-squat",
+     "side-plank",
+     "seated-leg-curl"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 24,
+   "level": "beginner",
+   "split": "upperLower",
+   "days": 5,
+   "limitations": [
+    "knee"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "seated-cable-row",
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "lat-pulldown",
+     "pec-deck"
+    ],
+    [
+     "ab-crunch-machine",
+     "wall-sit",
+     "dumbbell-rdl",
+     "hip-thrust-machine"
+    ],
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "dumbbell-rdl",
+     "wall-sit",
+     "seated-cable-row"
+    ],
+    [
+     "lat-pulldown",
+     "chest-supported-row",
+     "lateral-raise-machine",
+     "incline-chest-press-machine",
+     "pec-deck"
+    ],
+    [
+     "wall-sit",
+     "hip-thrust-machine",
+     "dead-bug",
+     "back-extension"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 24,
+   "level": "intermediate",
+   "split": "fullBody",
+   "days": 2,
+   "limitations": [
+    "lowerBack"
+   ],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "goblet-squat",
+     "one-arm-row",
+     "side-plank",
+     "seated-leg-curl"
+    ],
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "goblet-squat",
+     "lat-pulldown",
+     "side-plank",
+     "seated-leg-curl"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 59,
+   "level": "advanced",
+   "split": "fullBody",
+   "days": 3,
+   "limitations": [],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "overhead-press",
+     "bench-press",
+     "lat-pulldown",
+     "back-squat",
+     "ab-crunch-machine",
+     "barbell-rdl"
+    ],
+    [
+     "overhead-press",
+     "bench-press",
+     "back-squat",
+     "barbell-row",
+     "side-plank",
+     "seated-leg-curl"
+    ],
+    [
+     "lat-pulldown",
+     "ab-crunch-machine",
+     "leg-press",
+     "barbell-rdl",
+     "assisted-dip",
+     "reverse-pec-deck"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 18,
+   "level": "beginner",
+   "split": "fullBody",
+   "days": 4,
+   "limitations": [
+    "lowerBack"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "lat-pulldown",
+     "leg-press",
+     "seated-leg-curl"
+    ],
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "chest-supported-row",
+     "goblet-squat",
+     "seated-leg-curl"
+    ],
+    [
+     "lat-pulldown",
+     "leg-press",
+     "dead-bug",
+     "hip-abduction-machine",
+     "incline-chest-press-machine"
+    ],
+    [
+     "chest-supported-row",
+     "goblet-squat",
+     "dead-bug",
+     "hip-abduction-machine",
+     "incline-chest-press-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 45,
+   "level": "intermediate",
+   "split": "fullBody",
+   "days": 5,
+   "limitations": [
+    "knee",
+    "lowerBack"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "bench-press",
+     "lat-pulldown",
+     "wall-sit",
+     "side-plank",
+     "hip-abduction-machine"
+    ],
+    [
+     "dumbbell-press",
+     "bench-press",
+     "wall-sit",
+     "one-arm-row",
+     "side-plank",
+     "hip-abduction-machine"
+    ],
+    [
+     "wall-sit",
+     "lat-pulldown",
+     "assisted-dip",
+     "dead-bug",
+     "reverse-pec-deck",
+     "hip-abduction-machine"
+    ],
+    [
+     "wall-sit",
+     "one-arm-row",
+     "dead-bug",
+     "assisted-dip",
+     "reverse-pec-deck",
+     "hip-abduction-machine"
+    ],
+    [
+     "wall-sit",
+     "assisted-pull-up",
+     "plank",
+     "dumbbell-lateral-raise",
+     "incline-dumbbell-press",
+     "hip-abduction-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 72,
+   "level": "advanced",
+   "split": "upperLower",
+   "days": 3,
+   "limitations": [
+    "knee"
+   ],
+   "barTooHeavy": true,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "one-arm-row",
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "lat-pulldown",
+     "dumbbell-curl",
+     "incline-dumbbell-press"
+    ],
+    [
+     "standing-calf-raise",
+     "wall-sit",
+     "hip-thrust-machine",
+     "ab-crunch-machine",
+     "dumbbell-rdl"
+    ],
+    [
+     "dumbbell-press",
+     "dumbbell-bench-press",
+     "one-arm-row",
+     "wall-sit",
+     "dumbbell-rdl",
+     "side-plank"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 59,
+   "level": "beginner",
+   "split": "upperLower",
+   "days": 4,
+   "limitations": [],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "seated-cable-row",
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "lat-pulldown",
+     "pec-deck"
+    ],
+    [
+     "ab-crunch-machine",
+     "seated-leg-curl",
+     "leg-press",
+     "leg-extension",
+     "hip-thrust-machine"
+    ],
+    [
+     "seated-cable-row",
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "lat-pulldown",
+     "pec-deck"
+    ],
+    [
+     "seated-leg-curl",
+     "leg-press",
+     "leg-extension",
+     "dead-bug",
+     "hip-thrust-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 34,
+   "level": "intermediate",
+   "split": "upperLower",
+   "days": 5,
+   "limitations": [],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "chest",
+     "back",
+     "shoulders",
+     "chest",
+     "back",
+     "arms"
+    ],
+    [
+     "quads",
+     "posteriorChain",
+     "quads",
+     "posteriorChain",
+     "calves",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "lat-pulldown",
+     "overhead-press",
+     "bench-press",
+     "barbell-row",
+     "barbell-curl",
+     "pec-deck"
+    ],
+    [
+     "standing-calf-raise",
+     "back-squat",
+     "barbell-rdl",
+     "ab-crunch-machine",
+     "dumbbell-split-squat",
+     "seated-leg-curl"
+    ],
+    [
+     "overhead-press",
+     "bench-press",
+     "lat-pulldown",
+     "back-squat",
+     "barbell-rdl",
+     "side-plank"
+    ],
+    [
+     "barbell-row",
+     "assisted-pull-up",
+     "dumbbell-lateral-raise",
+     "triceps-pushdown",
+     "incline-dumbbell-press",
+     "pec-deck"
+    ],
+    [
+     "standing-calf-raise",
+     "ab-crunch-machine",
+     "seated-leg-curl",
+     "leg-press",
+     "leg-extension",
+     "hip-thrust"
+    ]
+   ]
+  },
+  {
+   "sex": "female",
+   "age": 35,
+   "level": "advanced",
+   "split": "fullBody",
+   "days": 2,
+   "limitations": [
+    "lowerBack"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "dumbbell-press",
+     "bench-press",
+     "lat-pulldown",
+     "goblet-squat",
+     "side-plank",
+     "seated-leg-curl"
+    ],
+    [
+     "dumbbell-press",
+     "bench-press",
+     "goblet-squat",
+     "one-arm-row",
+     "side-plank",
+     "seated-leg-curl"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 24,
+   "level": "beginner",
+   "split": "fullBody",
+   "days": 3,
+   "limitations": [
+    "knee"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "machine-chest-press",
+     "machine-shoulder-press",
+     "dumbbell-rdl",
+     "wall-sit",
+     "seated-cable-row"
+    ],
+    [
+     "ab-crunch-machine",
+     "machine-chest-press",
+     "lat-pulldown",
+     "wall-sit",
+     "dumbbell-rdl"
+    ],
+    [
+     "machine-shoulder-press",
+     "wall-sit",
+     "seated-cable-row",
+     "dead-bug",
+     "incline-chest-press-machine"
+    ]
+   ]
+  },
+  {
+   "sex": "male",
+   "age": 59,
+   "level": "intermediate",
+   "split": "fullBody",
+   "days": 4,
+   "limitations": [
+    "shoulder"
+   ],
+   "barTooHeavy": false,
+   "slots": [
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ],
+    [
+     "quads",
+     "chest",
+     "back",
+     "posteriorChain",
+     "shoulders",
+     "core"
+    ]
+   ],
+   "week": [
+    [
+     "wall-slide",
+     "machine-chest-press",
+     "goblet-squat",
+     "barbell-rdl",
+     "barbell-row",
+     "ab-crunch-machine"
+    ],
+    [
+     "wall-slide",
+     "machine-chest-press",
+     "goblet-squat",
+     "barbell-row",
+     "dead-bug",
+     "seated-leg-curl"
+    ],
+    [
+     "wall-slide",
+     "machine-chest-press",
+     "one-arm-row",
+     "ab-crunch-machine",
+     "barbell-rdl",
+     "leg-press"
+    ],
+    [
+     "wall-slide",
+     "machine-chest-press",
+     "one-arm-row",
+     "leg-press",
+     "seated-leg-curl",
+     "dead-bug"
+    ]
+   ]
+  }
+ ]
+}
