@@ -46,7 +46,7 @@ struct RestTimerView: View {
     private var time: some View {
         VStack(alignment: .leading) {
             Text(.workoutRest).font(Typography.caption).captionColor()
-            Text(timerInterval: start...max(start, end), pauseTime: pausedAt, countsDown: true).font(Typography.value)
+            Text.countdown(start...max(start, end), pausedAt: pausedAt).font(Typography.value)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

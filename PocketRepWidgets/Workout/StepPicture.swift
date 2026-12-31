@@ -3,6 +3,7 @@ import SwiftUI
 /// The moving exercise, or a symbol where there is no clip.
 struct StepPicture: View {
     let content: WorkoutActivityStatus
+    let size: CGSize
 
     var body: some View {
         Group {
@@ -12,7 +13,8 @@ struct StepPicture: View {
                 Image(systemName: content.icon).font(Typography.hero)
             }
         }
-        .frame(width: ActivityLayout.pictureWidth, height: ActivityLayout.pictureHeight)
+        .frame(width: size.width, height: size.height)
+        .clipShape(.rect(cornerRadius: ActivityLayout.pictureCornerRadius))
         .accessibilityHidden(true)
     }
 }

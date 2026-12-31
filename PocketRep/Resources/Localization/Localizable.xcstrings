@@ -73,6 +73,24 @@
         }
       }
     },
+    "activity.nextSet" : {
+      "comment" : "Lock Screen: a button that ends the rest. It also shows for a moment after the rest is over.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next set"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "К подходу"
+          }
+        }
+      }
+    },
     "activity.set" : {
       "comment" : "Lock Screen: a set and what to do, such as Set 2: 40 kg × 10 reps.",
       "extractionState" : "manual",

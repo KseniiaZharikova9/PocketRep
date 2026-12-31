@@ -76,6 +76,7 @@ final class WorkoutCoordinator {
         await active.perform(command, stepID: stepID, locale: activity?.locale ?? .current)
         await store.finishSaving()
         await activity?.finishUpdating()
+        await alerts.finishUpdating()
     }
 
     private func position(for day: TrainingDay) -> WorkoutPosition {

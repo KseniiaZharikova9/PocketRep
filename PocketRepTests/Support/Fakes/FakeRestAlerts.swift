@@ -13,4 +13,5 @@ final class FakeRestAlerts: RestNotifying {
     func decline() { neverAsked = false }
     func schedule(at date: Date, exercise: LocalizedStringResource) { scheduled = date }
     func cancel() { scheduled = nil }
+    func finishUpdating() async {}
 }

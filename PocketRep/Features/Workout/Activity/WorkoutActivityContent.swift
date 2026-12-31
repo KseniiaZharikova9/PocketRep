@@ -66,12 +66,13 @@ struct WorkoutActivityContent {
             otherButtons: workout.nextIndex == nil ? [] : [button(.nextExercise, .workoutSkipExercise)])
     }
 
+    /// After a short rest the system can show this a little too long, so the main button also fits once the time is over.
     private var restStep: Step {
         let isExerciseDone = workout.current?.isDone == true && workout.nextIndex != nil
         return Step(
             id: id("rest"), picture: picture, caption: text(.workoutRest), title: exerciseName,
             detail: isExerciseDone ? nextExercise : nextSet, short: setCount,
-            mainButton: isExerciseDone ? button(.nextExercise, .workoutNext) : button(.skipRest, .workoutSkipRest),
+            mainButton: isExerciseDone ? button(.nextExercise, .workoutNext) : button(.skipRest, .activityNextSet),
             otherButtons: [button(.extendRest, .workoutExtendRest(seconds: WorkoutConstants.restExtensionInSeconds))])
     }
 

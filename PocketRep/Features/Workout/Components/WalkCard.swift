@@ -22,7 +22,7 @@ struct WalkCard: View {
                 ValueWithCaption(value: Units.speed(state.walk.speedKmh, locale: locale), caption: .walkSpeed, font: Typography.mainValue)
             }
             if let start = state.startedAt, let end = state.endsAt {
-                Text(timerInterval: start...end, pauseTime: pausedAt, countsDown: true)
+                Text.countdown(start...end, pausedAt: pausedAt)
                     .font(Typography.hero.monospacedDigit())
                     .accessibilityLabel(Text(.walkTimeLeft))
                     .elementID(.walkTimer)

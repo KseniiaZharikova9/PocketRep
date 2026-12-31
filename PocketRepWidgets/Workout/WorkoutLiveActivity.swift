@@ -12,9 +12,10 @@ struct WorkoutLiveActivity: Widget {
         } dynamicIsland: { context in
             let content = WorkoutActivityStatus(context)
             return DynamicIsland {
-                DynamicIslandExpandedRegion(.leading) { StepPicture(content: content) }
-                DynamicIslandExpandedRegion(.center) { StepText(content: content) }
-                DynamicIslandExpandedRegion(.bottom) { StepButtons(content: content) }
+                // Beside the camera the texts would be cut off. Below it they have the whole width.
+                DynamicIslandExpandedRegion(.bottom) {
+                    WorkoutStepView(content: content, place: ActivityLayout.dynamicIsland)
+                }
             } compactLeading: {
                 Image(systemName: content.icon)
             } compactTrailing: {

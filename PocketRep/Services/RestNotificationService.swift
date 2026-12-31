@@ -11,6 +11,8 @@ protocol RestNotifying {
     func decline()
     func schedule(at date: Date, exercise: LocalizedStringResource)
     func cancel()
+    /// Returns when the system knows about the last change.
+    func finishUpdating() async
 }
 
 @MainActor
@@ -19,6 +21,8 @@ final class RestNotificationService: RestNotifying {
     private let defaults: UserDefaults
     private let language: LanguageService
     private let logger: any AppLogger
+    /// Changes one after the other, so an older one never comes last.
+    private var updates: Task<Void, Never>?
 
     init(defaults: UserDefaults = .standard, language: LanguageService, logger: any AppLogger) {
         self.defaults = defaults
@@ -44,28 +48,49 @@ final class RestNotificationService: RestNotifying {
 
     /// Without permission the system simply shows nothing.
     func schedule(at date: Date, exercise: LocalizedStringResource) {
-        let seconds = date.timeIntervalSinceNow
-        guard seconds > 0 else { return cancel() }
-        let content = UNMutableNotificationContent()
-        content.title = LocalizedStringResource.restAlertTitle.string(in: language.locale)
-        content.body = LocalizedStringResource.restAlertBody(exercise: exercise.string(in: language.locale)).string(in: language.locale)
-        content.sound = .default
-        content.interruptionLevel = .active
-        // The same identifier replaces the earlier alert.
-        let request = UNNotificationRequest(
-            identifier: NotificationConstants.restIsOverIdentifier, content: content,
-            trigger: UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false))
-        Task {
+        guard date > .now else { return cancel() }
+        let title = LocalizedStringResource.restAlertTitle.string(in: language.locale)
+        let body = LocalizedStringResource.restAlertBody(exercise: exercise.string(in: language.locale)).string(in: language.locale)
+        change { [logger] in
             do {
-                try await center.add(request)
+                try await Self.add(title: title, body: body, at: date)
             } catch {
                 logger.report(.restAlertNotScheduled, cause: error)
             }
         }
     }
 
-    func cancel() {
-        center.removePendingNotificationRequests(withIdentifiers: [NotificationConstants.restIsOverIdentifier])
-        center.removeDeliveredNotifications(withIdentifiers: [NotificationConstants.restIsOverIdentifier])
+    func cancel() { change { await Self.remove() } }
+
+    func finishUpdating() async { await updates?.value }
+
+    private func change(_ update: @escaping @MainActor () async -> Void) {
+        let previous = updates
+        updates = Task {
+            await previous?.value
+            await update()
+        }
+    }
+
+    @concurrent private static func add(title: String, body: String, at date: Date) async throws {
+        let seconds = date.timeIntervalSinceNow
+        guard seconds > 0 else { return await remove() }
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.body = body
+        content.sound = .default
+        content.interruptionLevel = .active
+        // The same identifier replaces the earlier alert.
+        let request = UNNotificationRequest(
+            identifier: NotificationConstants.restIsOverIdentifier, content: content,
+            trigger: UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false))
+        try await UNUserNotificationCenter.current().add(request)
+    }
+
+    /// Removing waits for an answer of the system. On the main actor a slow answer would stop the whole app.
+    @concurrent private static func remove() async {
+        let center = UNUserNotificationCenter.current(), identifiers = [NotificationConstants.restIsOverIdentifier]
+        center.removePendingNotificationRequests(withIdentifiers: identifiers)
+        center.removeDeliveredNotifications(withIdentifiers: identifiers)
     }
 }

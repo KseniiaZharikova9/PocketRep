@@ -3,6 +3,7 @@ import SwiftUI
 /// What to do now, with the time of the rest or the walk as the biggest thing.
 struct StepText: View {
     let content: WorkoutActivityStatus
+    let titleLines: Int
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -14,13 +15,18 @@ struct StepText: View {
             .font(Typography.caption)
             .foregroundStyle(Palette.caption)
             HStack(alignment: .firstTextBaseline, spacing: Spacing.small) {
-                Text(content.step.title).font(Typography.sectionTitle).lineLimit(ActivityLayout.titleLines)
-                    .minimumScaleFactor(ActivityLayout.smallestTextScale)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                if let timer = content.timer { ActivityTimer(timer: timer, pausedAt: content.state.pausedAt).font(Typography.value) }
+                FittingText(
+                    content.step.title, font: Typography.sectionTitle, smallerFont: Typography.rowDetail.weight(.semibold),
+                    smallerLines: titleLines
+                )
+                .frame(maxWidth: .infinity, alignment: .leading)
+                if let timer = content.timer {
+                    ActivityTimer(timer: timer, pausedAt: content.state.pausedAt, width: ActivityLayout.timerWidth)
+                        .font(Typography.value)
+                }
             }
             if let detail = content.step.detail {
-                Text(detail).font(Typography.rowDetail).lineLimit(1).minimumScaleFactor(ActivityLayout.smallestTextScale)
+                FittingText(detail, font: Typography.rowDetail, smallerFont: Typography.caption)
             }
         }
     }
@@ -37,13 +43,14 @@ struct StepText: View {
 struct ActivityTimer: View {
     let timer: WorkoutActivityAttributes.Timer
     let pausedAt: Date?
+    let width: CGFloat
 
     var body: some View {
-        Text(timerInterval: timer.range, pauseTime: pausedAt, countsDown: true)
+        Text.countdown(timer.range, pausedAt: pausedAt)
             .monospacedDigit()
             .multilineTextAlignment(.trailing)
             .lineLimit(1)
-            .frame(width: ActivityLayout.timerWidth, alignment: .trailing)
+            .frame(width: width, alignment: .trailing)
     }
 }
 
@@ -53,10 +60,7 @@ struct CompactStatus: View {
 
     var body: some View {
         if let timer = content.timer {
-            Text(timerInterval: timer.range, pauseTime: content.state.pausedAt, countsDown: true)
-                .monospacedDigit()
-                .multilineTextAlignment(.trailing)
-                .frame(width: ActivityLayout.compactTimerWidth, alignment: .trailing)
+            ActivityTimer(timer: timer, pausedAt: content.state.pausedAt, width: ActivityLayout.compactTimerWidth)
         } else {
             Text(content.step.short).monospacedDigit()
         }
