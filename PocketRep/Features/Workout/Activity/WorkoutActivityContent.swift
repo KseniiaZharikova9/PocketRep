@@ -88,7 +88,7 @@ struct WorkoutActivityContent {
     private var question: Step? {
         let answers: [Button]
         if workout.asksFirstSetAnswer {
-            answers = FirstSetAnswer.allCases.map { button(.answerFirstSet($0.rawValue), $0.title) }
+            answers = FirstSetAnswer.allCases.map { button(.answerFirstSet($0.rawValue), $0 == .sixOrMore ? .activitySixOrMore : $0.title) }
         } else if workout.asksRepsInReserve, workout.repsInReserveAnswer == nil {
             answers = RepsInReserveAnswer.allCases.map { button(.answerRepsInReserve($0.rawValue), $0.title) }
         } else {

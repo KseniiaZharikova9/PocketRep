@@ -10,7 +10,7 @@ struct StepPicture: View {
             if case .exercise(let id) = content.step.picture, let motion = ExerciseMotion(exerciseID: id) {
                 ExerciseMotionView(motion: motion, isMoving: !content.isPaused)
             } else {
-                Image(systemName: content.icon).font(Typography.hero)
+                Image(systemName: content.icon).font(ActivityFont.symbol)
             }
         }
         .frame(width: size.width, height: size.height)

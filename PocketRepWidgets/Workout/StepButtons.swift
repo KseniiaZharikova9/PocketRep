@@ -37,7 +37,7 @@ struct StepButtons: View {
     }
 
     private func words(_ title: String) -> some View {
-        FittingText(title, font: Typography.sectionTitle, smallerFont: Typography.caption.weight(.semibold))
+        FittingText(title, font: ActivityFont.title, smallerFont: ActivityFont.smallButton)
     }
 
     private func icon(_ name: String, _ title: String) -> some View { Image(systemName: name).accessibilityLabel(Text(title)) }
@@ -49,7 +49,7 @@ private struct ActivityButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(Typography.sectionTitle)
+            .font(ActivityFont.title)
             .padding(.horizontal, Spacing.small)
             .frame(maxWidth: isMain ? .infinity : nil, minHeight: height)
             .frame(minWidth: ActivityLayout.smallestButtonWidth)

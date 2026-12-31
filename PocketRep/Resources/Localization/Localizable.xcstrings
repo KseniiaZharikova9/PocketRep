@@ -127,6 +127,24 @@
         }
       }
     },
+    "activity.sixOrMore" : {
+      "comment" : "Lock Screen: a short button for six or more reps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6+"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6+"
+          }
+        }
+      }
+    },
     "activity.walk" : {
       "comment" : "Lock Screen: length and speed of the walk.",
       "extractionState" : "manual",

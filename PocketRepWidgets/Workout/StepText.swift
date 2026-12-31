@@ -12,21 +12,18 @@ struct StepText: View {
                 Spacer(minLength: Spacing.xSmall)
                 if content.state.pauseButton != nil { workoutTime }
             }
-            .font(Typography.caption)
+            .font(ActivityFont.caption)
             .foregroundStyle(Palette.caption)
             HStack(alignment: .firstTextBaseline, spacing: Spacing.small) {
-                FittingText(
-                    content.step.title, font: Typography.sectionTitle, smallerFont: Typography.rowDetail.weight(.semibold),
-                    smallerLines: titleLines
-                )
-                .frame(maxWidth: .infinity, alignment: .leading)
+                StepTitle(title: content.step.title, lines: titleLines)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 if let timer = content.timer {
                     ActivityTimer(timer: timer, pausedAt: content.state.pausedAt, width: ActivityLayout.timerWidth)
-                        .font(Typography.value)
+                        .font(ActivityFont.value)
                 }
             }
             if let detail = content.step.detail {
-                FittingText(detail, font: Typography.rowDetail, smallerFont: Typography.caption)
+                FittingText(detail, font: ActivityFont.detail, smallerFont: ActivityFont.caption)
             }
         }
     }

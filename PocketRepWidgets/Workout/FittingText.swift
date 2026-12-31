@@ -1,26 +1,41 @@
 import SwiftUI
 
-/// One line in the normal size, or the smaller font where that does not fit.
-/// The system draws a text with only a scale factor too small, also when there is enough room.
+/// One line in the normal size, or a smaller one where that does not fit.
 struct FittingText: View {
     let text: String
     let font: Font
     let smallerFont: Font
-    var smallerLines = 1
 
-    init(_ text: String, font: Font, smallerFont: Font, smallerLines: Int = 1) {
+    init(_ text: String, font: Font, smallerFont: Font) {
         self.text = text
         self.font = font
         self.smallerFont = smallerFont
-        self.smallerLines = smallerLines
     }
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
-            Text(text).font(font).lineLimit(1)
-            // A second line is easier to read than a very small one.
-            Text(text).font(smallerFont).lineLimit(smallerLines)
-                .minimumScaleFactor(smallerLines > 1 ? 1 : ActivityLayout.smallestTextScale)
+            Text(text).font(font).fixedSize()
+            Text(text).font(smallerFont).lineLimit(1).minimumScaleFactor(ActivityLayout.smallestTextScale)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
+}
+
+/// Exercises have long names. A second line is easier to read than a very small one.
+struct StepTitle: View {
+    let title: String
+    let lines: Int
+
+    var body: some View {
+        if lines > 1 {
+            ViewThatFits(in: .horizontal) {
+                Text(title).font(ActivityFont.title).fixedSize()
+                Text(title).font(Self.smallerFont).lineLimit(lines).fixedSize(horizontal: false, vertical: true)
+            }
+        } else {
+            FittingText(title, font: ActivityFont.title, smallerFont: Self.smallerFont)
+        }
+    }
+
+    private static let smallerFont = ActivityFont.smallTitle
 }
