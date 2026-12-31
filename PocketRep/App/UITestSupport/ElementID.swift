@@ -1,0 +1,104 @@
+/// Names of the elements the tap tests look for. One file for the app and the tests. VoiceOver never reads them.
+struct ElementID: Hashable, Sendable {
+    let name: String
+
+    private init(_ parts: Any...) { name = parts.map { "\($0)" }.joined(separator: ".") }
+}
+
+// MARK: Language
+
+extension ElementID {
+    static let languageMenu = ElementID("language", "menu")
+}
+
+// MARK: New block
+
+extension ElementID {
+    /// On the card of the finished block.
+    static let finishedBlockNext = ElementID("block", "next")
+    static let startBlock = ElementID("block", "start")
+    static let skipOffers = ElementID("block", "skip")
+    static let sameBodyWeight = ElementID("bodyWeight", "same")
+    static let updateBodyWeight = ElementID("bodyWeight", "update")
+    static let undoChange = ElementID("change", "undo")
+
+    static func levelAnswer(accepts: Bool) -> ElementID { ElementID("block", "level", accepts) }
+    static func offerAnswer(_ exercise: String, accepts: Bool) -> ElementID { ElementID("block", "offer", exercise, accepts) }
+}
+
+// MARK: Plan and history
+
+extension ElementID {
+    static let allWeeks = ElementID("plan", "allWeeks")
+    static let sources = ElementID("plan", "sources")
+    static let bringBack = ElementID("plan", "bringBack")
+    static let startOver = ElementID("plan", "startOver")
+    static let confirmStartOver = ElementID("plan", "confirmStartOver")
+
+    static let finishedWorkout = ElementID("history", "session")
+    static let exerciseHistory = ElementID("history", "exercise")
+    static let editWorkout = ElementID("history", "edit")
+
+    static func workout(week: Int, day: Int) -> ElementID { ElementID("session", week, day) }
+    static func daysChoice(_ days: Int) -> ElementID { ElementID("settings", "days", days) }
+}
+
+// MARK: Onboarding
+
+extension ElementID {
+    static let begin = ElementID("onboarding", "begin")
+    static let nextStep = ElementID("onboarding", "next")
+    static let createPlan = ElementID("onboarding", "create")
+}
+
+// MARK: Adjust
+
+extension ElementID {
+    static let adjust = ElementID("adjust", "open")
+    static let applyChange = ElementID("adjust", "apply")
+    static let cancelChange = ElementID("adjust", "cancel")
+    static let closeAnswer = ElementID("adjust", "closeAnswer")
+    static let oneExerciseHurts = ElementID("adjust", "oneExerciseHurts")
+    static let tooEasy = ElementID("adjust", "tooEasy")
+    static let tooHard = ElementID("adjust", "tooHard")
+    static let tired = ElementID("adjust", "tired")
+    static let stillIll = ElementID("adjust", "stillIll")
+    static let recovered = ElementID("adjust", "recovered")
+    static let leaveOut = ElementID("adjust", "leaveOut")
+    static let makeEasier = ElementID("adjust", "makeEasier")
+
+    static func adjustTopic(_ topic: AdjustTopic) -> ElementID { ElementID("adjust", "topic", topic) }
+    static func timeLimit(minutes: Int) -> ElementID { ElementID("adjust", "minutes", minutes) }
+    static func soreArea(_ area: String) -> ElementID { ElementID("adjust", "sore", area) }
+    static func hurtingArea(_ area: String) -> ElementID { ElementID("adjust", "hurts", area) }
+    static func moreWork(for muscle: String) -> ElementID { ElementID("adjust", "focus", muscle) }
+    static func exerciseChoice(_ exercise: String) -> ElementID { ElementID("adjust", "exercise", exercise) }
+}
+
+// MARK: Workout
+
+extension ElementID {
+    static let startWorkout = ElementID("workout", "start")
+    static let closeWorkout = ElementID("workout", "close")
+    static let keepWorkout = ElementID("workout", "keep")
+    static let resumeWorkout = ElementID("workout", "resume")
+    static let setDone = ElementID("workout", "setDone")
+    static func set(_ number: Int) -> ElementID { ElementID("workout", "set", number) }
+    static let nextExercise = ElementID("workout", "next")
+    static let finishWorkout = ElementID("workout", "finish")
+
+    static let openSwap = ElementID("swap", "open")
+    static let closeSwap = ElementID("swap", "close")
+    static let confirmSwap = ElementID("swap", "yes")
+    static let declineSwap = ElementID("swap", "no")
+
+    static let startWalk = ElementID("walk", "start")
+    static let walkTimer = ElementID("walk", "timer")
+    static let walkDone = ElementID("walk", "done")
+    static let skipWalk = ElementID("walk", "skip")
+
+    static func walkLine(_ place: String) -> ElementID { ElementID("walk", "line", place) }
+    static func swapChoice(_ exercise: String) -> ElementID { ElementID("swap", "exercise", exercise) }
+    static func repsInReserve(_ answer: Int) -> ElementID { ElementID("spareReps", "\(answer)") }
+    static func firstSetAnswer(_ answer: String) -> ElementID { ElementID("repsLeft", answer) }
+}

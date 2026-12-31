@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "blocksBetweenQuestions": 2,
+  "mostChanges": 2,
+  "stall": {
+    "limits": {
+      "beginner": { "workoutsWithoutNewBest": 8, "daysWithoutNewBest": 42 },
+      "intermediate": { "workoutsWithoutNewBest": 8, "daysWithoutNewBest": 42 },
+      "advanced": { "workoutsWithoutNewBest": 12, "daysWithoutNewBest": 56 }
+    },
+    "breakDays": 14,
+    "lighterShare": 0.1,
+    "blocksAfterLighter": 2,
+    "blocksAfterSwap": 4,
+    "blocksAfterDeclined": [2, 4]
+  },
+  "topOfEquipment": {
+    "mostReps": 20,
+    "mostRepsOfSmallMuscles": 25,
+    "workouts": 2,
+    "harderWithoutHelp": {
+      "assisted-pull-up": ["pull-up"],
+      "assisted-dip": ["bench-press", "machine-chest-press"]
+    }
+  },
+  "variety": {
+    "blocksBetweenOffers": 2,
+    "blocksInPlan": 2,
+    "blocksNotUsed": 2
+  },
+  "level": {
+    "toIntermediate": { "months": 3, "workouts": 24, "blocksDone": 2, "shareRaised": 0.5 },
+    "toAdvanced": { "months": 12, "workouts": 100 },
+    "breakDays": 56,
+    "blocksAfterNo": [2, 4, 8]
+  }
+}

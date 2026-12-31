@@ -1,0 +1,32 @@
+import SwiftUI
+
+struct OnboardingView: View {
+    @State private var model: OnboardingViewModel
+    @State private var coordinator: OnboardingCoordinator
+
+    private let language: LanguageService
+    /// Nil when there is no earlier plan to bring back.
+    private let onBringBack: (() async -> Void)?
+
+    init(
+        language: LanguageService, onBringBack: (() async -> Void)? = nil, model: @autoclosure @escaping () -> OnboardingViewModel,
+        coordinator: @autoclosure @escaping () -> OnboardingCoordinator = OnboardingCoordinator()
+    ) {
+        self.language = language
+        self.onBringBack = onBringBack
+        _model = State(initialValue: model())
+        _coordinator = State(initialValue: coordinator())
+    }
+
+    var body: some View {
+        NavigationStack(path: $coordinator.path) {
+            WelcomeView(onBringBack: onBringBack) { coordinator.start() }
+                .toolbar { LanguageMenu(settings: language) }
+                .navigationDestination(for: OnboardingStep.self) { step in
+                    OnboardingStepView(step: step, model: model) { await coordinator.finish(step, onLastStep: model.createPlan) }
+                }
+        }
+        .sensoryFeedback(.impact(weight: .light), trigger: coordinator.path.count) { $1 > $0 }
+        .sensoryFeedback(trigger: model.error) { _, error in error == nil ? nil : .error }
+    }
+}

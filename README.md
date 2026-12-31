@@ -1,0 +1,122 @@
+# PocketRep
+
+An iOS 27 strength coach that runs entirely on the device.
+
+## What it does
+
+- Asks for the year of birth, weight, height, sex, goal and experience, and builds a week for an ordinary gym: full body, or upper and lower body.
+- Leads through every workout set by set: one warm-up and three working sets, each with its own weight, a looping animation and the technique of the exercise.
+- Works out the next weights from what was really lifted. The last week of a six-week block is lighter.
+- Starts every exercise with a number in kilograms from a table by sex, level, age and body weight. The question after the first working set corrects it.
+- Begins and ends every workout with an easy treadmill walk, with its speed and a timer.
+- Asks at the start of a block, at most once and only with a reason: a lighter start where a weight has held for long, a similar exercise, or the next level. Nothing changes without a yes, and one Undo takes it back.
+- Notices a break of one or two weeks and makes the return easier.
+- Changes the next workout or the plan with ready answers such as "short on time" or "something hurts". Every change is shown first and can be undone.
+- Shows the history with a chart for each exercise, and the results of each block.
+- English by default, Russian with one tap.
+
+The plan, the weights, the sets and the walks come from **rules**, not from AI. The exact numbers of sets and repetitions are the judgement of this project, based on the sources in the app. Starting weights are conservative estimates, not medical or professional advice.
+
+Two small models are in the local package `PocketRepAI`. One only records its forecast beside every result and changes nothing: all weights come from the rules. The other puts the choices for a swap in order, after the same movement. The [README of the package](Packages/PocketRepAI/README.md) says what they do and do not do.
+
+![Three screens of the app: Today with the next session, the plan for that day, and the workout with its sets](Docs/Screenshots/screens.png)
+
+## Architecture
+
+MVVM with coordinators. Dependencies go one way:
+
+```
+Features (View → ViewModel, Coordinator)
+   ├─→ Domain    plain values and rules
+   └─→ Data      TrainingStore → protocol TrainingRepository ← SwiftDataTrainingRepository
+Services  adapters ─→ PocketRepAI (knows nothing about the app)
+App       AppDependencies connects all of them
+```
+
+## Where is what
+
+| Folder | What is inside |
+|---|---|
+| `PocketRep/App` | The start: `PocketRepApp`, `RootView`, `AppCoordinator` (which screen the app opens with) and `AppDependencies`, the only place that creates concrete services. `UITestSupport` has the made-up user for UI tests; it is in Debug builds only, apart from the names of buttons. |
+| `PocketRep/Features` | One folder for each part of the app: `Onboarding`, `Today`, `Plan`, `Workout`, `Adjust`, `History`, `ExerciseDemo`. Inside: `…View`, `…ViewModel`, `…Coordinator` where screens lead to other screens, and `Components` with the small views of that part. |
+| `PocketRep/Domain/Models` | Plain values: `TrainingPlan`, `TrainingDay`, `WorkoutDraft`, `WorkoutLog`, `Exercise`, `UserProfile`. |
+| `PocketRep/Domain/Training` | The rules: `PlanBuilding`, `StartingWeights`, `Progression`, `NewBlock`, `Breaks`, `Adjustments`, `Validation`. No SwiftUI and no SwiftData. |
+| `PocketRep/Data` | `TrainingStore`, saving with SwiftData in `Persistence`, reading the JSON files in `Catalog`. |
+| `PocketRep/Services` | Notifications, language, video, and the adapters between the app and the models of the package. |
+| `PocketRep/DesignSystem` | Tokens (spacing, colours, type, icons), shared components and styles. |
+| `PocketRep/Constants` | Named values by topic. |
+| `PocketRep/Resources` | `Localization` (all texts), `TrainingData` (numbers of the rules with their sources), `ExerciseDemos`, `Assets`. |
+| `Packages/PocketRepAI` | The two models with their own tests. |
+| `Docs` | Pictures for this page. |
+| `PocketRepTests`, `PocketRepUITests` | The same folders as the app, plus `Support`, `CodeChecks`, `CaseReports` and `LongTerm`. UI tests: `Flows`, `Screens`, `Support`. |
+
+### What the endings of names mean
+
+- **View** shows, **ViewModel** decides what one screen shows, **Coordinator** owns the path and the sheets of one tab. Views ask the coordinator and never create the next screen themselves.
+- **Store** is the state all screens share, **Repository** saves and loads. There is one of each: `TrainingStore` and `SwiftDataTrainingRepository`, behind the protocol `TrainingRepository`.
+- **Builder** makes a value, **Rules** decide without a state of their own, **Validator** checks, **Adapter** connects the app to a package, **Service** talks to the system.
+
+## One tap, from the view to the storage
+
+"Done" under a set:
+
+1. `WorkoutControls` calls `WorkoutViewModel.completeSet()`.
+2. The view model marks the set in its `WorkoutDraft`, starts the rest and hands the draft to `TrainingStore.record(_:)`.
+3. The store keeps the draft, so every screen shows it, and saves it in the background with `TrainingRepository.save(_:)`.
+4. `SwiftDataTrainingRepository`, an actor away from the main thread, writes it to `StoredDraft`.
+5. If the app is closed now, the workout goes on from this set. "Finish" turns the draft into a `WorkoutLog` in `StoredWorkout`.
+
+## Saved data keeps its old names
+
+Some saved names are older than the names in the code: the class `StoredProgram`, and fields such as `slot`, `ease`, `sessions` or `barAnswers`. They stay as they are because plans and workouts on phones already use them. `CodingKeys` connect them with the present names. A renamed class or field needs a migration and a test with an old database.
+
+## Run and test
+
+Open `PocketRep.xcodeproj` in Xcode 27 or later, choose the scheme `PocketRep` and an iPhone simulator with iOS 27.
+
+- **⌘R** runs the app. For a real iPhone, create `Signing.local.xcconfig` beside the project with `DEVELOPMENT_TEAM = <your team ID>`, and use a bundle identifier of your own.
+- **⌘U** runs the unit tests and the tap tests. The tap tests are slow: they go through whole workouts in both languages.
+- The video tests and the two big case reports are in the suite `OneAtATime`, so they run one after the other. The reports keep the main thread of the test process busy for minutes, and a video cannot start on a busy main thread.
+- **Years of training.** `LongTermTests` lets invented people from `Fixtures/long-term-people.json` train with the real rules. The normal run has five months of each. Run the full five years after every change of the rules, and compare the reports before and after:
+
+  ```bash
+  TEST_RUNNER_LONG_TERM_DIR=/tmp/years xcodebuild test -scheme PocketRep -destination 'platform=iOS Simulator,name=<iPhone>' -only-testing:PocketRepTests/LongTermTests SWIFT_OPTIMIZATION_LEVEL=-O
+  ```
+
+  The folder has to exist. Everybody trains three times: without any question, with a yes to every offer, and with a no. The report has numbers for each exercise: the weights, how long there was no new best, missed repetitions, and assisted exercises that need no help any more. The people and their strength are a simple model, so compare versions of the rules with it, not real people. Strength in it does not depend on the rules, so it cannot show that an offer makes anybody stronger.
+- `swift test` in `Packages/PocketRepAI` runs the tests of the two models without a simulator.
+
+## Training log
+
+Every workout keeps what was planned and what was done: each set with its weight, repetitions, time and whether it was done or skipped, warm-up sets, the reason for an easier workout, and corrections. Swaps, plan changes and answers in Adjust are dated events. The log holds IDs and numbers only and never leaves the device.
+
+## Rules for this project
+
+- **Texts** live in `Resources/Localization/*.xcstrings` under stable keys, never in Swift. Tests use the keys too.
+- **No bare numbers.** Values with sources are in `Resources/TrainingData/*.json`. Choices of the app are in `Constants`, visual values are tokens, and a value used by one type is a named constant at its top. `BareNumberTests` reports a new number without a name. Expected values in tests may be plain numbers.
+- **Dark, monochrome, one focus per screen.** Navigation, tabs, sheets and wheels are native, and colour is used only for errors and switches. Every screen must work at the largest text size.
+- **Look at the result.** `ScreenPhotoTests` saves a picture of every screen, also at the largest text size.
+- **One format.** `xcrun swift-format format -i -r PocketRep PocketRepTests PocketRepUITests PocketRepTestSupport Packages` uses `.swift-format`: 140 characters a line.
+- **SOLID within MVVM.** One job per type, dependencies passed in, and a protocol only where a second implementation or a test needs it.
+- **No crashes by design.** Errors are typed cases without sentences, shown through the catalog and logged privately. Saved data is never deleted to recover from an error.
+
+## Stack
+
+Swift 6 language mode, SwiftUI, Observation, SwiftData in a `@ModelActor` with versioned migrations, Swift Charts, Swift Testing, MVVM with coordinators, one local Swift package. No other dependencies.
+
+## Health notice
+
+PocketRep is a personal portfolio project, not a medical device and not medical advice. No doctor or qualified coach has reviewed it, and its safety checks can miss things. Ask a doctor before you start if you have a health condition, are pregnant or have not trained for a long time, and stop when something hurts. You use it at your own risk.
+
+## Credits
+
+- **Exercise animations:** made for this app. The body, its rig and skin weights come from the assets of [MakeHuman](https://static.makehumancommunity.org) and [MPFB](https://static.makehumancommunity.org/mpfb.html), which are CC0; part of them was taken from the copy inside [Anny](https://github.com/naver/anny) by NAVER. The gym machines are generic models without brands. The technique was compared with published guides, but no human trainer has reviewed it.
+- **Starting weights:** one source is the data of "Long-term time-course of strength adaptation to minimal dose resistance training" by James Steele, James Fisher, Jürgen Giessing, Patroklos Androulakis-Korakakis, Milo Wolf, Bram Kroeske and Rob Reuters, with training logs of fit20 International BV ([OSF](https://osf.io/jn6ay/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Changes: only percentiles of first sessions were calculated for this app, and the data itself is not here. The authors have not reviewed or endorsed the app. All sources are in `StartingWeights.json`.
+- **Rules:** the sources are listed in the app under "Sources", and in the JSON files of `Resources/TrainingData`.
+- **The two models:** data and licences are in the [README of the package](Packages/PocketRepAI/README.md).
+
+The raw research data and the training scripts are not in this repository.
+
+## Licence
+
+The code is under the [MIT License](LICENSE). The research data behind the starting weights and the models stays under the licences of its authors, named in the credits above.

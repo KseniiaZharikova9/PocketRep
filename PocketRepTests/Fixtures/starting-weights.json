@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Woman, beginner, 28 years, 60 kg",
+    "person": { "sex": "female", "experience": "beginner", "age": 28, "bodyWeightKg": 60 },
+    "weightsKg": {
+      "leg-press": 40, "machine-chest-press": 15, "lat-pulldown": 20, "dumbbell-curl": 3,
+      "dumbbell-lateral-raise": 2, "dumbbell-press": 4, "goblet-squat": 8
+    }
+  },
+  {
+    "name": "Man, beginner, 30 years, 80 kg",
+    "person": { "sex": "male", "experience": "beginner", "age": 30, "bodyWeightKg": 80 },
+    "weightsKg": {
+      "leg-press": 60, "machine-chest-press": 25, "lat-pulldown": 30, "dumbbell-curl": 5,
+      "dumbbell-lateral-raise": 4, "dumbbell-press": 6, "goblet-squat": 10
+    }
+  },
+  {
+    "name": "A tie goes down: 25 x 0.9 = 22.5",
+    "person": { "sex": "male", "experience": "beginner", "age": 55, "bodyWeightKg": 80 },
+    "weightsKg": { "machine-chest-press": 20 }
+  },
+  {
+    "name": "Help goes up: 80 x 0.55 = 44",
+    "person": { "sex": "male", "experience": "beginner", "age": 30, "bodyWeightKg": 80 },
+    "weightsKg": { "assisted-dip": 45 }
+  },
+  {
+    "name": "Never more help than 60 x 0.85 = 51",
+    "person": { "sex": "female", "experience": "beginner", "age": 70, "bodyWeightKg": 60 },
+    "weightsKg": { "assisted-pull-up": 50 }
+  },
+  {
+    "name": "Plates are saved for both sides",
+    "person": { "sex": "male", "experience": "beginner", "age": 30, "bodyWeightKg": 80 },
+    "weightsKg": { "hack-squat": 20 }
+  }
+]

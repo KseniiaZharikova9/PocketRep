@@ -1,0 +1,6602 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "abCrunchMachine.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulling with your arms."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы тянете руками."
+          }
+        }
+      }
+    },
+    "abCrunchMachine.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sit or lie back with your feet under the pads, as the machine asks."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сядьте или лягте, стопы под валиками, как показано на тренажёре."
+          }
+        }
+      }
+    },
+    "abCrunchMachine.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold the handles."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возьмитесь за ручки."
+          }
+        }
+      }
+    },
+    "abCrunchMachine.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breathe out and curl forward with your stomach muscles."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На выдохе скручивайтесь вперёд мышцами живота."
+          }
+        }
+      }
+    },
+    "abCrunchMachine.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возвращайтесь медленно."
+          }
+        }
+      }
+    },
+    "abCrunchMachine.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your lower back or neck hurts."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Болит поясница или шея."
+          }
+        }
+      }
+    },
+    "assistedDip.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Going deeper than your shoulders like."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы опускаетесь глубже, чем удобно плечам."
+          }
+        }
+      }
+    },
+    "assistedDip.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the help weight. More weight makes it easier."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите вес помощи. Больше вес, легче движение."
+          }
+        }
+      }
+    },
+    "assistedDip.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold the lower handles, then put your knees on the pad with your arms straight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возьмитесь за нижние ручки, встаньте коленями на подушку, руки прямые."
+          }
+        }
+      }
+    },
+    "assistedDip.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bend your elbows to about 90 degrees and keep them close to you."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Согните локти примерно до 90 градусов, держите их близко к себе."
+          }
+        }
+      }
+    },
+    "assistedDip.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push back up."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отожмитесь вверх."
+          }
+        }
+      }
+    },
+    "assistedDip.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The front of your shoulder hurts. Go less deep or add more help."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Болит передняя часть плеча. Опускайтесь меньше или добавьте помощь."
+          }
+        }
+      }
+    },
+    "assistedPullUp.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Picking less help than you need, so the reps get short."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Помощи слишком мало, и повторы становятся короткими."
+          }
+        }
+      }
+    },
+    "assistedPullUp.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the help weight. More weight makes it easier."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите вес помощи. Больше вес, легче движение."
+          }
+        }
+      }
+    },
+    "assistedPullUp.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold the wide handles and put your knees on the pad."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возьмитесь за широкие ручки, колени на подушку."
+          }
+        }
+      }
+    },
+    "assistedPullUp.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pull your shoulders down and back, then drive your elbows down."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опустите и сведите плечи, затем ведите локти вниз."
+          }
+        }
+      }
+    },
+    "assistedPullUp.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower slowly until your arms are straight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опускайтесь медленно до прямых рук."
+          }
+        }
+      }
+    },
+    "assistedPullUp.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your shoulders hurt or you cannot lower slowly. Add more help."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Болят плечи или не получается опускаться медленно. Добавьте помощь."
+          }
+        }
+      }
+    },
+    "backExtension.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swinging up, or going past a straight line."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рывок вверх или прогиб назад выше прямой линии."
+          }
+        }
+      }
+    },
+    "backExtension.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set the pad so its edge is just below the crease of your hips and secure your feet."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Край подушки чуть ниже сгиба таза, стопы закреплены."
+          }
+        }
+      }
+    },
+    "backExtension.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cross your arms and make one straight line from head to heels."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скрестите руки, тело от головы до пяток прямое."
+          }
+        }
+      }
+    },
+    "backExtension.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bend forward at the hips with a straight back."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наклонитесь в тазу с ровной спиной."
+          }
+        }
+      }
+    },
+    "backExtension.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lift until your body is straight again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поднимайтесь, пока тело снова не станет прямым."
+          }
+        }
+      }
+    },
+    "backExtension.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your back rounds or hurts."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спина округляется или болит."
+          }
+        }
+      }
+    },
+    "backSquat.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leaning far forward because the weight is too heavy."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сильный наклон вперёд из-за слишком большого веса."
+          }
+        }
+      }
+    },
+    "backSquat.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set the safety bars just below your lowest position and the bar at upper chest height."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поставьте страховочные упоры чуть ниже нижней точки, а гриф на уровень верха груди."
+          }
+        }
+      }
+    },
+    "backSquat.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rest the bar on your upper back, never on your neck, and take one step back."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Положите гриф на верх спины, никогда не на шею, и сделайте шаг назад."
+          }
+        }
+      }
+    },
+    "backSquat.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breathe in, brace, then push your hips back and bend your knees."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вдохните, напрягите корпус, отведите таз назад и согните колени."
+          }
+        }
+      }
+    },
+    "backSquat.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go down until your thighs are about parallel to the floor."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опускайтесь, пока бёдра не станут примерно параллельны полу."
+          }
+        }
+      }
+    },
+    "backSquat.step5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive up with a straight back and breathe out near the top."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вставайте с ровной спиной, выдох ближе к верху."
+          }
+        }
+      }
+    },
+    "backSquat.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your back rounds, your heels lift or it is painful. Lower the weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спина округляется, пятки отрываются или больно. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "barbellCurl.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swinging the bar or arching your back."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Раскачивание грифа или прогиб в спине."
+          }
+        }
+      }
+    },
+    "barbellCurl.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold the bar with your palms facing up, hands shoulder-width apart."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возьмите гриф ладонями вверх, руки на ширине плеч."
+          }
+        }
+      }
+    },
+    "barbellCurl.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stand tall and brace."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Встаньте прямо и напрягите корпус."
+          }
+        }
+      }
+    },
+    "barbellCurl.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Curl the bar up with your elbows close to your body."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поднимите гриф, локти близко к телу."
+          }
+        }
+      }
+    },
+    "barbellCurl.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower it slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Медленно опустите."
+          }
+        }
+      }
+    },
+    "barbellCurl.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have to swing or your wrists hurt. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приходится раскачиваться или болят запястья. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "barbellRdl.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rounding your lower back or letting the bar drift away."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поясница округляется или гриф уходит от ног."
+          }
+        }
+      }
+    },
+    "barbellRdl.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take the bar from a rack at thigh height, hands about shoulder-width apart."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Снимите гриф со стойки на высоте бёдер, руки примерно на ширине плеч."
+          }
+        }
+      }
+    },
+    "barbellRdl.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stand hip-width apart with your knees slightly bent."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стопы на ширине таза, колени чуть согнуты."
+          }
+        }
+      }
+    },
+    "barbellRdl.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push your hips back and slide the bar down your thighs."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отведите таз назад и ведите гриф вдоль бёдер."
+          }
+        }
+      }
+    },
+    "barbellRdl.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop when you feel the back of your thighs, between knee and mid-shin."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остановитесь, когда почувствуете заднюю часть бёдер: между коленом и серединой голени."
+          }
+        }
+      }
+    },
+    "barbellRdl.step5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive your hips forward to stand up."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подайте таз вперёд и выпрямитесь."
+          }
+        }
+      }
+    },
+    "barbellRdl.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your back starts to round or it is painful."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спина начинает округляться или больно."
+          }
+        }
+      }
+    },
+    "barbellRow.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jerking your torso to move the bar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рывки корпусом."
+          }
+        }
+      }
+    },
+    "barbellRow.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take the bar from a rack with your palms facing down."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Снимите гриф со стойки, ладони смотрят вниз."
+          }
+        }
+      }
+    },
+    "barbellRow.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bend forward at the hips with a flat back and slightly bent knees."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наклонитесь в тазу, спина ровная, колени чуть согнуты."
+          }
+        }
+      }
+    },
+    "barbellRow.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let your arms hang straight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Руки свободно висят."
+          }
+        }
+      }
+    },
+    "barbellRow.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pull the bar toward your belly button, then lower it slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тяните гриф к пупку и медленно опускайте."
+          }
+        }
+      }
+    },
+    "barbellRow.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your back rounds or it is painful."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спина округляется или больно."
+          }
+        }
+      }
+    },
+    "benchPress.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bouncing the bar or lifting your hips off the bench."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Гриф отскакивает от груди или таз отрывается от скамьи."
+          }
+        }
+      }
+    },
+    "benchPress.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lie with your eyes under the bar and your feet flat on the floor."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лягте так, чтобы глаза были под грифом, стопы полностью на полу."
+          }
+        }
+      }
+    },
+    "benchPress.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grip slightly wider than your shoulders and pull your shoulder blades back."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возьмите гриф чуть шире плеч и сведите лопатки."
+          }
+        }
+      }
+    },
+    "benchPress.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower the bar with control to about nipple level."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подконтрольно опустите гриф примерно на уровень сосков."
+          }
+        }
+      }
+    },
+    "benchPress.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press up until your elbows are straight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жмите вверх, пока локти не выпрямятся."
+          }
+        }
+      }
+    },
+    "benchPress.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have shoulder pain, or no safety bars and no spotter for a hard set."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Болит плечо, или на тяжёлом подходе нет ни упоров, ни страхующего."
+          }
+        }
+      }
+    },
+    "bicepsCurlMachine.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lifting your elbows off the pad."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Локти отрываются от подушки."
+          }
+        }
+      }
+    },
+    "bicepsCurlMachine.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sit so your elbows line up with the pivot of the machine."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сядьте, чтобы локти были на уровне оси тренажёра."
+          }
+        }
+      }
+    },
+    "bicepsCurlMachine.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rest your upper arms on the pad and hold the handles with your palms up."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Положите плечи на подушку, возьмитесь за ручки ладонями вверх."
+          }
+        }
+      }
+    },
+    "bicepsCurlMachine.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Curl toward your shoulders with straight wrists."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Согните руки к плечам, запястья прямые."
+          }
+        }
+      }
+    },
+    "bicepsCurlMachine.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опускайте медленно."
+          }
+        }
+      }
+    },
+    "bicepsCurlMachine.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your elbows hurt. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Болят локти. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "birdDog.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letting your lower back sag or your hips turn."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поясница провисает или таз разворачивается."
+          }
+        }
+      }
+    },
+    "birdDog.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kneel with your hands under your shoulders and your knees under your hips."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Встаньте на четвереньки: ладони под плечами, колени под тазом."
+          }
+        }
+      }
+    },
+    "birdDog.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brace so your back stays still."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напрягите корпус, чтобы спина не двигалась."
+          }
+        }
+      }
+    },
+    "birdDog.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reach one leg back and the opposite arm forward."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вытяните одну ногу назад и противоположную руку вперёд."
+          }
+        }
+      }
+    },
+    "birdDog.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower and switch sides."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опустите и смените сторону."
+          }
+        }
+      }
+    },
+    "birdDog.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You cannot keep your lower back still or it is painful."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не получается удержать поясницу неподвижно или больно."
+          }
+        }
+      }
+    },
+    "bodyweightSquat.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letting your heels lift or your back round."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пятки отрываются или спина округляется."
+          }
+        }
+      }
+    },
+    "bodyweightSquat.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stand slightly wider than your hips with your toes turned out a little."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Встаньте чуть шире таза, носки немного в стороны."
+          }
+        }
+      }
+    },
+    "bodyweightSquat.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brace, then push your hips back and bend your knees."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напрягите корпус, отведите таз назад и согните колени."
+          }
+        }
+      }
+    },
+    "bodyweightSquat.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go down until your thighs are about parallel to the floor."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опускайтесь, пока бёдра не станут примерно параллельны полу."
+          }
+        }
+      }
+    },
+    "bodyweightSquat.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive through your feet to stand up."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оттолкнитесь стопами и встаньте."
+          }
+        }
+      }
+    },
+    "bodyweightSquat.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your heels lift, your back rounds or it is painful. Use a smaller range."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пятки отрываются, спина округляется или больно. Приседайте не так глубоко."
+          }
+        }
+      }
+    },
+    "cableCrunch.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sitting back on your heels or pulling with your arms."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы садитесь на пятки или тянете руками."
+          }
+        }
+      }
+    },
+    "cableCrunch.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attach a rope to the high pulley and kneel in front of it."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрепите канат на верхнем блоке и встаньте перед ним на колени."
+          }
+        }
+      }
+    },
+    "cableCrunch.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold the rope at your head and keep your hips still."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Держите канат у головы, таз неподвижен."
+          }
+        }
+      }
+    },
+    "cableCrunch.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Curl your shoulders toward your hips."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скручивайте плечи к тазу."
+          }
+        }
+      }
+    },
+    "cableCrunch.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возвращайтесь медленно."
+          }
+        }
+      }
+    },
+    "cableCrunch.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your lower back or neck hurts."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Болит поясница или шея."
+          }
+        }
+      }
+    },
+    "cableFly.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swinging your body to bring the handles together."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Раскачивание корпуса, чтобы свести рукоятки."
+          }
+        }
+      }
+    },
+    "cableFly.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set both pulleys high and stand in the middle with one foot forward."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оба блока вверху, встаньте посередине, одна нога впереди."
+          }
+        }
+      }
+    },
+    "cableFly.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brace and lean forward a little."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напрягите корпус и немного наклонитесь вперёд."
+          }
+        }
+      }
+    },
+    "cableFly.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bring the handles together in front of you."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сведите рукоятки перед собой."
+          }
+        }
+      }
+    },
+    "cableFly.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let your arms open slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Медленно разведите руки."
+          }
+        }
+      }
+    },
+    "cableFly.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your shoulders hurt or you have to swing. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Болят плечи или приходится раскачиваться. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "chestSupportedRow.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulling with your hands and skipping the squeeze."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тяга кистями, без сведения лопаток."
+          }
+        }
+      }
+    },
+    "chestSupportedRow.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set the machine so your chest is firmly on the pad and you can reach the handles."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройте тренажёр: грудь плотно на подушке, руки достают до ручек."
+          }
+        }
+      }
+    },
+    "chestSupportedRow.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start with your arms straight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начните с прямых рук."
+          }
+        }
+      }
+    },
+    "chestSupportedRow.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pull the handles back and lead with your elbows."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тяните ручки назад, ведите локтями."
+          }
+        }
+      }
+    },
+    "chestSupportedRow.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Squeeze your shoulder blades, then return slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сведите лопатки и медленно вернитесь."
+          }
+        }
+      }
+    },
+    "chestSupportedRow.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your chest lifts off the pad to finish the rep. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Грудь отрывается от подушки в конце повтора. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "deadBug.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letting your lower back lift off the floor."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поясница отрывается от пола."
+          }
+        }
+      }
+    },
+    "deadBug.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lie on your back with your arms up and your hips and knees bent to 90 degrees."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лягте на спину, руки вверх, таз и колени согнуты на 90 градусов."
+          }
+        }
+      }
+    },
+    "deadBug.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press your lower back into the floor."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прижмите поясницу к полу."
+          }
+        }
+      }
+    },
+    "deadBug.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reach one arm back and the opposite leg out, just above the floor."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отведите одну руку назад и вытяните противоположную ногу чуть выше пола."
+          }
+        }
+      }
+    },
+    "deadBug.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return and switch sides. Keep breathing."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вернитесь и смените сторону. Дышите."
+          }
+        }
+      }
+    },
+    "deadBug.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your lower back lifts and you cannot fix it. Reach less far."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поясница отрывается, и исправить не получается. Уменьшите размах."
+          }
+        }
+      }
+    },
+    "deadlift.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letting your back round."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спина округляется."
+          }
+        }
+      }
+    },
+    "deadlift.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stand with the bar over the middle of your feet."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Встаньте так, чтобы гриф был над серединой стоп."
+          }
+        }
+      }
+    },
+    "deadlift.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push your hips back and hold the bar just outside your legs, chest up."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отведите таз назад, возьмите гриф чуть шире ног, грудь вперёд."
+          }
+        }
+      }
+    },
+    "deadlift.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push through your heels and keep the bar close as you stand up."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Толкайтесь пятками и вставайте, гриф близко к телу."
+          }
+        }
+      }
+    },
+    "deadlift.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push your hips back first to lower it."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы опустить, сначала отведите таз назад."
+          }
+        }
+      }
+    },
+    "deadlift.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your back starts to round or it is painful. Lower the weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спина начинает округляться или больно. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "dumbbellBenchPress.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lifting your hips or head off the bench."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Таз или голова отрывается от скамьи."
+          }
+        }
+      }
+    },
+    "dumbbellBenchPress.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sit with the dumbbells on your thighs, then lie back and bring them to chest level."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сядьте с гантелями на бёдрах, лягте и поднимите их к груди."
+          }
+        }
+      }
+    },
+    "dumbbellBenchPress.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep your feet flat and your wrists straight above your elbows."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стопы на полу, запястья прямо над локтями."
+          }
+        }
+      }
+    },
+    "dumbbellBenchPress.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press up until the dumbbells are above your chest."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жмите вверх, пока гантели не окажутся над грудью."
+          }
+        }
+      }
+    },
+    "dumbbellBenchPress.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower with both arms at the same speed."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опускайте обе руки с одной скоростью."
+          }
+        }
+      }
+    },
+    "dumbbellBenchPress.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your shoulders hurt or one arm cannot keep up. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Болят плечи или одна рука не успевает. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "dumbbellCurl.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swinging or letting your elbows drift."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Раскачивание или локти уходят от боков."
+          }
+        }
+      }
+    },
+    "dumbbellCurl.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stand tall with a dumbbell in each hand and your palms forward."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Встаньте прямо, по гантели в руке, ладони вперёд."
+          }
+        }
+      }
+    },
+    "dumbbellCurl.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuck your elbows against your sides."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прижмите локти к бокам."
+          }
+        }
+      }
+    },
+    "dumbbellCurl.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Curl the weights toward your shoulders."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поднимите гантели к плечам."
+          }
+        }
+      }
+    },
+    "dumbbellCurl.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower slowly until your arms are straight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Медленно опустите до прямых рук."
+          }
+        }
+      }
+    },
+    "dumbbellCurl.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have to swing or it is painful. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приходится раскачиваться или больно. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "dumbbellLateralRaise.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lifting above shoulder height or swinging your body."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подъём выше плеч или раскачивание."
+          }
+        }
+      }
+    },
+    "dumbbellLateralRaise.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stand with soft knees and a dumbbell in each hand."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Встаньте с мягкими коленями, по гантели в каждой руке."
+          }
+        }
+      }
+    },
+    "dumbbellLateralRaise.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brace your core and keep your thumbs pointing forward."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напрягите корпус, большие пальцы смотрят вперёд."
+          }
+        }
+      }
+    },
+    "dumbbellLateralRaise.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raise your arms out to the sides up to shoulder height."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поднимите руки в стороны до уровня плеч."
+          }
+        }
+      }
+    },
+    "dumbbellLateralRaise.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Медленно опустите."
+          }
+        }
+      }
+    },
+    "dumbbellLateralRaise.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The movement is painful."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Движение вызывает боль."
+          }
+        }
+      }
+    },
+    "dumbbellPress.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arching your lower back at the top."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прогиб в пояснице вверху."
+          }
+        }
+      }
+    },
+    "dumbbellPress.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sit with your back supported and your feet flat on the floor."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сядьте с опорой для спины, стопы полностью на полу."
+          }
+        }
+      }
+    },
+    "dumbbellPress.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold the dumbbells at shoulder level with straight wrists."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Держите гантели у плеч, запястья прямые."
+          }
+        }
+      }
+    },
+    "dumbbellPress.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breathe out and press up without arching your back."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На выдохе жмите вверх, не прогибая спину."
+          }
+        }
+      }
+    },
+    "dumbbellPress.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breathe in and lower slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На вдохе медленно опустите."
+          }
+        }
+      }
+    },
+    "dumbbellPress.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The movement is painful."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Движение вызывает боль."
+          }
+        }
+      }
+    },
+    "dumbbellRdl.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rounding your lower back."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поясница округляется."
+          }
+        }
+      }
+    },
+    "dumbbellRdl.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stand hip-width apart with the dumbbells in front of your thighs and your knees slightly bent."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стопы на ширине таза, гантели перед бёдрами, колени чуть согнуты."
+          }
+        }
+      }
+    },
+    "dumbbellRdl.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push your hips back and keep the weights close to your legs."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отведите таз назад, гантели ведите близко к ногам."
+          }
+        }
+      }
+    },
+    "dumbbellRdl.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower until you feel the back of your thighs, usually around knee height."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опускайте, пока не почувствуете заднюю часть бёдер, обычно около колен."
+          }
+        }
+      }
+    },
+    "dumbbellRdl.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive your hips forward to stand up."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подайте таз вперёд и выпрямитесь."
+          }
+        }
+      }
+    },
+    "dumbbellRdl.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your back starts to round or it is painful."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спина начинает округляться или больно."
+          }
+        }
+      }
+    },
+    "dumbbellSplitSquat.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letting your front knee cave in."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переднее колено уходит внутрь."
+          }
+        }
+      }
+    },
+    "dumbbellSplitSquat.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold a dumbbell in each hand at your sides."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Держите по гантели в каждой руке по бокам."
+          }
+        }
+      }
+    },
+    "dumbbellSplitSquat.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take a long step forward and set your feet slightly apart for balance."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сделайте длинный шаг вперёд, стопы немного врозь для равновесия."
+          }
+        }
+      }
+    },
+    "dumbbellSplitSquat.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep your back straight and drop your hips straight down until your back knee is just above the floor."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "С ровной спиной опускайте таз прямо вниз, пока заднее колено не окажется почти у пола."
+          }
+        }
+      }
+    },
+    "dumbbellSplitSquat.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push through your front foot to come up, then switch sides after the set."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оттолкнитесь передней ногой. После подхода смените ногу."
+          }
+        }
+      }
+    },
+    "dumbbellSplitSquat.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You lose your balance or it is painful. Go back to no weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы теряете равновесие или вам больно. Вернитесь к варианту без веса."
+          }
+        }
+      }
+    },
+    "facePull.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leaning back to pull more weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наклон назад, чтобы тянуть больше."
+          }
+        }
+      }
+    },
+    "facePull.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set the pulley just above head height and hold the rope with your palms facing in."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Блок чуть выше головы, возьмите канат ладонями друг к другу."
+          }
+        }
+      }
+    },
+    "facePull.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step back into a split stance and brace."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отступите назад, одна нога впереди, напрягите корпус."
+          }
+        }
+      }
+    },
+    "facePull.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pull the rope toward your forehead with your elbows high."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тяните канат ко лбу, локти высоко."
+          }
+        }
+      }
+    },
+    "facePull.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Squeeze your shoulder blades, then return slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сведите лопатки и медленно вернитесь."
+          }
+        }
+      }
+    },
+    "facePull.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your shoulders hurt or you have to lean. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Болят плечи или приходится отклоняться. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "gluteBridge.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arching your lower back to get higher."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прогиб в пояснице, чтобы подняться выше."
+          }
+        }
+      }
+    },
+    "gluteBridge.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lie on your back with your knees bent and your feet hip-width apart."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лягте на спину, колени согнуты, стопы на ширине таза."
+          }
+        }
+      }
+    },
+    "gluteBridge.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tighten your glutes and lift your hips."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напрягите ягодицы и поднимите таз."
+          }
+        }
+      }
+    },
+    "gluteBridge.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop when your knees, hips and shoulders are in line."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остановитесь, когда колени, таз и плечи на одной линии."
+          }
+        }
+      }
+    },
+    "gluteBridge.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опускайтесь медленно."
+          }
+        }
+      }
+    },
+    "gluteBridge.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The movement is painful."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Движение вызывает боль."
+          }
+        }
+      }
+    },
+    "gluteKickbackMachine.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arching your lower back to push further."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прогиб в пояснице, чтобы толкнуть дальше."
+          }
+        }
+      }
+    },
+    "gluteKickbackMachine.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stand on the platform with the roller behind the thigh of your working leg."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Встаньте на платформу так, чтобы валик был за бедром рабочей ноги."
+          }
+        }
+      }
+    },
+    "gluteKickbackMachine.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold the handles and brace your middle."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возьмитесь за ручки и напрягите корпус."
+          }
+        }
+      }
+    },
+    "gluteKickbackMachine.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push back until your hip is straight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Толкайте ногу назад, пока таз не выпрямится."
+          }
+        }
+      }
+    },
+    "gluteKickbackMachine.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return slowly. Finish one side, then switch."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возвращайте медленно. Закончите одну сторону, потом смените."
+          }
+        }
+      }
+    },
+    "gluteKickbackMachine.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your lower back takes over or it is painful."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Работает поясница или больно."
+          }
+        }
+      }
+    },
+    "gobletSquat.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letting your back round or your heels lift."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спина округляется или пятки отрываются."
+          }
+        }
+      }
+    },
+    "gobletSquat.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold one dumbbell upright in front of your chest."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Держите одну гантель вертикально у груди."
+          }
+        }
+      }
+    },
+    "gobletSquat.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stand with your feet about shoulder-width apart, elbows close to your ribs."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стопы примерно на ширине плеч, локти близко к рёбрам."
+          }
+        }
+      }
+    },
+    "gobletSquat.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Squat down with a straight back."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приседайте с ровной спиной."
+          }
+        }
+      }
+    },
+    "gobletSquat.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push both feet into the floor to stand up."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оттолкнитесь обеими стопами и встаньте."
+          }
+        }
+      }
+    },
+    "gobletSquat.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your back rounds or it is painful."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спина округляется или больно."
+          }
+        }
+      }
+    },
+    "hackSquat.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letting your knees fall inward."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Колени уходят внутрь."
+          }
+        }
+      }
+    },
+    "hackSquat.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press your back into the pad with your feet shoulder-width apart on the platform."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прижмите спину к подушке, стопы на платформе на ширине плеч."
+          }
+        }
+      }
+    },
+    "hackSquat.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Release the safety handles."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Снимите фиксаторы."
+          }
+        }
+      }
+    },
+    "hackSquat.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bend your knees slowly to about 90 degrees with your knees in line with your toes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Медленно согните колени примерно до 90 градусов, колени по линии носков."
+          }
+        }
+      }
+    },
+    "hackSquat.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push through your feet to come up without locking your knees. Lock the machine to finish."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Встаньте, не выпрямляя колени до упора. В конце зафиксируйте тренажёр."
+          }
+        }
+      }
+    },
+    "hackSquat.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your back leaves the pad or your knees hurt. Go less deep or use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спина отходит от подушки или болят колени. Приседайте выше или уменьшите вес."
+          }
+        }
+      }
+    },
+    "hipAbductionMachine.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rocking your upper body to move the weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Раскачивание корпуса, чтобы сдвинуть вес."
+          }
+        }
+      }
+    },
+    "hipAbductionMachine.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sit with your back on the pad and the knee pads on the outside of your knees."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сядьте, спина прижата, подушки снаружи коленей."
+          }
+        }
+      }
+    },
+    "hipAbductionMachine.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold the handles."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возьмитесь за ручки."
+          }
+        }
+      }
+    },
+    "hipAbductionMachine.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push your knees out as far as is comfortable and keep your upper body still."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разведите колени, насколько удобно, верх тела неподвижен."
+          }
+        }
+      }
+    },
+    "hipAbductionMachine.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause, then close slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Задержитесь и медленно сведите."
+          }
+        }
+      }
+    },
+    "hipAbductionMachine.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You cannot lower the weight slowly, or it is painful. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не получается опускать вес медленно или больно. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "hipAdductionMachine.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starting so wide that your inner thighs are pulled."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начальная ширина слишком большая и тянет внутреннюю часть бедра."
+          }
+        }
+      }
+    },
+    "hipAdductionMachine.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sit with your back on the pad and the pads on the inside of your thighs."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сядьте, спина прижата, подушки с внутренней стороны бёдер."
+          }
+        }
+      }
+    },
+    "hipAdductionMachine.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set a start width that feels comfortable."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите удобную начальную ширину."
+          }
+        }
+      }
+    },
+    "hipAdductionMachine.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Squeeze your legs together."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сведите ноги."
+          }
+        }
+      }
+    },
+    "hipAdductionMachine.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разводите медленно."
+          }
+        }
+      }
+    },
+    "hipAdductionMachine.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You cannot lower the weight slowly, or it is painful. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не получается опускать вес медленно или больно. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "hipThrust.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cutting the top of the movement short to lift more."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Движение не доводится до верха ради большего веса."
+          }
+        }
+      }
+    },
+    "hipThrust.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rest your mid-back on the long side of a stable bench, about knee height."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обопритесь серединой спины о длинный край устойчивой скамьи высотой примерно до колена."
+          }
+        }
+      }
+    },
+    "hipThrust.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put a padded bar across your hips and your feet about hip-width apart."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Гриф с мягкой накладкой на тазу, стопы примерно на ширине таза."
+          }
+        }
+      }
+    },
+    "hipThrust.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push through your heels until your hips are level with your body and your shins are upright."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Толкайтесь пятками, пока таз не окажется на линии тела, а голени не станут вертикально."
+          }
+        }
+      }
+    },
+    "hipThrust.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuck your chin and squeeze your glutes, then lower slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подбородок прижат, ягодицы напряжены. Опускайтесь медленно."
+          }
+        }
+      }
+    },
+    "hipThrust.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your lower back arches or hurts. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поясница прогибается или болит. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "hipThrustMachine.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pushing your hips too high, so your lower back arches."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Таз поднимается слишком высоко, и поясница прогибается."
+          }
+        }
+      }
+    },
+    "hipThrustMachine.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rest your upper back on the pad and set the roller or belt over your hips, snug but easy to breathe in."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обопритесь верхом спины на подушку. Валик или ремень на тазу: плотно, но чтобы легко дышать."
+          }
+        }
+      }
+    },
+    "hipThrustMachine.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put your feet shoulder-width apart on the platform."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стопы на платформе на ширине плеч."
+          }
+        }
+      }
+    },
+    "hipThrustMachine.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lift your hips. Release the safety levers if the machine has them."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поднимите таз. Снимите фиксаторы, если они есть."
+          }
+        }
+      }
+    },
+    "hipThrustMachine.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower with control, then drive up until your body is in line."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подконтрольно опуститесь и поднимитесь до прямой линии тела."
+          }
+        }
+      }
+    },
+    "hipThrustMachine.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your lower back arches or hurts. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поясница прогибается или болит. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "inclineChestPressMachine.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lifting your back off the pad."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спина отрывается от подушки."
+          }
+        }
+      }
+    },
+    "inclineChestPressMachine.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set the seat so the handles are level with your chest."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройте сиденье: ручки на уровне груди."
+          }
+        }
+      }
+    },
+    "inclineChestPressMachine.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press your back flat into the pad and plant your feet."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прижмите спину к подушке, стопы на полу."
+          }
+        }
+      }
+    },
+    "inclineChestPressMachine.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press the handles away and keep a slight bend in your elbows."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жмите ручки от себя, локти в конце чуть согнуты."
+          }
+        }
+      }
+    },
+    "inclineChestPressMachine.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возвращайте медленно."
+          }
+        }
+      }
+    },
+    "inclineChestPressMachine.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your shoulders hurt or your back lifts. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Болят плечи или спина отрывается. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "inclineDumbbellPress.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arching your lower back or bouncing off your chest."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прогиб в пояснице или отскок от груди."
+          }
+        }
+      }
+    },
+    "inclineDumbbellPress.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set the bench to about 45 degrees and plant your feet."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поставьте скамью примерно на 45 градусов, стопы на полу."
+          }
+        }
+      }
+    },
+    "inclineDumbbellPress.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pull your shoulder blades down and back."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опустите и сведите лопатки."
+          }
+        }
+      }
+    },
+    "inclineDumbbellPress.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press the dumbbells up above your eyes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жмите гантели вверх, над глазами."
+          }
+        }
+      }
+    },
+    "inclineDumbbellPress.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower slowly toward your upper chest with your elbows under your wrists."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Медленно опускайте к верху груди, локти под запястьями."
+          }
+        }
+      }
+    },
+    "inclineDumbbellPress.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your shoulders hurt or your lower back arches. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Болят плечи или прогибается поясница. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "inclinePushUp.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letting your hips or back dip."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Таз или спина провисает."
+          }
+        }
+      }
+    },
+    "inclinePushUp.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put your hands shoulder-width apart on a stable bench or box."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поставьте руки на ширине плеч на устойчивую скамью или тумбу."
+          }
+        }
+      }
+    },
+    "inclinePushUp.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step back until your body is one straight line."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отступите назад, чтобы тело стало прямой линией."
+          }
+        }
+      }
+    },
+    "inclinePushUp.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower your chest with your elbows close to your sides."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опускайте грудь, локти близко к бокам."
+          }
+        }
+      }
+    },
+    "inclinePushUp.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push back up with your core and glutes tight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отожмитесь вверх, пресс и ягодицы напряжены."
+          }
+        }
+      }
+    },
+    "inclinePushUp.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your hips drop or it is painful. Use a higher surface."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Таз провисает или больно. Возьмите опору повыше."
+          }
+        }
+      }
+    },
+    "latPulldown.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leaning far back to pull more weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сильный наклон назад, чтобы вытянуть больше."
+          }
+        }
+      }
+    },
+    "latPulldown.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sit with the thigh pad snug and hold the bar with both hands."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Валик плотно на бёдрах, возьмитесь за ручку обеими руками."
+          }
+        }
+      }
+    },
+    "latPulldown.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lean back a little and pull your shoulder blades down."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слегка отклонитесь назад и опустите лопатки."
+          }
+        }
+      }
+    },
+    "latPulldown.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pull the bar to your upper chest and drive your elbows down."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тяните ручку к верху груди, локти вниз."
+          }
+        }
+      }
+    },
+    "latPulldown.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let the bar rise slowly until your arms are straight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Медленно отпускайте, пока руки не выпрямятся."
+          }
+        }
+      }
+    },
+    "latPulldown.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your shoulders hurt or you have to swing. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Болят плечи или приходится раскачиваться. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "lateralRaiseMachine.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shrugging your shoulders up to your ears."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Плечи поднимаются к ушам."
+          }
+        }
+      }
+    },
+    "lateralRaiseMachine.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set the seat so the pads line up with your bent arms."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройте сиденье: подушки на уровне согнутых рук."
+          }
+        }
+      }
+    },
+    "lateralRaiseMachine.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sit tall with your feet planted."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сядьте ровно, стопы на полу."
+          }
+        }
+      }
+    },
+    "lateralRaiseMachine.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lift your arms out to the sides and lead with your elbows, up to shoulder height."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поднимите руки в стороны до уровня плеч, ведите локтями."
+          }
+        }
+      }
+    },
+    "lateralRaiseMachine.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опускайте медленно."
+          }
+        }
+      }
+    },
+    "lateralRaiseMachine.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You cannot lower the weight slowly, or it is painful. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не получается опускать вес медленно или больно. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "legExtension.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letting the weight drop on the way down."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вес падает вниз."
+          }
+        }
+      }
+    },
+    "legExtension.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set the backrest so your knees line up with the pivot of the machine."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройте спинку, чтобы колени были на уровне оси тренажёра."
+          }
+        }
+      }
+    },
+    "legExtension.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put the pad just above your ankles and hold the handles."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Валик чуть выше щиколоток, возьмитесь за ручки."
+          }
+        }
+      }
+    },
+    "legExtension.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Straighten your legs with your back against the pad."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выпрямите ноги, спина прижата к спинке."
+          }
+        }
+      }
+    },
+    "legExtension.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опускайте медленно."
+          }
+        }
+      }
+    },
+    "legExtension.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your knees hurt or you cannot lower slowly. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Болят колени или не получается опускать медленно. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "legPress.care" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take no more than the weight shown, heels flat on the plate. Bend only a little, shallower than in the animation, only as deep as it does not hurt. Stop if it hurts."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возьмите не больше показанного веса, пятки полностью на платформе. Сгибайте колени совсем немного, меньше, чем на анимации, и только пока не больно. Если больно, остановитесь."
+          }
+        }
+      }
+    },
+    "legPress.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locking your knees or letting your lower back round off the pad."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Колени выпрямлены до упора или поясница отходит от подушки."
+          }
+        }
+      }
+    },
+    "legPress.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set the seat so your knees bend to about 90 degrees with your heels flat on the plate."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройте сиденье: колени согнуты примерно на 90 градусов, пятки полностью на платформе."
+          }
+        }
+      }
+    },
+    "legPress.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press your back and hips into the pad and hold the handles."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прижмите спину и таз к подушке, возьмитесь за ручки."
+          }
+        }
+      }
+    },
+    "legPress.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push the plate away through your heels until your legs are almost straight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Толкайте платформу пятками, пока ноги почти не выпрямятся."
+          }
+        }
+      }
+    },
+    "legPress.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bring it back slowly. Lock the machine before you get out."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возвращайте медленно. Зафиксируйте тренажёр, прежде чем вставать."
+          }
+        }
+      }
+    },
+    "legPress.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your heels or hips lift off, or it is painful."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пятки или таз отрываются, или больно."
+          }
+        }
+      }
+    },
+    "lyingLegCurl.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letting the weight snap back."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вес резко возвращается."
+          }
+        }
+      }
+    },
+    "lyingLegCurl.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lie face down with your hips on the bend of the bench."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лягте лицом вниз, таз на сгибе скамьи."
+          }
+        }
+      }
+    },
+    "lyingLegCurl.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set the pad so it rests low on your calves, a little above the heels."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Валик на задней части голеней, чуть выше пяток."
+          }
+        }
+      }
+    },
+    "lyingLegCurl.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold the handles and pull your heels toward your glutes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возьмитесь за ручки и тяните пятки к ягодицам."
+          }
+        }
+      }
+    },
+    "lyingLegCurl.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опускайте медленно."
+          }
+        }
+      }
+    },
+    "lyingLegCurl.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You cannot lower the weight slowly, or it is painful. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не получается опускать вес медленно или больно. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "machineChestPress.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letting your shoulders roll forward off the pad."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Плечи уходят вперёд от подушки."
+          }
+        }
+      }
+    },
+    "machineChestPress.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set the seat so the handles are at the middle of your chest."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройте сиденье: ручки на уровне середины груди."
+          }
+        }
+      }
+    },
+    "machineChestPress.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sit with your back on the pad, feet flat, shoulder blades back and down."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спина прижата, стопы на полу, лопатки сведены и опущены."
+          }
+        }
+      }
+    },
+    "machineChestPress.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press forward until your arms are almost straight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жмите вперёд, пока руки почти не выпрямятся."
+          }
+        }
+      }
+    },
+    "machineChestPress.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возвращайте медленно."
+          }
+        }
+      }
+    },
+    "machineChestPress.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your shoulders hurt or your lower back arches. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Болят плечи или прогибается поясница. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "machineShoulderPress.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arching your lower back to push."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прогиб в пояснице."
+          }
+        }
+      }
+    },
+    "machineShoulderPress.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set the seat so the handles are level with your shoulders or just above."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройте сиденье: ручки на уровне плеч или чуть выше."
+          }
+        }
+      }
+    },
+    "machineShoulderPress.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep your back on the pad and your feet flat."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спина прижата, стопы на полу."
+          }
+        }
+      }
+    },
+    "machineShoulderPress.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press up until your arms are almost straight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жмите вверх, пока руки почти не выпрямятся."
+          }
+        }
+      }
+    },
+    "machineShoulderPress.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опускайте медленно."
+          }
+        }
+      }
+    },
+    "machineShoulderPress.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your shoulders hurt or your back arches. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Болят плечи или спина прогибается. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "oneArmRow.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twisting your body to lift the weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поворот корпуса, чтобы поднять вес."
+          }
+        }
+      }
+    },
+    "oneArmRow.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rest one hand and the same-side knee on a bench."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поставьте на скамью одну руку и колено с той же стороны."
+          }
+        }
+      }
+    },
+    "oneArmRow.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep your back flat and let the dumbbell hang."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спина ровная, гантель свободно висит."
+          }
+        }
+      }
+    },
+    "oneArmRow.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pull your elbow up toward your ribs."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тяните локоть вверх к рёбрам."
+          }
+        }
+      }
+    },
+    "oneArmRow.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Squeeze your upper back, then lower until your arm is straight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сожмите мышцы верха спины и опустите гантель до прямой руки."
+          }
+        }
+      }
+    },
+    "oneArmRow.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your back rounds or it is painful."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спина округляется или больно."
+          }
+        }
+      }
+    },
+    "overheadPress.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arching your lower back or pushing with your hips."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прогиб в пояснице или толчок тазом."
+          }
+        }
+      }
+    },
+    "overheadPress.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take the bar from a rack at chest height, hands just outside your shoulders."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Снимите гриф со стойки на уровне груди, руки чуть шире плеч."
+          }
+        }
+      }
+    },
+    "overheadPress.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step back with your feet shoulder-width apart and brace."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шагните назад, стопы на ширине плеч, напрягите корпус."
+          }
+        }
+      }
+    },
+    "overheadPress.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press the bar straight up over the middle of your body."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жмите гриф прямо вверх, над серединой тела."
+          }
+        }
+      }
+    },
+    "overheadPress.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause, then lower it to your shoulders with control."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Задержитесь и подконтрольно опустите к плечам."
+          }
+        }
+      }
+    },
+    "overheadPress.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The movement is painful."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Движение вызывает боль."
+          }
+        }
+      }
+    },
+    "pecDeck.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letting the weight pull your arms far back."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вес утягивает руки далеко назад."
+          }
+        }
+      }
+    },
+    "pecDeck.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set the seat so the handles are no higher than your shoulders."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройте сиденье: ручки не выше плеч."
+          }
+        }
+      }
+    },
+    "pecDeck.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sit with your back flat on the pad and your feet planted."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спина прижата, стопы на полу."
+          }
+        }
+      }
+    },
+    "pecDeck.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bring the handles together in front of your chest."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сведите ручки перед грудью."
+          }
+        }
+      }
+    },
+    "pecDeck.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open slowly, only as far as is comfortable."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разводите медленно и только насколько удобно."
+          }
+        }
+      }
+    },
+    "pecDeck.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You feel it in the front of your shoulders or it is painful."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чувствуете переднюю часть плеч или больно."
+          }
+        }
+      }
+    },
+    "plank.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letting your hips drop."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Таз провисает."
+          }
+        }
+      }
+    },
+    "plank.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lie face down with your elbows under your shoulders."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лягте лицом вниз, локти под плечами."
+          }
+        }
+      }
+    },
+    "plank.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lift your body onto your forearms and toes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поднимитесь на предплечья и носки."
+          }
+        }
+      }
+    },
+    "plank.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep your head, back and hips in one line."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Держите голову, спину и таз на одной линии."
+          }
+        }
+      }
+    },
+    "plank.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breathe normally while you hold."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Во время удержания дышите спокойно."
+          }
+        }
+      }
+    },
+    "plank.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your hips start to drop or it is painful."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Таз начинает провисать или больно."
+          }
+        }
+      }
+    },
+    "pullUp.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swinging or kicking your legs to get up."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Раскачивание или рывки ногами."
+          }
+        }
+      }
+    },
+    "pullUp.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hang from the bar with your arms straight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повисните на перекладине, руки прямые."
+          }
+        }
+      }
+    },
+    "pullUp.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Draw your shoulders down and back before you pull."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опустите и сведите плечи, подальше от ушей."
+          }
+        }
+      }
+    },
+    "pullUp.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lift slowly until your chin passes the bar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поднимайтесь медленно, пока подбородок не окажется над перекладиной."
+          }
+        }
+      }
+    },
+    "pullUp.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower all the way with control."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подконтрольно опуститесь до конца."
+          }
+        }
+      }
+    },
+    "pullUp.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your shoulders hurt or you have to swing. Use the assisted machine."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Болят плечи или приходится раскачиваться. Перейдите на гравитрон."
+          }
+        }
+      }
+    },
+    "pushUp.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letting your hips or back dip."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Таз или спина провисает."
+          }
+        }
+      }
+    },
+    "pushUp.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put your hands under your shoulders and straighten your legs into a plank."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ладони под плечами, ноги прямые, тело в планке."
+          }
+        }
+      }
+    },
+    "pushUp.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tighten your core and glutes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напрягите пресс и ягодицы."
+          }
+        }
+      }
+    },
+    "pushUp.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower your chest with your elbows close to your sides."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опускайте грудь, локти близко к бокам."
+          }
+        }
+      }
+    },
+    "pushUp.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push back up in one straight line."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поднимитесь одной прямой линией."
+          }
+        }
+      }
+    },
+    "pushUp.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your hips drop or it is painful. Use an incline."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Таз провисает или больно. Отжимайтесь от опоры."
+          }
+        }
+      }
+    },
+    "reversePecDeck.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lifting your chest off the pad."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Грудь отрывается от подушки."
+          }
+        }
+      }
+    },
+    "reversePecDeck.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sit facing the pad with your chest against it."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сядьте лицом к подушке, грудь прижата."
+          }
+        }
+      }
+    },
+    "reversePecDeck.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn the arms of the machine to the front and take the handles."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поставьте рычаги вперёд и возьмитесь за ручки."
+          }
+        }
+      }
+    },
+    "reversePecDeck.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open your arms out and back."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разведите руки в стороны и назад."
+          }
+        }
+      }
+    },
+    "reversePecDeck.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возвращайте медленно."
+          }
+        }
+      }
+    },
+    "reversePecDeck.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You cannot lower the weight slowly, or it is painful. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не получается опускать вес медленно или больно. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "seatedCableRow.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rounding your back or rocking to pull."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спина округляется или корпус раскачивается."
+          }
+        }
+      }
+    },
+    "seatedCableRow.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sit with your feet supported and your knees bent."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сядьте, стопы на упоре, колени согнуты."
+          }
+        }
+      }
+    },
+    "seatedCableRow.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold the handle, straighten your back and lift your chest."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возьмите рукоятку, выпрямите спину и поднимите грудь."
+          }
+        }
+      }
+    },
+    "seatedCableRow.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pull the handle to your stomach with your elbows close to your ribs."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тяните рукоятку к животу, локти близко к рёбрам."
+          }
+        }
+      }
+    },
+    "seatedCableRow.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause, then straighten your arms slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Задержитесь и медленно выпрямите руки."
+          }
+        }
+      }
+    },
+    "seatedCableRow.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your back rounds or hurts. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спина округляется или болит. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "seatedCalfRaise.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Using only a small part of the movement."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слишком короткое движение."
+          }
+        }
+      }
+    },
+    "seatedCalfRaise.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sit with the balls of your feet on the platform and the pad just above your knees."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сядьте: передняя часть стоп на платформе, подушка чуть выше коленей."
+          }
+        }
+      }
+    },
+    "seatedCalfRaise.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Release the safety bar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Снимите фиксатор."
+          }
+        }
+      }
+    },
+    "seatedCalfRaise.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower your heels until you feel a stretch."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опускайте пятки до лёгкого растяжения."
+          }
+        }
+      }
+    },
+    "seatedCalfRaise.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push up onto your toes, then lower slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поднимитесь на носки и медленно опуститесь."
+          }
+        }
+      }
+    },
+    "seatedCalfRaise.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You cannot lower the weight slowly, or it is painful. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не получается опускать вес медленно или больно. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "seatedLegCurl.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letting the weight snap back."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вес резко возвращается."
+          }
+        }
+      }
+    },
+    "seatedLegCurl.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Line your knees up with the pivot of the machine."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Колени на уровне оси тренажёра."
+          }
+        }
+      }
+    },
+    "seatedLegCurl.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put the lower pad just above your heels and the top pad snug on your thighs."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нижний валик чуть выше пяток, верхний плотно на бёдрах."
+          }
+        }
+      }
+    },
+    "seatedLegCurl.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bend your knees and pull your heels down and back."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Согните колени и тяните пятки вниз и назад."
+          }
+        }
+      }
+    },
+    "seatedLegCurl.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Straighten slowly."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выпрямляйте медленно."
+          }
+        }
+      }
+    },
+    "seatedLegCurl.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You cannot lower the weight slowly, or it is painful. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не получается опускать вес медленно или больно. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "sideHipRaise.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lifting the leg too high, so the whole hip rolls."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нога поднимается слишком высоко, и таз заваливается."
+          }
+        }
+      }
+    },
+    "sideHipRaise.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lie on your side with your legs straight and your hips stacked."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лягте на бок, ноги прямые, одно бедро над другим."
+          }
+        }
+      }
+    },
+    "sideHipRaise.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breathe out and lift your top leg, knee straight and pointing forward."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На выдохе поднимите верхнюю ногу, колено прямое и смотрит вперёд."
+          }
+        }
+      }
+    },
+    "sideHipRaise.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop before your hips start to tilt."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остановитесь до того, как таз начнёт заваливаться."
+          }
+        }
+      }
+    },
+    "sideHipRaise.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower slowly. Do the set, then switch sides."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опускайте медленно. Закончите подход и смените сторону."
+          }
+        }
+      }
+    },
+    "sideHipRaise.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your hips tilt, your lower back takes over or it is painful."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Таз заваливается, работает поясница или больно."
+          }
+        }
+      }
+    },
+    "sidePlank.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letting your hips sink."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Таз опускается."
+          }
+        }
+      }
+    },
+    "sidePlank.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lie on your side with your elbow under your shoulder and your feet stacked."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лягте на бок, локоть под плечом, стопы одна на другой."
+          }
+        }
+      }
+    },
+    "sidePlank.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breathe out, brace and lift your hips."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выдохните, напрягите корпус и поднимите таз."
+          }
+        }
+      }
+    },
+    "sidePlank.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep your head in line with your spine and hold."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Держите голову на линии позвоночника."
+          }
+        }
+      }
+    },
+    "sidePlank.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower gently and switch sides."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Плавно опуститесь и смените сторону."
+          }
+        }
+      }
+    },
+    "sidePlank.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your hips sink or it is painful."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Таз опускается или больно."
+          }
+        }
+      }
+    },
+    "singleLegBridge.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letting one side of your pelvis drop."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Одна сторона таза опускается."
+          }
+        }
+      }
+    },
+    "singleLegBridge.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lie on your back with your knees bent and your feet hip-width apart."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лягте на спину, колени согнуты, стопы на ширине таза."
+          }
+        }
+      }
+    },
+    "singleLegBridge.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tighten your glutes and lift your hips."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напрягите ягодицы и поднимите таз."
+          }
+        }
+      }
+    },
+    "singleLegBridge.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Straighten one leg and hold with your pelvis level."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выпрямите одну ногу и держите таз ровно."
+          }
+        }
+      }
+    },
+    "singleLegBridge.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put the foot back, then lower."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Верните стопу и опуститесь."
+          }
+        }
+      }
+    },
+    "singleLegBridge.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You cannot keep your pelvis level or it is painful. Go back to the two-leg bridge."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не получается держать таз ровно или больно. Вернитесь к мостику на двух ногах."
+          }
+        }
+      }
+    },
+    "smithMachineSquat.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forgetting to set the safety stops."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Упоры не выставлены."
+          }
+        }
+      }
+    },
+    "smithMachineSquat.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set the safety stops just below your lowest position and the bar at upper chest height."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поставьте упоры чуть ниже нижней точки, а гриф на уровень верха груди."
+          }
+        }
+      }
+    },
+    "smithMachineSquat.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rest the bar on your upper back, never on your neck, and turn it to unlock."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Положите гриф на верх спины, никогда не на шею, и поверните, чтобы снять."
+          }
+        }
+      }
+    },
+    "smithMachineSquat.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push your hips back and bend your knees with a straight back."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отведите таз назад и согните колени с ровной спиной."
+          }
+        }
+      }
+    },
+    "smithMachineSquat.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stand up, then turn the bar to lock it."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Встаньте и поверните гриф, чтобы закрепить."
+          }
+        }
+      }
+    },
+    "smithMachineSquat.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your heels lift, your back rounds or it is painful."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пятки отрываются, спина округляется или больно."
+          }
+        }
+      }
+    },
+    "splitSquat.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letting your front knee cave in."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переднее колено уходит внутрь."
+          }
+        }
+      }
+    },
+    "splitSquat.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take a long step forward and set your feet slightly apart for balance."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сделайте длинный шаг вперёд, стопы немного врозь для равновесия."
+          }
+        }
+      }
+    },
+    "splitSquat.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep your back straight and drop your hips straight down."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Держите спину ровно и опускайте таз прямо вниз."
+          }
+        }
+      }
+    },
+    "splitSquat.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause when your back knee is just above the floor."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Задержитесь, когда заднее колено почти у пола."
+          }
+        }
+      }
+    },
+    "splitSquat.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push through your front foot to come up. Finish one side, then switch."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оттолкнитесь передней ногой. Закончите одну сторону, потом смените ногу."
+          }
+        }
+      }
+    },
+    "splitSquat.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You lose your balance or it is painful."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы теряете равновесие или вам больно."
+          }
+        }
+      }
+    },
+    "standingCalfRaise.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bouncing at the bottom or bending your knees to help."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пружинить внизу или помогать коленями."
+          }
+        }
+      }
+    },
+    "standingCalfRaise.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set the shoulder pads to your height and stand tall under them."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройте плечевые упоры по росту и встаньте под них прямо."
+          }
+        }
+      }
+    },
+    "standingCalfRaise.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put the balls of your feet on the edge of the step."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поставьте на край ступени переднюю часть стоп."
+          }
+        }
+      }
+    },
+    "standingCalfRaise.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower your heels with control."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подконтрольно опустите пятки."
+          }
+        }
+      }
+    },
+    "standingCalfRaise.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push up as high as you can onto your toes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поднимитесь на носки как можно выше."
+          }
+        }
+      }
+    },
+    "standingCalfRaise.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You cannot lower the weight slowly, or it is painful. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не получается опускать вес медленно или больно. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "torsoRotationMachine.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Using speed to turn further."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поворот за счёт скорости."
+          }
+        }
+      }
+    },
+    "torsoRotationMachine.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set the start angle and sit with your chest against the pads."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выставьте начальный угол и сядьте, прижав грудь к подушкам."
+          }
+        }
+      }
+    },
+    "torsoRotationMachine.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold the handles and keep your hips still."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возьмитесь за ручки. Таз неподвижен."
+          }
+        }
+      }
+    },
+    "torsoRotationMachine.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn your upper body slowly to one side."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Медленно поверните верх тела в одну сторону."
+          }
+        }
+      }
+    },
+    "torsoRotationMachine.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return with control. Finish the set, then switch sides."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подконтрольно вернитесь. Закончите подход и смените сторону."
+          }
+        }
+      }
+    },
+    "torsoRotationMachine.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your lower back hurts."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Болит поясница."
+          }
+        }
+      }
+    },
+    "tricepsExtensionMachine.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lifting your elbows off the pad."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Локти отрываются от подушки."
+          }
+        }
+      }
+    },
+    "tricepsExtensionMachine.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sit so your elbows line up with the pivot of the machine."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сядьте, чтобы локти были на уровне оси тренажёра."
+          }
+        }
+      }
+    },
+    "tricepsExtensionMachine.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rest your upper arms on the pad and hold the handles."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Положите плечи на подушку и возьмитесь за ручки."
+          }
+        }
+      }
+    },
+    "tricepsExtensionMachine.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push until your arms are almost straight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажимайте, пока руки почти не выпрямятся."
+          }
+        }
+      }
+    },
+    "tricepsExtensionMachine.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return slowly with straight wrists."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возвращайте медленно, запястья прямые."
+          }
+        }
+      }
+    },
+    "tricepsExtensionMachine.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your elbows hurt. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Болят локти. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "tricepsPushdown.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letting your elbows move forward."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Локти уходят вперёд."
+          }
+        }
+      }
+    },
+    "tricepsPushdown.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face the cable and hold the straight bar with your elbows at your sides."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Встаньте лицом к блоку, возьмите прямую рукоятку, локти у боков."
+          }
+        }
+      }
+    },
+    "tricepsPushdown.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brace and keep your upper arms still."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напрягите корпус, плечи и локти неподвижны."
+          }
+        }
+      }
+    },
+    "tricepsPushdown.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push down until your arms are almost straight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажимайте вниз, пока руки почти не выпрямятся."
+          }
+        }
+      }
+    },
+    "tricepsPushdown.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let the bar rise slowly to chest level."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Медленно поднимите рукоятку до уровня груди."
+          }
+        }
+      }
+    },
+    "tricepsPushdown.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your elbows hurt or your body has to help. Use less weight."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Болят локти или помогает корпус. Уменьшите вес."
+          }
+        }
+      }
+    },
+    "wallPushUp.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bending at the hips."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сгибание в тазу."
+          }
+        }
+      }
+    },
+    "wallPushUp.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stand an arm's length from a wall with your hands flat on it at chest height."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Встаньте на расстоянии вытянутой руки от стены, ладони на стене на уровне груди."
+          }
+        }
+      }
+    },
+    "wallPushUp.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep your back straight and your elbows close to your sides."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спина ровная, локти близко к бокам."
+          }
+        }
+      }
+    },
+    "wallPushUp.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bend your arms to bring your chest toward the wall."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Согните руки и приблизьте грудь к стене."
+          }
+        }
+      }
+    },
+    "wallPushUp.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push back out."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оттолкнитесь обратно."
+          }
+        }
+      }
+    },
+    "wallPushUp.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The movement is painful."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Движение вызывает боль."
+          }
+        }
+      }
+    },
+    "wallSit.care" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slide down only a little, much less than a right angle and shallower than in the animation, and only as far as it does not hurt. Stop if it hurts."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Съезжайте вниз совсем немного, намного меньше прямого угла и меньше, чем на анимации, и только пока не больно. Если больно, остановитесь."
+          }
+        }
+      }
+    },
+    "wallSit.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letting your weight move onto your toes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вес уходит на носки."
+          }
+        }
+      }
+    },
+    "wallSit.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stand with your back against a wall and your feet hip-width apart."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Встаньте спиной к стене, стопы на ширине таза."
+          }
+        }
+      }
+    },
+    "wallSit.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Walk your feet forward and slide down a little."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сделайте пару шагов вперёд и немного съезжайте вниз по стене."
+          }
+        }
+      }
+    },
+    "wallSit.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold with your weight in your heels."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Держите положение, вес на пятках."
+          }
+        }
+      }
+    },
+    "wallSit.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slide back up to finish."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В конце поднимитесь по стене вверх."
+          }
+        }
+      }
+    },
+    "wallSit.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The movement is painful."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Движение вызывает боль."
+          }
+        }
+      }
+    },
+    "wallSlide.mistake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arching your lower back off the wall."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поясница отходит от стены."
+          }
+        }
+      }
+    },
+    "wallSlide.step1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stand with your head, shoulder blades and lower back against a wall."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прижмите к стене голову, лопатки и поясницу."
+          }
+        }
+      }
+    },
+    "wallSlide.step2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bend your elbows and put the backs of your arms on the wall."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Согните локти и прижмите к стене тыльную сторону рук."
+          }
+        }
+      }
+    },
+    "wallSlide.step3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slide your arms up slowly and keep contact."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Медленно ведите руки вверх, не теряя касания."
+          }
+        }
+      }
+    },
+    "wallSlide.step4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slide back down."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Верните руки вниз."
+          }
+        }
+      }
+    },
+    "wallSlide.stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The movement is painful."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Движение вызывает боль."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

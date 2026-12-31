@@ -1,0 +1,187 @@
+import XCTest
+
+/// The app with a made-up user in memory, and the few things every screen needs: find, tap, read and look.
+@MainActor
+final class SampleApp {
+    /// In the order of the tab bar. The system does not pass identifiers on to its buttons.
+    enum Tab: Int { case today, plan, history }
+
+    static let patience: TimeInterval = 10
+    private static let launchPatience: TimeInterval = 30
+    private static let briefPatience: TimeInterval = 3
+    private static let mostSwipes = 12
+    /// Buttons fixed to the bottom cover what is below this part of the screen.
+    private static let clearShare = 0.85
+    private static let backButton = "BackButton"
+    /// The names of scroll bars, tool bars and symbols come from the system and follow the phone.
+    private static let readableTypes: Set<XCUIElement.ElementType> = [
+        .staticText, .button, .navigationBar, .textField, .searchField, .switch, .picker, .pickerWheel, .datePicker, .alert,
+    ]
+
+    private(set) var text: CatalogText
+    private(set) var language: AppLanguage
+    private let test: XCTestCase
+    private let app = XCUIApplication()
+
+    init(
+        _ test: XCTestCase, language: AppLanguage, days: Int, finishedWorkouts: Int, repsInReserve: Int? = nil,
+        story: SampleStory = .asPlanned
+    ) {
+        self.test = test
+        self.language = language
+        text = Self.text(language)
+        test.continueAfterFailure = false
+        app.launchEnvironment = [
+            SampleKey.days.rawValue: "\(days)", SampleKey.finishedWorkouts.rawValue: "\(finishedWorkouts)",
+            SampleKey.language.rawValue: language.rawValue, SampleKey.story.rawValue: story.rawValue,
+        ]
+        app.launchEnvironment[SampleKey.repsInReserve.rawValue] = repsInReserve.map(String.init)
+        app.launch()
+        XCTAssert(app.tabBars.firstMatch.waitForExistence(timeout: Self.launchPatience))
+    }
+
+    func quit() { app.terminate() }
+
+    private static func text(_ language: AppLanguage) -> CatalogText {
+        CatalogText(language: language.rawValue, locale: language.locale, bundle: Bundle(for: SampleApp.self))
+    }
+
+    /// Uses the menu of the app. From here on, texts are expected in the new language.
+    func change(to language: AppLanguage) throws {
+        tapInFront(.languageMenu)
+        // The system does not pass identifiers on to the rows of a menu.
+        let choice = app.buttons[try text(language == .english ? .languageEnglish : .languageRussian)].firstMatch
+        wait(for: choice)
+        choice.tap()
+        self.language = language
+        text = Self.text(language)
+    }
+
+    // MARK: Find
+
+    func button(_ id: ElementID) -> XCUIElement { app.buttons[id.name].firstMatch }
+    func element(_ id: ElementID) -> XCUIElement { app.descendants(matching: .any)[id.name].firstMatch }
+    func exists(_ id: ElementID) -> Bool { button(id).exists }
+    func appears(_ id: ElementID) -> Bool { button(id).waitForExistence(timeout: Self.briefPatience) }
+
+    func isSelected(_ id: ElementID) -> Bool { button(id).isSelected }
+
+    /// The answers to all offers of a new block, from top to bottom.
+    func offers(accepts: Bool) -> [ElementID] {
+        let pattern = NSPredicate(format: "identifier LIKE %@", ElementID.offerAnswer("*", accepts: accepts).name)
+        wait(for: app.buttons.matching(pattern).firstMatch)
+        return app.buttons.matching(pattern).allElementsBoundByIndex.compactMap { button in
+            button.identifier.split(separator: ".").dropLast().last.map { .offerAnswer(String($0), accepts: accepts) }
+        }
+    }
+
+    /// All texts between the bars, read at once.
+    var readableTexts: [String] { (try? app.scrollViews.firstMatch.snapshot()).map(Self.labels) ?? [] }
+
+    /// The weight and the repetitions of a set, as VoiceOver reads them.
+    func numbers(in id: ElementID) -> [Double] {
+        let value = button(id).value as? String ?? ""
+        return value.matches(of: /\d+(\.\d+)?/).compactMap { Double($0.0) }
+    }
+
+    // MARK: Tap
+
+    func tap(_ id: ElementID) {
+        let element = button(id)
+        wait(for: element)
+        scroll(to: element)
+        element.tap()
+    }
+
+    /// For alerts, dialogs and bars, which do not scroll.
+    func tapInFront(_ id: ElementID) {
+        wait(for: button(id))
+        button(id).tap()
+    }
+
+    /// The workout goes on later. Waits until its screen is gone, because a tap below it would be lost.
+    func leaveWorkoutOpen() {
+        tapInFront(.closeWorkout)
+        tapInFront(.keepWorkout)
+        XCTAssertTrue(button(.closeWorkout).waitForNonExistence(timeout: Self.patience))
+    }
+
+    func back() { app.navigationBars.buttons[Self.backButton].firstMatch.tap() }
+
+    /// Pulls a sheet down without answering it. The button is in its top bar.
+    func closeSheet(with topButton: ElementID) {
+        let middle = CGVector(dx: 0.5, dy: 0.5)
+        let bar = app.navigationBars.containing(.button, identifier: topButton.name).firstMatch.coordinate(withNormalizedOffset: middle)
+        bar.press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 1)))
+    }
+
+    func open(_ tab: Tab) { app.tabBars.buttons.element(boundBy: tab.rawValue).tap() }
+
+    // MARK: Read
+
+    func shows(_ resource: LocalizedStringResource) throws -> Bool { try label(resource).exists }
+
+    @discardableResult func expect(_ resource: LocalizedStringResource) throws -> XCUIElement {
+        let label = try label(resource)
+        wait(for: label)
+        return label
+    }
+
+    /// Also scrolls to it.
+    func reveal(_ resource: LocalizedStringResource) throws { scroll(to: try expect(resource)) }
+
+    func expectTitle(_ resource: LocalizedStringResource) throws { wait(for: app.navigationBars[try text(resource)]) }
+
+    func expectNoTitle(_ resource: LocalizedStringResource) throws {
+        XCTAssert(app.navigationBars[try text(resource)].waitForNonExistence(timeout: Self.patience))
+    }
+
+    /// Everything on the screen and in its bars, also what VoiceOver reads.
+    func expectNoForeignText(_ place: String, file: StaticString = #filePath, line: UInt = #line) throws {
+        let labels = Self.labels(try app.snapshot())
+        XCTAssertGreaterThan(labels.count, 0, file: file, line: line)
+        for label in labels {
+            let words = try text.foreignWords(in: [label])
+            if !words.isEmpty { XCTFail("\(place) in \(language): \(label)", file: file, line: line) }
+        }
+    }
+
+    private static func labels(_ element: any XCUIElementSnapshot) -> [String] {
+        let isOfTheApp = readableTypes.contains(element.elementType)
+        let own = isOfTheApp ? [element.label, element.placeholderValue ?? "", element.value as? String ?? ""] : []
+        return own.filter { !$0.isEmpty } + element.children.flatMap(labels)
+    }
+
+    // MARK: Wait and look
+
+    func wait(for id: ElementID) { wait(for: element(id)) }
+
+    func waitUntilGone(_ id: ElementID) { XCTAssert(button(id).waitForNonExistence(timeout: Self.patience), id.name) }
+
+    func photo(_ name: String) {
+        let photo = XCTAttachment(screenshot: app.screenshot())
+        photo.name = "\(language.rawValue)-\(name)"
+        photo.lifetime = .keepAlways
+        test.add(photo)
+    }
+
+    private func wait(for element: XCUIElement) { XCTAssert(element.waitForExistence(timeout: Self.patience), "\(element)") }
+
+    private func label(_ resource: LocalizedStringResource) throws -> XCUIElement {
+        let parts = try text.parts(of: resource).map { NSPredicate(format: "label CONTAINS %@", $0) }
+        return app.staticTexts.matching(NSCompoundPredicate(andPredicateWithSubpredicates: parts)).firstMatch
+    }
+
+    private func scroll(to element: XCUIElement) {
+        for _ in 0..<Self.mostSwipes where !isClear(element) {
+            let before = element.frame
+            app.swipeUp(velocity: .slow)
+            // It is at the end of the page or fixed in its place.
+            if element.isHittable, element.frame == before { return }
+        }
+        // A sheet can start below its first card.
+        for _ in 0..<Self.mostSwipes where !element.isHittable { app.swipeDown(velocity: .slow) }
+    }
+
+    private func isClear(_ element: XCUIElement) -> Bool { element.isHittable && element.frame.maxY < app.frame.maxY * Self.clearShare }
+}

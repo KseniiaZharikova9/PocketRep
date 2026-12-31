@@ -1,0 +1,1063 @@
+{
+ "version": 2,
+ "changes": "v2: longer waits after a no, as built in the app",
+ "date": "2026-12-30",
+ "status": "No coach has reviewed it. Simulated on invented people only.",
+ "screen": {
+  "when": "once, when a new 6-week block starts, after the easier week",
+  "atMost": "one short screen; either the level question alone or up to 2 exercise changes",
+  "order": [
+   "level",
+   "stalled, longest first",
+   "top of the equipment",
+   "variety"
+  ],
+  "eachChange": "Accept or Keep as it is. Nothing changes without an answer. Keep counts as declined: the same exercise is left alone for 2 blocks after the first no, 4 after every later one.",
+  "otherwise": "no screen",
+  "notTwice": "never 2 swaps for the same main muscle in one block",
+  "basis": "judgement"
+ },
+ "stall": {
+  "counts": "best = highest lifted weight, then most reps done on set 2 at that weight. No progress = no new best since. Assisted machines: body weight at that time minus help.",
+  "whichWorkouts": "all workouts with this exercise on this machine, except easier weeks and easier workouts. Missed reps, one rep short and \"try again\" all count as no new best.",
+  "limits": {
+   "beginner": {
+    "workoutsWithoutNewBest": 8,
+    "daysWithoutNewBest": 42
+   },
+   "intermediate": {
+    "workoutsWithoutNewBest": 8,
+    "daysWithoutNewBest": 42
+   },
+   "advanced": {
+    "workoutsWithoutNewBest": 12,
+    "daysWithoutNewBest": 56
+   }
+  },
+  "both": "both numbers must be reached",
+  "restart": "after 14 or more days without ANY workout, after a swap, after going lighter, on another machine. The easier week alone is not a break.",
+  "first": {
+   "action": "lighter",
+   "share": 0.1,
+   "of": "weight really lifted",
+   "round": "nearest real step, at least one step",
+   "reps": "normal reps, set 3 as in set-schemes",
+   "notPossible": "if one step is over 35% or below the lowest weight: offer a swap",
+   "thenOn": "normal progression"
+  },
+  "second": {
+   "action": "swap",
+   "when": "2 or more blocks after going lighter and stalled again",
+   "to": "same main muscle, same movement first"
+  },
+  "third": "then leave the exercise alone for 4 blocks and say that holding a level is normal after the first year or two",
+  "basis": {
+   "limits": "judgement",
+   "lighter": "about 10% less load is one published way to do an easier period; using it to restart after a stall is judgement",
+   "swap": "judgement",
+   "holding": "sourced"
+  }
+ },
+ "topOfEquipment": {
+  "assisted": "at 0 kg of help: add reps up to 20 on set 2; after two such workouts offer a harder exercise for the same muscle: assisted-pull-up to pull-up, assisted-dip to bench-press or machine-chest-press",
+  "stack": "add one small action in the workout: \"This is the heaviest setting\". Save it for that machine; no weight above it is offered. Then reps up to 20 on set 2 (25 for small muscles), then offer the same movement with other equipment",
+  "basis": "judgement; growth is similar over a wide range of loads when sets are hard"
+ },
+ "variety": {
+  "offer": "1 swap, at most every second block, 2 only if the person asks for more change",
+  "eligible": "in the plan for 2 or more blocks and no new best in the last block",
+  "keep": "exercises that still improve; for the goal strength also the barbell lifts and the first exercise of each day",
+  "choose": "same main muscle, not in this week, not used in the last 2 blocks; same movement first, then the ranking model's order",
+  "returning": "when an exercise comes back, treat the time without it like a break of the same length",
+  "basis": "judgement on timing; benefit partly sourced"
+ },
+ "rankingModel": "May order the options after the filters above. It knows how common movements are in studies, not what is new, liked or better. Within one movement it has no opinion, so the catalogue order decides. It must not decide when to change.",
+ "level": {
+  "ask": "Never automatic. Ask at a new block.",
+  "toIntermediate": {
+   "months": 3,
+   "workouts": 24,
+   "blocksDone": 2,
+   "shareOfExercisesWithRaisedWeight": 0.5,
+   "question": "You have trained regularly for 3 months. Do you feel sure of the technique and want the intermediate plan?"
+  },
+  "toAdvanced": {
+   "monthsAsIntermediate": 12,
+   "workouts": 100
+  },
+  "noBreakOfDays": 56,
+  "afterNo": "wait 2 blocks after the first no, 4 after the second, 8 after every later one",
+  "down": "only by the existing rule for long breaks",
+  "basis": "judgement between the sources: one model says intermediate from 2 months and advanced from 1 year; among 49 studies in our library that state a minimum, trained most often means 1 year (21), 6 months in 10"
+ },
+ "evidence": [
+  {
+   "claim": "After about 1-2 years strength had practically reached a plateau in 14,690 people on once-weekly machine training",
+   "src": "PMID 35591809",
+   "limits": "minimal dose, one set to failure; it is unclear whether other approaches overcome it"
+  },
+  {
+   "claim": "Some systematic variation may help regional growth and strength; frequent or random change may hinder",
+   "src": "PMID 35438660"
+  },
+  {
+   "claim": "Exercises changed every workout gave similar growth and strength, and more motivation, than fixed ones",
+   "src": "PMC6934277",
+   "limits": "19 trained men, 8 weeks"
+  },
+  {
+   "claim": "Changing exercises gave more squat strength than changing loads",
+   "src": "PMID 24832974",
+   "limits": "12 weeks, one study"
+  },
+  {
+   "claim": "A full week off in the middle of 9 weeks gave slightly less strength, same growth",
+   "src": "PMC10809978",
+   "limits": "so do not add more rest as a cure for stalls"
+  },
+  {
+   "claim": "An easier period can lower load by about 10% with the same reps; a reactive one may be used when performance drops",
+   "src": "https://www.nsca.com/globalassets/certification/rscc/2026-renewal/scj--practical-guide-to-deloading.pdf"
+  },
+  {
+   "claim": "Training status: beginner up to 2 months, intermediate 2-12 months, advanced 1-3 years without interruption, plus technique and strength",
+   "src": "Santos Junior et al., Classification and Determination Model of Resistance Training Status"
+  },
+  {
+   "claim": "No source found for the number of weeks that makes a stall, or for going 10% lighter as a cure",
+   "src": null
+  }
+ ],
+ "simulation": {
+  "people": "8 invented people per group, 12 exercises once a week, 5 years, gains slowing with time; up to 2 changes per block",
+  "beginner": "workouts in a stall 66% to 28%, longest stalls 16 to 4 months",
+  "advanced": "79% to 27%, 34 to 4 months",
+  "cost": "weights 2-3% lower on average; it cannot show that anyone gets stronger, because strength in it does not depend on the rule"
+ },
+ "cases": {
+  "stall": [
+   {
+    "name": "9 workouts, same weight and reps, once a week",
+    "level": "beginner",
+    "newestFirst_day_liftedKg_reps": [
+     [
+      300,
+      40,
+      10
+     ],
+     [
+      293,
+      40,
+      10
+     ],
+     [
+      286,
+      40,
+      10
+     ],
+     [
+      279,
+      40,
+      10
+     ],
+     [
+      272,
+      40,
+      10
+     ],
+     [
+      265,
+      40,
+      10
+     ],
+     [
+      258,
+      40,
+      10
+     ],
+     [
+      251,
+      40,
+      10
+     ],
+     [
+      244,
+      40,
+      10
+     ]
+    ],
+    "cameBackOnDays": [],
+    "workoutsAndDaysWithoutNewBest": [
+     8,
+     56
+    ],
+    "stalled": true
+   },
+   {
+    "name": "8 workouts only 7 since the first best",
+    "level": "beginner",
+    "newestFirst_day_liftedKg_reps": [
+     [
+      300,
+      40,
+      10
+     ],
+     [
+      293,
+      40,
+      10
+     ],
+     [
+      286,
+      40,
+      10
+     ],
+     [
+      279,
+      40,
+      10
+     ],
+     [
+      272,
+      40,
+      10
+     ],
+     [
+      265,
+      40,
+      10
+     ],
+     [
+      258,
+      40,
+      10
+     ],
+     [
+      251,
+      40,
+      10
+     ]
+    ],
+    "cameBackOnDays": [],
+    "workoutsAndDaysWithoutNewBest": [
+     7,
+     49
+    ],
+    "stalled": false
+   },
+   {
+    "name": "9 workouts in 28 days: too soon",
+    "level": "beginner",
+    "newestFirst_day_liftedKg_reps": [
+     [
+      300.0,
+      40,
+      10
+     ],
+     [
+      296.5,
+      40,
+      10
+     ],
+     [
+      293.0,
+      40,
+      10
+     ],
+     [
+      289.5,
+      40,
+      10
+     ],
+     [
+      286.0,
+      40,
+      10
+     ],
+     [
+      282.5,
+      40,
+      10
+     ],
+     [
+      279.0,
+      40,
+      10
+     ],
+     [
+      275.5,
+      40,
+      10
+     ],
+     [
+      272.0,
+      40,
+      10
+     ]
+    ],
+    "cameBackOnDays": [],
+    "workoutsAndDaysWithoutNewBest": [
+     8,
+     28.0
+    ],
+    "stalled": false
+   },
+   {
+    "name": "one rep short every time still counts as a stall",
+    "level": "intermediate",
+    "newestFirst_day_liftedKg_reps": [
+     [
+      300,
+      40,
+      9
+     ],
+     [
+      293,
+      40,
+      9
+     ],
+     [
+      286,
+      40,
+      9
+     ],
+     [
+      279,
+      40,
+      9
+     ],
+     [
+      272,
+      40,
+      9
+     ],
+     [
+      265,
+      40,
+      9
+     ],
+     [
+      258,
+      40,
+      9
+     ],
+     [
+      251,
+      40,
+      9
+     ],
+     [
+      244,
+      40,
+      9
+     ],
+     [
+      230,
+      40,
+      10
+     ]
+    ],
+    "cameBackOnDays": [],
+    "workoutsAndDaysWithoutNewBest": [
+     9,
+     70
+    ],
+    "stalled": true
+   },
+   {
+    "name": "more reps at the same weight is progress",
+    "level": "beginner",
+    "newestFirst_day_liftedKg_reps": [
+     [
+      300,
+      40,
+      12
+     ],
+     [
+      293,
+      40,
+      11
+     ],
+     [
+      286,
+      40,
+      11
+     ],
+     [
+      279,
+      40,
+      11
+     ],
+     [
+      272,
+      40,
+      11
+     ],
+     [
+      265,
+      40,
+      11
+     ],
+     [
+      258,
+      40,
+      11
+     ],
+     [
+      251,
+      40,
+      11
+     ],
+     [
+      244,
+      40,
+      11
+     ],
+     [
+      237,
+      40,
+      11
+     ]
+    ],
+    "cameBackOnDays": [],
+    "workoutsAndDaysWithoutNewBest": [
+     0,
+     0
+    ],
+    "stalled": false
+   },
+   {
+    "name": "more weight with fewer reps is progress",
+    "level": "beginner",
+    "newestFirst_day_liftedKg_reps": [
+     [
+      300,
+      42.5,
+      9
+     ],
+     [
+      293,
+      40,
+      12
+     ],
+     [
+      286,
+      40,
+      12
+     ],
+     [
+      279,
+      40,
+      12
+     ],
+     [
+      272,
+      40,
+      12
+     ],
+     [
+      265,
+      40,
+      12
+     ],
+     [
+      258,
+      40,
+      12
+     ],
+     [
+      251,
+      40,
+      12
+     ],
+     [
+      244,
+      40,
+      12
+     ],
+     [
+      237,
+      40,
+      12
+     ]
+    ],
+    "cameBackOnDays": [],
+    "workoutsAndDaysWithoutNewBest": [
+     0,
+     0
+    ],
+    "stalled": false
+   },
+   {
+    "name": "advanced: 9 are not enough",
+    "level": "advanced",
+    "newestFirst_day_liftedKg_reps": [
+     [
+      300,
+      40,
+      10
+     ],
+     [
+      293,
+      40,
+      10
+     ],
+     [
+      286,
+      40,
+      10
+     ],
+     [
+      279,
+      40,
+      10
+     ],
+     [
+      272,
+      40,
+      10
+     ],
+     [
+      265,
+      40,
+      10
+     ],
+     [
+      258,
+      40,
+      10
+     ],
+     [
+      251,
+      40,
+      10
+     ],
+     [
+      244,
+      40,
+      10
+     ]
+    ],
+    "cameBackOnDays": [],
+    "workoutsAndDaysWithoutNewBest": [
+     8,
+     56
+    ],
+    "stalled": false
+   },
+   {
+    "name": "advanced: 13 are",
+    "level": "advanced",
+    "newestFirst_day_liftedKg_reps": [
+     [
+      300,
+      40,
+      10
+     ],
+     [
+      293,
+      40,
+      10
+     ],
+     [
+      286,
+      40,
+      10
+     ],
+     [
+      279,
+      40,
+      10
+     ],
+     [
+      272,
+      40,
+      10
+     ],
+     [
+      265,
+      40,
+      10
+     ],
+     [
+      258,
+      40,
+      10
+     ],
+     [
+      251,
+      40,
+      10
+     ],
+     [
+      244,
+      40,
+      10
+     ],
+     [
+      237,
+      40,
+      10
+     ],
+     [
+      230,
+      40,
+      10
+     ],
+     [
+      223,
+      40,
+      10
+     ],
+     [
+      216,
+      40,
+      10
+     ]
+    ],
+    "cameBackOnDays": [],
+    "workoutsAndDaysWithoutNewBest": [
+     12,
+     84
+    ],
+    "stalled": true
+   },
+   {
+    "name": "came back after a break: the count starts again",
+    "level": "beginner",
+    "newestFirst_day_liftedKg_reps": [
+     [
+      300,
+      40,
+      10
+     ],
+     [
+      293,
+      40,
+      10
+     ],
+     [
+      286,
+      40,
+      10
+     ],
+     [
+      279,
+      40,
+      10
+     ],
+     [
+      272,
+      40,
+      10
+     ],
+     [
+      265,
+      40,
+      10
+     ],
+     [
+      258,
+      40,
+      10
+     ],
+     [
+      251,
+      40,
+      10
+     ],
+     [
+      244,
+      40,
+      10
+     ]
+    ],
+    "cameBackOnDays": [
+     280
+    ],
+    "workoutsAndDaysWithoutNewBest": [
+     2,
+     14
+    ],
+    "stalled": false
+   },
+   {
+    "name": "assisted machine: lifted weight counts (body weight - help)",
+    "level": "beginner",
+    "newestFirst_day_liftedKg_reps": [
+     [
+      300,
+      30,
+      10
+     ],
+     [
+      293,
+      30,
+      10
+     ],
+     [
+      286,
+      30,
+      10
+     ],
+     [
+      279,
+      30,
+      10
+     ],
+     [
+      272,
+      30,
+      10
+     ],
+     [
+      265,
+      30,
+      10
+     ],
+     [
+      258,
+      30,
+      10
+     ],
+     [
+      251,
+      30,
+      10
+     ],
+     [
+      244,
+      30,
+      10
+     ]
+    ],
+    "cameBackOnDays": [],
+    "workoutsAndDaysWithoutNewBest": [
+     8,
+     56
+    ],
+    "stalled": true
+   }
+  ],
+  "nextStep": [
+   {
+    "name": "first stall",
+    "blocksSinceLastChange": 9,
+    "lastChange": null,
+    "stalled": true,
+    "lighterIsPossible": true,
+    "atTopOfEquipment": false,
+    "timesDeclined": 0,
+    "offer": "lighter"
+   },
+   {
+    "name": "first stall, no lighter weight exists",
+    "blocksSinceLastChange": 9,
+    "lastChange": null,
+    "stalled": true,
+    "lighterIsPossible": false,
+    "atTopOfEquipment": false,
+    "timesDeclined": 0,
+    "offer": "swap"
+   },
+   {
+    "name": "1 block after going lighter",
+    "blocksSinceLastChange": 1,
+    "lastChange": "lighter",
+    "stalled": true,
+    "lighterIsPossible": true,
+    "atTopOfEquipment": false,
+    "timesDeclined": 0,
+    "offer": null
+   },
+   {
+    "name": "2 blocks after going lighter, stalled again",
+    "blocksSinceLastChange": 2,
+    "lastChange": "lighter",
+    "stalled": true,
+    "lighterIsPossible": true,
+    "atTopOfEquipment": false,
+    "timesDeclined": 0,
+    "offer": "swap"
+   },
+   {
+    "name": "2 blocks after going lighter, new best",
+    "blocksSinceLastChange": 2,
+    "lastChange": "lighter",
+    "stalled": false,
+    "lighterIsPossible": true,
+    "atTopOfEquipment": false,
+    "timesDeclined": 0,
+    "offer": null
+   },
+   {
+    "name": "2 blocks after a swap",
+    "blocksSinceLastChange": 2,
+    "lastChange": "swap",
+    "stalled": true,
+    "lighterIsPossible": true,
+    "atTopOfEquipment": false,
+    "timesDeclined": 0,
+    "offer": null
+   },
+   {
+    "name": "4 blocks after a swap",
+    "blocksSinceLastChange": 4,
+    "lastChange": "swap",
+    "stalled": true,
+    "lighterIsPossible": true,
+    "atTopOfEquipment": false,
+    "timesDeclined": 0,
+    "offer": "lighter"
+   },
+   {
+    "name": "declined once, 1 block ago",
+    "blocksSinceLastChange": 1,
+    "lastChange": "declined",
+    "stalled": true,
+    "lighterIsPossible": true,
+    "atTopOfEquipment": false,
+    "timesDeclined": 1,
+    "offer": null
+   },
+   {
+    "name": "declined once, 2 blocks ago",
+    "blocksSinceLastChange": 2,
+    "lastChange": "declined",
+    "stalled": true,
+    "lighterIsPossible": true,
+    "atTopOfEquipment": false,
+    "timesDeclined": 1,
+    "offer": "lighter"
+   },
+   {
+    "name": "declined twice, 2 blocks ago",
+    "blocksSinceLastChange": 2,
+    "lastChange": "declined",
+    "stalled": true,
+    "lighterIsPossible": true,
+    "atTopOfEquipment": false,
+    "timesDeclined": 2,
+    "offer": null
+   },
+   {
+    "name": "declined twice, 4 blocks ago",
+    "blocksSinceLastChange": 4,
+    "lastChange": "declined",
+    "stalled": true,
+    "lighterIsPossible": true,
+    "atTopOfEquipment": false,
+    "timesDeclined": 2,
+    "offer": "lighter"
+   },
+   {
+    "name": "0 kg of help, most reps twice",
+    "blocksSinceLastChange": 9,
+    "lastChange": null,
+    "stalled": false,
+    "lighterIsPossible": true,
+    "atTopOfEquipment": true,
+    "timesDeclined": 0,
+    "offer": "swap"
+   },
+   {
+    "name": "0 kg of help, declined once, 1 block ago",
+    "blocksSinceLastChange": 1,
+    "lastChange": "declined",
+    "stalled": false,
+    "lighterIsPossible": true,
+    "atTopOfEquipment": true,
+    "timesDeclined": 1,
+    "offer": null
+   }
+  ],
+  "variety": [
+   {
+    "name": "2 blocks in the plan, no new best",
+    "blocksInPlan": 2,
+    "newBestLastBlock": false,
+    "mainLiftForStrength": false,
+    "blocksSinceLastOffer": 9,
+    "mayBeOffered": true
+   },
+   {
+    "name": "still getting better",
+    "blocksInPlan": 3,
+    "newBestLastBlock": true,
+    "mainLiftForStrength": false,
+    "blocksSinceLastOffer": 9,
+    "mayBeOffered": false
+   },
+   {
+    "name": "main lift, goal strength",
+    "blocksInPlan": 3,
+    "newBestLastBlock": false,
+    "mainLiftForStrength": true,
+    "blocksSinceLastOffer": 9,
+    "mayBeOffered": false
+   },
+   {
+    "name": "only 1 block",
+    "blocksInPlan": 1,
+    "newBestLastBlock": false,
+    "mainLiftForStrength": false,
+    "blocksSinceLastOffer": 9,
+    "mayBeOffered": false
+   },
+   {
+    "name": "something was offered last block",
+    "blocksInPlan": 3,
+    "newBestLastBlock": false,
+    "mainLiftForStrength": false,
+    "blocksSinceLastOffer": 1,
+    "mayBeOffered": false
+   }
+  ],
+  "level": [
+   {
+    "name": "3 months, 26 workouts",
+    "level": "beginner",
+    "months": 3,
+    "workouts": 26,
+    "longestBreakDays": 10,
+    "blocksDone": 2,
+    "shareRaised": 0.6,
+    "blocksSinceNo": 9,
+    "timesNo": 0,
+    "ask": "intermediate"
+   },
+   {
+    "name": "2 months",
+    "level": "beginner",
+    "months": 2,
+    "workouts": 26,
+    "longestBreakDays": 10,
+    "blocksDone": 1,
+    "shareRaised": 0.6,
+    "blocksSinceNo": 9,
+    "timesNo": 0,
+    "ask": null
+   },
+   {
+    "name": "3 months, few weights went up",
+    "level": "beginner",
+    "months": 3,
+    "workouts": 26,
+    "longestBreakDays": 10,
+    "blocksDone": 2,
+    "shareRaised": 0.3,
+    "blocksSinceNo": 9,
+    "timesNo": 0,
+    "ask": null
+   },
+   {
+    "name": "no once, 1 block ago",
+    "level": "beginner",
+    "months": 5,
+    "workouts": 40,
+    "longestBreakDays": 10,
+    "blocksDone": 3,
+    "shareRaised": 0.6,
+    "blocksSinceNo": 1,
+    "timesNo": 1,
+    "ask": null
+   },
+   {
+    "name": "no once, 2 blocks ago",
+    "level": "beginner",
+    "months": 6,
+    "workouts": 48,
+    "longestBreakDays": 10,
+    "blocksDone": 4,
+    "shareRaised": 0.6,
+    "blocksSinceNo": 2,
+    "timesNo": 1,
+    "ask": "intermediate"
+   },
+   {
+    "name": "no twice, 3 blocks ago",
+    "level": "beginner",
+    "months": 9,
+    "workouts": 70,
+    "longestBreakDays": 10,
+    "blocksDone": 6,
+    "shareRaised": 0.6,
+    "blocksSinceNo": 3,
+    "timesNo": 2,
+    "ask": null
+   },
+   {
+    "name": "no twice, 4 blocks ago",
+    "level": "beginner",
+    "months": 10,
+    "workouts": 80,
+    "longestBreakDays": 10,
+    "blocksDone": 7,
+    "shareRaised": 0.6,
+    "blocksSinceNo": 4,
+    "timesNo": 2,
+    "ask": "intermediate"
+   },
+   {
+    "name": "no three times, 7 blocks ago",
+    "level": "beginner",
+    "months": 20,
+    "workouts": 160,
+    "longestBreakDays": 10,
+    "blocksDone": 14,
+    "shareRaised": 0.6,
+    "blocksSinceNo": 7,
+    "timesNo": 3,
+    "ask": null
+   },
+   {
+    "name": "no five times, 8 blocks ago",
+    "level": "beginner",
+    "months": 40,
+    "workouts": 300,
+    "longestBreakDays": 10,
+    "blocksDone": 30,
+    "shareRaised": 0.6,
+    "blocksSinceNo": 8,
+    "timesNo": 5,
+    "ask": "intermediate"
+   },
+   {
+    "name": "break of 8 weeks inside",
+    "level": "beginner",
+    "months": 6,
+    "workouts": 40,
+    "longestBreakDays": 56,
+    "blocksDone": 3,
+    "shareRaised": 0.6,
+    "blocksSinceNo": 9,
+    "timesNo": 0,
+    "ask": null
+   },
+   {
+    "name": "a year as intermediate",
+    "level": "intermediate",
+    "months": 12,
+    "workouts": 110,
+    "longestBreakDays": 20,
+    "blocksDone": 8,
+    "shareRaised": 0.4,
+    "blocksSinceNo": 9,
+    "timesNo": 0,
+    "ask": "advanced"
+   },
+   {
+    "name": "advanced stays",
+    "level": "advanced",
+    "months": 40,
+    "workouts": 400,
+    "longestBreakDays": 10,
+    "blocksDone": 20,
+    "shareRaised": 0.2,
+    "blocksSinceNo": 9,
+    "timesNo": 0,
+    "ask": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "barbellOffer": { "shareOfEmptyBar": 1.25, "sessions": 2, "shareOfEstimate": 0.7, "source": "app-choice" },
+  "afterFirstSet": [
+    { "repsLeft": "zeroToOne", "action": "lower", "source": "app-choice" },
+    { "repsLeft": "twoToThree", "action": "keep", "source": "app-choice" },
+    { "repsLeft": "fourToFive", "action": "raiseOneStep", "source": "app-choice" },
+    { "repsLeft": "sixOrMore", "action": "raiseToCap", "source": "app-choice" }
+  ]
+}

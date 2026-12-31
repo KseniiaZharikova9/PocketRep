@@ -1,0 +1,22 @@
+/// The environment of a start with a made-up user. One file for the app and the tap tests.
+enum SampleKey: String {
+    case days = "SAMPLE_DAYS"
+    case finishedWorkouts = "SAMPLE_DONE"
+    /// How many repetitions were left after every middle set. Without it nobody answered.
+    case repsInReserve = "SAMPLE_SPARE"
+    case language = "SAMPLE_LANGUAGE"
+    case story = "SAMPLE_STORY"
+}
+
+/// How the training of the made-up user went.
+enum SampleStory: String {
+    case asPlanned
+    /// The same weight and repetitions all the time.
+    case standstill
+    /// A beginner who lifts more every time, for months.
+    case readyForNextLevel
+    /// A beginner whose assisted pull-up needs no help any more.
+    case withoutHelp
+    /// As planned, but so slowly that the body weight is old.
+    case halfYear
+}

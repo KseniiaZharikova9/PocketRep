@@ -1,0 +1,37 @@
+# System and Xcode
+.DS_Store
+xcuserdata/
+DerivedData/
+build/
+.build/
+.swiftpm/
+*.xcresult
+
+# Signing
+Signing.local.xcconfig
+*.mobileprovision
+*.provisionprofile
+*.p12
+*.cer
+*.certSigningRequest
+.env*
+
+# Duplicates made by iCloud Drive
+* [2-9]
+* [2-9].*
+
+# Databases and copies from a phone
+*.store
+*.store-shm
+*.store-wal
+*.sqlite*
+
+# Model checkpoints
+.venv/
+*.aimodel
+*.safetensors
+*.npz
+
+# Research data, training material and design drafts
+/Training/
+/Design/

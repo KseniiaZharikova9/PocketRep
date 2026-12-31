@@ -1,0 +1,8 @@
+{
+ "version": 1,
+ "reviewedByCoach": false,
+ "minutes": 10,
+ "shortMinutesBefore": 5,
+ "before": {"beginner": 4.5, "intermediate": 5.0, "advanced": 5.5, "age65plus": 4.0},
+ "after": {"beginner": 4.0, "intermediate": 4.0, "advanced": 4.5, "age65plus": 3.5}
+}

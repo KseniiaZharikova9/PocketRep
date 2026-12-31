@@ -1,0 +1,992 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "beginnerExtraMargin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New lifters often have more reps left than they think, so change weights in small steps."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У новичков обычно остаётся больше сил, чем кажется, поэтому меняйте вес маленькими шагами."
+          }
+        }
+      }
+    },
+    "beginnerVolumeStart" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One good set already makes a beginner stronger, so there is no need to do everything at once."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новичку для роста силы хватает одного хорошего подхода, так что не нужно делать всё сразу."
+          }
+        }
+      }
+    },
+    "breakEightWeeks" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your body remembers. After ten weeks off, people in one study were back to their level in about five weeks."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тело помнит. В одном исследовании после десяти недель перерыва люди вернулись к прежнему уровню примерно за пять."
+          }
+        }
+      }
+    },
+    "breakForgotToLog" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Good, then nothing changes. Let's go on."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Хорошо, тогда ничего не меняется. Продолжаем."
+          }
+        }
+      }
+    },
+    "breakFourWeeks" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strength starts to fade after about a month. It comes back faster than you built it."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Примерно через месяц сила начинает снижаться. Она вернётся быстрее, чем набиралась."
+          }
+        }
+      }
+    },
+    "breakHalfYear" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So much time has passed that old numbers are no goal any more. The first weight is set again, never above your last one."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прошло много времени, и старые числа больше не цель. Первый вес подбирается заново и не бывает выше вашего последнего."
+          }
+        }
+      }
+    },
+    "breakOlder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strength fades faster after 65, so come back a little more gently."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "После 65 сила уходит быстрее, поэтому возвращайтесь чуть мягче."
+          }
+        }
+      }
+    },
+    "breakOneWeek" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A week off does not take your strength away. Start where you stopped."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Неделя без зала не отнимает силу. Начните с того места, где остановились."
+          }
+        }
+      }
+    },
+    "breakTwoWeeks" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have lost very little, if anything. This easier session is to get used to it again and be less sore."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы почти ничего не потеряли. Эта лёгкая тренировка поможет снова привыкнуть, и мышцы будут болеть меньше."
+          }
+        }
+      }
+    },
+    "breakUnderWeek" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A missed session is not lost ground. Just do the next one."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пропущенная тренировка ничего не отняла. Просто сделайте следующую."
+          }
+        }
+      }
+    },
+    "chatLimitedEdit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I changed only this. The rest of your plan stays the same."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменено только это. Остальной план прежний."
+          }
+        }
+      }
+    },
+    "deloadOptional" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An easier week will not cost you muscle, but it is not a must."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лёгкая неделя не отнимет мышцы, но она не обязательна."
+          }
+        }
+      }
+    },
+    "frequencyMin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two sessions a week are enough to get clearly stronger."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Двух тренировок в неделю достаточно, чтобы заметно окрепнуть."
+          }
+        }
+      }
+    },
+    "illnessCovid" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After COVID, take it slowly and check with a doctor if it hit you hard."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "После ковида возвращайтесь медленно, а если болели тяжело, спросите врача."
+          }
+        }
+      }
+    },
+    "illnessDoNotTrain" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rest now. Your training will wait for you."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сейчас отдыхайте. Тренировка подождёт."
+          }
+        }
+      }
+    },
+    "illnessMildCold" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With just a runny nose, a short easy session is fine if you feel like it."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если только насморк, короткая лёгкая тренировка подойдёт, если хочется."
+          }
+        }
+      }
+    },
+    "illnessReturn" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You are better, so start with an easy one and see how you feel tomorrow."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вам лучше, поэтому начните с лёгкой тренировки и посмотрите, как будет завтра."
+          }
+        }
+      }
+    },
+    "orderAbductionBridge" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A few easy abductions can help you feel your hips before the thrust. This is a preference, not a proven fact."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Несколько лёгких разведений помогают почувствовать ягодицы перед мостом. Это предпочтение, а не доказанный факт."
+          }
+        }
+      }
+    },
+    "orderAlternateMuscles" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switching areas lets one muscle rest while another works."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пока работает одна мышца, другая отдыхает."
+          }
+        }
+      }
+    },
+    "orderCompoundFirst" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Big lifts use many muscles and need clean technique, so they come before the smaller moves."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Большие движения включают много мышц и требуют чистой техники, поэтому идут раньше маленьких."
+          }
+        }
+      }
+    },
+    "orderCoreLast" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your trunk keeps you steady in the big lifts, so do not tire it out first."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Корпус держит вас в больших упражнениях, поэтому не утомляйте его первым."
+          }
+        }
+      }
+    },
+    "orderHeavyDemandingFirst" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heavy lifts are best done before you get tired, because fatigue changes your technique."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тяжёлые упражнения лучше делать, пока вы не устали: усталость меняет технику."
+          }
+        }
+      }
+    },
+    "orderNoPreExhaustion" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiring a muscle first makes the big lift weaker and adds no extra growth."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если сначала утомить мышцу, большое упражнение станет слабее, а рост не увеличится."
+          }
+        }
+      }
+    },
+    "orderPriorityFirst" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You get stronger fastest in what you do first, while you are fresh."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сила быстрее всего растёт в том, что вы делаете первым, пока не устали."
+          }
+        }
+      }
+    },
+    "percentRepsTable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The number of reps you can do shows roughly how heavy a weight is for you."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Число повторений примерно показывает, насколько вес тяжёл для вас."
+          }
+        }
+      }
+    },
+    "progress2For2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You beat your target twice, so you are ready for a little more."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы дважды сделали больше цели, значит готовы немного прибавить."
+          }
+        }
+      }
+    },
+    "progressMissed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two hard days in a row mean the weight is a bit too much for now."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Две тяжёлые тренировки подряд значат, что вес пока немного велик."
+          }
+        }
+      }
+    },
+    "progressRepsInstead" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adding reps works as well as adding weight when the next dumbbell is a big jump."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если следующий вес намного больше, добавить повторения так же полезно, как добавить вес."
+          }
+        }
+      }
+    },
+    "recoveryAlternateDays" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your legs rest while your upper body works."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ноги отдыхают, пока работает верх тела."
+          }
+        }
+      }
+    },
+    "recoveryFailure" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You went all the way, so give those muscles an extra day."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы выложились полностью, поэтому дайте этим мышцам ещё день."
+          }
+        }
+      }
+    },
+    "recoveryFrontBackLegs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Front of the legs one day, back of the legs the next leg day."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В один день передняя часть ног, в следующий день ног задняя."
+          }
+        }
+      }
+    },
+    "recoveryLegsLonger" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legs need longer than arms after a hard session."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "После тяжёлой тренировки ногам нужно больше времени, чем рукам."
+          }
+        }
+      }
+    },
+    "recoveryOlder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Give your legs three days after a big session."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "После большой тренировки дайте ногам три дня."
+          }
+        }
+      }
+    },
+    "recoverySameMuscle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Give a muscle about two days before you work it hard again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дайте мышце примерно два дня, прежде чем снова нагружать её."
+          }
+        }
+      }
+    },
+    "restGrowth" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A short rest costs you reps. Take at least a minute."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Короткий отдых отнимает повторения. Отдыхайте хотя бы минуту."
+          }
+        }
+      }
+    },
+    "restHeavy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heavy sets need a longer rest to stay strong and tidy."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тяжёлым подходам нужен отдых подольше, чтобы сохранить силу и технику."
+          }
+        }
+      }
+    },
+    "returnRebuildCap" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The first sessions back make you more sore than usual. Leave some in the tank."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "После первых тренировок мышцы болят сильнее обычного. Оставьте запас."
+          }
+        }
+      }
+    },
+    "safetyBp" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With these conditions a doctor has to clear you before you lift."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "С такими состояниями к силовым тренировкам должен допустить врач."
+          }
+        }
+      }
+    },
+    "safetyBreathing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Holding your breath can push blood pressure up sharply."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Долгая задержка дыхания может резко поднять давление."
+          }
+        }
+      }
+    },
+    "safetyHeavyNovice" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Learn these with the starting weight first. Heavier comes later."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сначала освойте их с начальным весом. Тяжелее потом."
+          }
+        }
+      }
+    },
+    "safetyHingeFirst" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Learn to bend at the hips without weight before you load it."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Научитесь наклоняться в тазу без веса, прежде чем его добавить."
+          }
+        }
+      }
+    },
+    "safetyJointPain" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muscle soreness is normal. Joint pain that stays is a sign to change something."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Усталость в мышцах нормальна. Если сустав болит и не проходит, что-то нужно изменить."
+          }
+        }
+      }
+    },
+    "safetyPregnancy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lying on your back can reduce blood flow later in pregnancy."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На поздних сроках лёжа на спине кровоток может снижаться."
+          }
+        }
+      }
+    },
+    "splitBeginner" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doing each movement often is the quickest way to learn it."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чем чаще вы делаете движение, тем быстрее его освоите."
+          }
+        }
+      }
+    },
+    "splitByDays" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With this many days, this way to divide the week fits best."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "При таком числе дней неделю лучше разделить так."
+          }
+        }
+      }
+    },
+    "splitEqual" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Both work equally well when the weekly work is the same. Pick the one you will keep doing."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "При одинаковой работе за неделю оба варианта дают одно и то же. Выберите тот, которого будете держаться."
+          }
+        }
+      }
+    },
+    "startAssistedInverse" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On this machine a bigger number is easier. Getting stronger means moving it down."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В этом тренажёре большее число облегчает движение. Прогресс означает меньше помощи."
+          }
+        }
+      }
+    },
+    "startLoadBodyweightGuess" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Machines feel different in every gym, so the first set is only a test."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тренажёры в каждом зале ощущаются по-разному, поэтому первый подход пробный."
+          }
+        }
+      }
+    },
+    "startLoadNoMaxTest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You do not need a max test. Choose a weight that feels clearly manageable."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверять максимум не нужно. Возьмите вес, с которым точно справитесь."
+          }
+        }
+      }
+    },
+    "startLoadOlder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From 50, and more from 65, the first weight is lower. It gives joints and muscles time to adapt."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "С 50 лет, а с 65 ещё больше, первый вес ниже. Так суставы и мышцы успевают привыкнуть."
+          }
+        }
+      }
+    },
+    "startLoadShare" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The first weight leaves room to learn the movement and build up safely."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Первый вес оставляет запас, чтобы освоить движение и спокойно прибавлять."
+          }
+        }
+      }
+    },
+    "startMachinesBeginner" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Machines guide the movement, so you can learn how effort feels."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тренажёр направляет движение, и вы учитесь чувствовать усилие."
+          }
+        }
+      }
+    },
+    "startRepsInReserve" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You do not need to go to failure to get stronger or build muscle."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не нужно доходить до отказа, чтобы стать сильнее или нарастить мышцы."
+          }
+        }
+      }
+    },
+    "teachGradually" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You only need the next step today. The rest will come as you go."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сегодня нужен только следующий шаг. Остальное узнаете по ходу."
+          }
+        }
+      }
+    },
+    "volumeGrowth" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More weekly sets build more muscle, up to a point."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чем больше подходов в неделю, тем больше растут мышцы, но до определённого предела."
+          }
+        }
+      }
+    },
+    "walkAfterTraining" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A slower walk is a calm end of the session. This is a preference, not a must."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Медленная ходьба спокойно завершает тренировку. Это предпочтение, а не обязанность."
+          }
+        }
+      }
+    },
+    "walkBeforeTraining" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An easy walk gets you moving before the first exercise."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спокойная ходьба помогает разогреться перед первым упражнением."
+          }
+        }
+      }
+    },
+    "warmupSpecific" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light sets of the same lift prepare you better than stretching alone."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лёгкие подходы того же упражнения готовят лучше, чем одна растяжка."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

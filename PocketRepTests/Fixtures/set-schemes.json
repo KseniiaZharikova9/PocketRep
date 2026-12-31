@@ -1,0 +1,6173 @@
+{
+ "testCases": [
+  {
+   "exercise": "leg-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 40,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 15,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 35,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 40,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 40,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "leg-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 40,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 15,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 35,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 40,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 45,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "leg-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 40,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 15,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 35,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 35,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 35,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "leg-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 40,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 15,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 35,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 40,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 45,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "leg-press",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 60,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 25,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 55,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 60,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 60,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "leg-press",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 60,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 25,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 55,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 60,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 65,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "leg-press",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 60,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 25,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 55,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 55,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 55,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "leg-press",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 60,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 25,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 55,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 60,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 65,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "leg-press",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 100,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 45,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 90,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 100,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 100,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "leg-press",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 100,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 45,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 90,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 100,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 110,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "leg-press",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 100,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 45,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 90,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 90,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 90,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "leg-press",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 100,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 45,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 90,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 100,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 110,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "leg-press",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 145,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 65,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 130,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 145,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 145,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "leg-press",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 145,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 65,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 130,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 145,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 160,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "leg-press",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 145,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 65,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 130,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 130,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 130,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "leg-press",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 145,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 65,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 130,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 145,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 160,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "leg-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 30,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 25,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 30,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 30,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "leg-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 30,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 25,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 30,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 35,
+     "reps": 8
+    }
+   ]
+  },
+  {
+   "exercise": "leg-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 30,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 25,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 25,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 25,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "leg-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 30,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 25,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 30,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 35,
+     "reps": 8
+    }
+   ]
+  },
+  {
+   "exercise": "lat-pulldown",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 20.0,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 7.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 17.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 20.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 20.0,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "lat-pulldown",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 20.0,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 7.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 17.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 20.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 22.5,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "lat-pulldown",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 20.0,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 7.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 17.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 17.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 17.5,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "lat-pulldown",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 20.0,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 7.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 17.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 20.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 22.5,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "lat-pulldown",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 30.0,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 12.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 27.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 30.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 30.0,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "lat-pulldown",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 30.0,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 12.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 27.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 30.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 32.5,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "lat-pulldown",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 30.0,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 12.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 27.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 27.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 27.5,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "lat-pulldown",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 30.0,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 12.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 27.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 30.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 32.5,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "lat-pulldown",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 45.0,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 20.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 40.0,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 45.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 45.0,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "lat-pulldown",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 45.0,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 20.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 40.0,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 45.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 50.0,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "lat-pulldown",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 45.0,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 20.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 40.0,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 40.0,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 40.0,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "lat-pulldown",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 45.0,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 20.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 40.0,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 45.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 50.0,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "lat-pulldown",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 60.0,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 27.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 55.0,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 60.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 60.0,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "lat-pulldown",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 60.0,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 27.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 55.0,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 60.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 65.0,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "lat-pulldown",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 60.0,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 27.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 55.0,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 55.0,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 55.0,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "lat-pulldown",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 60.0,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 27.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 55.0,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 60.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 65.0,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "lat-pulldown",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 15.0,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 5.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 12.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 15.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 15.0,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "lat-pulldown",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 15.0,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 5.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 12.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 15.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 17.5,
+     "reps": 8
+    }
+   ]
+  },
+  {
+   "exercise": "lat-pulldown",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 15.0,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 5.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 12.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 12.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 12.5,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "lat-pulldown",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 15.0,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 5.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 12.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 15.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 17.5,
+     "reps": 8
+    }
+   ]
+  },
+  {
+   "exercise": "machine-chest-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 15,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 15,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 15,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "machine-chest-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 15,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 15,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 15,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "machine-chest-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 15,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "machine-chest-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 15,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 15,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 15,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "machine-chest-press",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 25,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 20,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 25,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 25,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "machine-chest-press",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 25,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 20,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 25,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 30,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "machine-chest-press",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 25,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 20,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 20,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 20,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "machine-chest-press",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 25,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 20,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 25,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 30,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "machine-chest-press",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 40,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 15,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 35,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 40,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 40,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "machine-chest-press",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 40,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 15,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 35,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 40,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 45,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "machine-chest-press",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 40,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 15,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 35,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 35,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 35,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "machine-chest-press",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 40,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 15,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 35,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 40,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 45,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "machine-chest-press",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 60,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 25,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 55,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 60,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 60,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "machine-chest-press",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 60,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 25,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 55,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 60,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 65,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "machine-chest-press",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 60,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 25,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 55,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 55,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 55,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "machine-chest-press",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 60,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 25,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 55,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 60,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 65,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "machine-chest-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 10,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "machine-chest-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 10,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "machine-chest-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 10,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "machine-chest-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 10,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 4,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 4,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 4,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 4,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 4,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 4,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 4,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 4,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 4,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 4,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-press",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 6,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 6,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 6,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-press",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 6,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 6,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 7,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-press",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 6,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 5,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-press",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 6,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 6,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 7,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-press",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 12,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 12,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 12,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-press",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 12,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 12,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 14,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-press",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 12,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-press",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 12,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 12,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 14,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-press",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 18,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 8,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 16,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 18,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 18,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-press",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 18,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 8,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 16,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 18,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 20,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-press",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 18,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 8,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 16,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 16,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 16,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-press",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 18,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 8,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 16,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 18,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 20,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 3,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 3,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 3,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-press",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 3,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-curl",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 3,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 15
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-curl",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 3,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 15
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-curl",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 3,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-curl",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 3,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 15
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-curl",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 5,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 4,
+     "reps": 15
+    },
+    {
+     "kind": "work",
+     "kg": 5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 5,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-curl",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 5,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 4,
+     "reps": 15
+    },
+    {
+     "kind": "work",
+     "kg": 5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 6,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-curl",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 5,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 4,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 4,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 4,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-curl",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 5,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 4,
+     "reps": 15
+    },
+    {
+     "kind": "work",
+     "kg": 5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 6,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-curl",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 8,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 3,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 7,
+     "reps": 15
+    },
+    {
+     "kind": "work",
+     "kg": 8,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 8,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-curl",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 8,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 3,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 7,
+     "reps": 15
+    },
+    {
+     "kind": "work",
+     "kg": 8,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 9,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-curl",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 8,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 3,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 7,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 7,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 7,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-curl",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 8,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 3,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 7,
+     "reps": 15
+    },
+    {
+     "kind": "work",
+     "kg": 8,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 9,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-curl",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 12,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 15
+    },
+    {
+     "kind": "work",
+     "kg": 12,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 12,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-curl",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 12,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 15
+    },
+    {
+     "kind": "work",
+     "kg": 12,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 14,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-curl",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 12,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-curl",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 12,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 15
+    },
+    {
+     "kind": "work",
+     "kg": 12,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 14,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-curl",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 2,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-curl",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 2,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-curl",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 2,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-curl",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 2,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-lateral-raise",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 2,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-lateral-raise",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 2,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-lateral-raise",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 2,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-lateral-raise",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 2,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-lateral-raise",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 4,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 15
+    },
+    {
+     "kind": "work",
+     "kg": 4,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 4,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-lateral-raise",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 4,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 15
+    },
+    {
+     "kind": "work",
+     "kg": 4,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 4,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-lateral-raise",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 4,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-lateral-raise",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 4,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 3,
+     "reps": 15
+    },
+    {
+     "kind": "work",
+     "kg": 4,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 4,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-lateral-raise",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 6,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 5,
+     "reps": 15
+    },
+    {
+     "kind": "work",
+     "kg": 6,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 6,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-lateral-raise",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 6,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 5,
+     "reps": 15
+    },
+    {
+     "kind": "work",
+     "kg": 6,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 7,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-lateral-raise",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 6,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 5,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-lateral-raise",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 6,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 5,
+     "reps": 15
+    },
+    {
+     "kind": "work",
+     "kg": 6,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 7,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-lateral-raise",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 10,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 4,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 9,
+     "reps": 15
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-lateral-raise",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 10,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 4,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 9,
+     "reps": 15
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 12,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-lateral-raise",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 10,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 4,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 9,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 9,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 9,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-lateral-raise",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 10,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 4,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 9,
+     "reps": 15
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 12,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-lateral-raise",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 2,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-lateral-raise",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 2,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-lateral-raise",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 2,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "dumbbell-lateral-raise",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 2,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "back-squat",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 20.0,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 17.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 20.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 20.0,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "back-squat",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 20.0,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 17.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 20.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 22.5,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "back-squat",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 20.0,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 17.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 17.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 17.5,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "back-squat",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 20.0,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 17.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 20.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 22.5,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "back-squat",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 30.0,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 12.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 27.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 30.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 30.0,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "back-squat",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 30.0,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 12.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 27.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 30.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 32.5,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "back-squat",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 30.0,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 12.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 27.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 27.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 27.5,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "back-squat",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 30.0,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 12.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 27.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 30.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 32.5,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "back-squat",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 60.0,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 27.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 55.0,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 60.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 60.0,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "back-squat",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 60.0,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 27.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 55.0,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 60.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 65.0,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "back-squat",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 60.0,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 27.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 55.0,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 55.0,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 55.0,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "back-squat",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 60.0,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 27.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 55.0,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 60.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 65.0,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "back-squat",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 87.5,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 37.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 77.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 87.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 87.5,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "back-squat",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 87.5,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 37.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 77.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 87.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 97.5,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "back-squat",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 87.5,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 37.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 77.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 77.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 77.5,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "back-squat",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 87.5,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 37.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 77.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 87.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 97.5,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "back-squat",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 15.0,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 12.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 15.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 15.0,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "back-squat",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 15.0,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 12.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 15.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 17.5,
+     "reps": 8
+    }
+   ]
+  },
+  {
+   "exercise": "back-squat",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 15.0,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 12.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 12.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 12.5,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "back-squat",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 15.0,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 12.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 15.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 17.5,
+     "reps": 8
+    }
+   ]
+  },
+  {
+   "exercise": "hack-squat",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 5.0,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 5.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 5.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 5.0,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "hack-squat",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 5.0,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 5.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 5.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 5.0,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "hack-squat",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 5.0,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 5.0,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 5.0,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 5.0,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "hack-squat",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 5.0,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 5.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 5.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 5.0,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "hack-squat",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 10.0,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 7.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 10.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10.0,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "hack-squat",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 10.0,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 7.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 10.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10.0,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "hack-squat",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 10.0,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 7.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 7.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 7.5,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "hack-squat",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 10.0,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 2.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 7.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 10.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10.0,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "hack-squat",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 25.0,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 10.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 22.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 25.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 25.0,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "hack-squat",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 25.0,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 10.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 22.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 25.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 27.5,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "hack-squat",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 25.0,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 10.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 22.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 22.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 22.5,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "hack-squat",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 25.0,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 10.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 22.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 25.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 27.5,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "hack-squat",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 40.0,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 17.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 35.0,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 40.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 40.0,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "hack-squat",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 40.0,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 17.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 35.0,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 40.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 45.0,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "hack-squat",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 40.0,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 17.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 35.0,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 35.0,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 35.0,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "hack-squat",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 40.0,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 17.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 35.0,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 40.0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 45.0,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "hack-squat",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 2.5,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2.5,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "hack-squat",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 2.5,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2.5,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "hack-squat",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 2.5,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2.5,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 2.5,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "hack-squat",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 2.5,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 0,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2.5,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 2.5,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "assisted-pull-up",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 45,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 60,
+     "reps": 8
+    },
+    {
+     "kind": "work",
+     "kg": 50,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 45,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 45,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "assisted-pull-up",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 45,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 60,
+     "reps": 8
+    },
+    {
+     "kind": "work",
+     "kg": 50,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 45,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 45,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "assisted-pull-up",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 45,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 60,
+     "reps": 8
+    },
+    {
+     "kind": "work",
+     "kg": 50,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 50,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 50,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "assisted-pull-up",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 60,
+   "age": 28,
+   "referenceKg": 45,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 60,
+     "reps": 8
+    },
+    {
+     "kind": "work",
+     "kg": 50,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 45,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 45,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "assisted-pull-up",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 45,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 60,
+     "reps": 8
+    },
+    {
+     "kind": "work",
+     "kg": 50,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 45,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 45,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "assisted-pull-up",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 45,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 60,
+     "reps": 8
+    },
+    {
+     "kind": "work",
+     "kg": 50,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 45,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 40,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "assisted-pull-up",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 45,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 60,
+     "reps": 8
+    },
+    {
+     "kind": "work",
+     "kg": 50,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 50,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 50,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "assisted-pull-up",
+   "sex": "male",
+   "level": "beginner",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 45,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 60,
+     "reps": 8
+    },
+    {
+     "kind": "work",
+     "kg": 50,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 45,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 40,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "assisted-pull-up",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 25,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 40,
+     "reps": 8
+    },
+    {
+     "kind": "work",
+     "kg": 30,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 25,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 25,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "assisted-pull-up",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 25,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 40,
+     "reps": 8
+    },
+    {
+     "kind": "work",
+     "kg": 30,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 25,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 20,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "assisted-pull-up",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 25,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 40,
+     "reps": 8
+    },
+    {
+     "kind": "work",
+     "kg": 30,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 30,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 30,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "assisted-pull-up",
+   "sex": "male",
+   "level": "intermediate",
+   "bodyWeight": 80,
+   "age": 30,
+   "referenceKg": 25,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 40,
+     "reps": 8
+    },
+    {
+     "kind": "work",
+     "kg": 30,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 25,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 20,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "assisted-pull-up",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 10,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 25,
+     "reps": 8
+    },
+    {
+     "kind": "work",
+     "kg": 15,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "assisted-pull-up",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 10,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 25,
+     "reps": 8
+    },
+    {
+     "kind": "work",
+     "kg": 15,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 5,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "assisted-pull-up",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 10,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 25,
+     "reps": 8
+    },
+    {
+     "kind": "work",
+     "kg": 15,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 15,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 15,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "assisted-pull-up",
+   "sex": "male",
+   "level": "advanced",
+   "bodyWeight": 85,
+   "age": 35,
+   "referenceKg": 10,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 25,
+     "reps": 8
+    },
+    {
+     "kind": "work",
+     "kg": 15,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 10,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 5,
+     "reps": 6
+    }
+   ]
+  },
+  {
+   "exercise": "assisted-pull-up",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 55,
+   "mode": "hold",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 70,
+     "reps": 8
+    },
+    {
+     "kind": "work",
+     "kg": 60,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 55,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 55,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "assisted-pull-up",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 55,
+   "mode": "rising",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 70,
+     "reps": 8
+    },
+    {
+     "kind": "work",
+     "kg": 60,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 55,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 55,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "exercise": "assisted-pull-up",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 55,
+   "mode": "gentle",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 70,
+     "reps": 8
+    },
+    {
+     "kind": "work",
+     "kg": 60,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 60,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 60,
+     "reps": 12
+    }
+   ]
+  },
+  {
+   "exercise": "assisted-pull-up",
+   "sex": "female",
+   "level": "beginner",
+   "bodyWeight": 65,
+   "age": 67,
+   "referenceKg": 55,
+   "mode": "short",
+   "sets": [
+    {
+     "kind": "warmup",
+     "kg": 70,
+     "reps": 8
+    },
+    {
+     "kind": "work",
+     "kg": 60,
+     "reps": 12
+    },
+    {
+     "kind": "work",
+     "kg": 55,
+     "reps": 10
+    },
+    {
+     "kind": "work",
+     "kg": 55,
+     "reps": 10
+    }
+   ]
+  }
+ ],
+ "setThree": {
+  "cases": [
+   {
+    "name": "no answer, reached once",
+    "newestFirst": [
+     {
+      "kg": 50,
+      "planned": 10,
+      "done": 10,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     }
+    ],
+    "nextReferenceKg": 50,
+    "stepShareOfSet3": 0.1,
+    "repsOfSet3": 6,
+    "excluded": false,
+    "readyReps": 10,
+    "set3IsHeavier": false
+   },
+   {
+    "name": "no answer, reached twice, 10% step",
+    "newestFirst": [
+     {
+      "kg": 50,
+      "planned": 10,
+      "done": 10,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     },
+     {
+      "kg": 50,
+      "planned": 10,
+      "done": 10,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     }
+    ],
+    "nextReferenceKg": 50,
+    "stepShareOfSet3": 0.1,
+    "repsOfSet3": 6,
+    "excluded": false,
+    "readyReps": 10,
+    "set3IsHeavier": true
+   },
+   {
+    "name": "no answer, stays heavier",
+    "newestFirst": [
+     {
+      "kg": 50,
+      "planned": 10,
+      "done": 10,
+      "left": null,
+      "lastHeavier": true,
+      "lastShort": 0,
+      "hard": false
+     },
+     {
+      "kg": 50,
+      "planned": 10,
+      "done": 10,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     }
+    ],
+    "nextReferenceKg": 50,
+    "stepShareOfSet3": 0.1,
+    "repsOfSet3": 6,
+    "excluded": false,
+    "readyReps": 10,
+    "set3IsHeavier": true
+   },
+   {
+    "name": "no answer, heavier set 1 short, stays",
+    "newestFirst": [
+     {
+      "kg": 50,
+      "planned": 10,
+      "done": 10,
+      "left": null,
+      "lastHeavier": true,
+      "lastShort": 1,
+      "hard": false
+     },
+     {
+      "kg": 50,
+      "planned": 10,
+      "done": 10,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     }
+    ],
+    "nextReferenceKg": 50,
+    "stepShareOfSet3": 0.1,
+    "repsOfSet3": 6,
+    "excluded": false,
+    "readyReps": 10,
+    "set3IsHeavier": true
+   },
+   {
+    "name": "no answer, heavier set 2 short, goes back",
+    "newestFirst": [
+     {
+      "kg": 50,
+      "planned": 10,
+      "done": 10,
+      "left": null,
+      "lastHeavier": true,
+      "lastShort": 2,
+      "hard": false
+     },
+     {
+      "kg": 50,
+      "planned": 10,
+      "done": 10,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     }
+    ],
+    "nextReferenceKg": 50,
+    "stepShareOfSet3": 0.1,
+    "repsOfSet3": 6,
+    "excluded": false,
+    "readyReps": 10,
+    "set3IsHeavier": false
+   },
+   {
+    "name": "no answer, stays heavier after the weight went up",
+    "newestFirst": [
+     {
+      "kg": 55,
+      "planned": 10,
+      "done": 10,
+      "left": null,
+      "lastHeavier": true,
+      "lastShort": 0,
+      "hard": false
+     },
+     {
+      "kg": 50,
+      "planned": 12,
+      "done": 12,
+      "left": null,
+      "lastHeavier": true,
+      "lastShort": 0,
+      "hard": false
+     }
+    ],
+    "nextReferenceKg": 55,
+    "stepShareOfSet3": 0.091,
+    "repsOfSet3": 6,
+    "excluded": false,
+    "readyReps": 10,
+    "set3IsHeavier": true
+   },
+   {
+    "name": "no answer, 20% step needs 14 reps",
+    "newestFirst": [
+     {
+      "kg": 25,
+      "planned": 12,
+      "done": 12,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     },
+     {
+      "kg": 25,
+      "planned": 11,
+      "done": 11,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     }
+    ],
+    "nextReferenceKg": 25,
+    "stepShareOfSet3": 0.2,
+    "repsOfSet3": 6,
+    "excluded": false,
+    "readyReps": 14,
+    "set3IsHeavier": false
+   },
+   {
+    "name": "no answer, 20% step, 14 reps twice",
+    "newestFirst": [
+     {
+      "kg": 25,
+      "planned": 14,
+      "done": 14,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     },
+     {
+      "kg": 25,
+      "planned": 14,
+      "done": 14,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     }
+    ],
+    "nextReferenceKg": 25,
+    "stepShareOfSet3": 0.2,
+    "repsOfSet3": 6,
+    "excluded": false,
+    "readyReps": 14,
+    "set3IsHeavier": true
+   },
+   {
+    "name": "answer 2, 10% step",
+    "newestFirst": [
+     {
+      "kg": 50,
+      "planned": 10,
+      "done": 10,
+      "left": 2,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     }
+    ],
+    "nextReferenceKg": 50,
+    "stepShareOfSet3": 0.1,
+    "repsOfSet3": 6,
+    "excluded": false,
+    "readyReps": 10,
+    "set3IsHeavier": true
+   },
+   {
+    "name": "answer 2, 20% step: 12 is not 14",
+    "newestFirst": [
+     {
+      "kg": 25,
+      "planned": 10,
+      "done": 10,
+      "left": 2,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     }
+    ],
+    "nextReferenceKg": 25,
+    "stepShareOfSet3": 0.2,
+    "repsOfSet3": 6,
+    "excluded": false,
+    "readyReps": 14,
+    "set3IsHeavier": false
+   },
+   {
+    "name": "answer 4, 20% step (25 to 30 kg)",
+    "newestFirst": [
+     {
+      "kg": 25,
+      "planned": 10,
+      "done": 10,
+      "left": 4,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     }
+    ],
+    "nextReferenceKg": 25,
+    "stepShareOfSet3": 0.2,
+    "repsOfSet3": 6,
+    "excluded": false,
+    "readyReps": 14,
+    "set3IsHeavier": true
+   },
+   {
+    "name": "answer 1",
+    "newestFirst": [
+     {
+      "kg": 50,
+      "planned": 10,
+      "done": 10,
+      "left": 1,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     },
+     {
+      "kg": 50,
+      "planned": 10,
+      "done": 10,
+      "left": 1,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     }
+    ],
+    "nextReferenceKg": 50,
+    "stepShareOfSet3": 0.1,
+    "repsOfSet3": 6,
+    "excluded": false,
+    "readyReps": 10,
+    "set3IsHeavier": false
+   },
+   {
+    "name": "from 65: 8 reps need 12",
+    "newestFirst": [
+     {
+      "kg": 50,
+      "planned": 10,
+      "done": 10,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     },
+     {
+      "kg": 50,
+      "planned": 10,
+      "done": 10,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     }
+    ],
+    "nextReferenceKg": 50,
+    "stepShareOfSet3": 0.1,
+    "repsOfSet3": 8,
+    "excluded": false,
+    "readyReps": 12,
+    "set3IsHeavier": false
+   },
+   {
+    "name": "small muscle, 10 reps, 10% step, 12 twice",
+    "newestFirst": [
+     {
+      "kg": 20,
+      "planned": 12,
+      "done": 12,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     },
+     {
+      "kg": 20,
+      "planned": 12,
+      "done": 12,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     }
+    ],
+    "nextReferenceKg": 20,
+    "stepShareOfSet3": 0.1,
+    "repsOfSet3": 10,
+    "excluded": false,
+    "readyReps": 14,
+    "set3IsHeavier": false
+   },
+   {
+    "name": "small muscle, 14 twice",
+    "newestFirst": [
+     {
+      "kg": 20,
+      "planned": 14,
+      "done": 14,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     },
+     {
+      "kg": 20,
+      "planned": 14,
+      "done": 14,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     }
+    ],
+    "nextReferenceKg": 20,
+    "stepShareOfSet3": 0.1,
+    "repsOfSet3": 10,
+    "excluded": false,
+    "readyReps": 14,
+    "set3IsHeavier": true
+   },
+   {
+    "name": "step over 20%",
+    "newestFirst": [
+     {
+      "kg": 4,
+      "planned": 15,
+      "done": 15,
+      "left": 4,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     }
+    ],
+    "nextReferenceKg": 4,
+    "stepShareOfSet3": 0.25,
+    "repsOfSet3": 6,
+    "excluded": false,
+    "readyReps": 15,
+    "set3IsHeavier": false
+   },
+   {
+    "name": "workout felt hard",
+    "newestFirst": [
+     {
+      "kg": 50,
+      "planned": 10,
+      "done": 10,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": true
+     },
+     {
+      "kg": 50,
+      "planned": 10,
+      "done": 10,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     }
+    ],
+    "nextReferenceKg": 50,
+    "stepShareOfSet3": 0.1,
+    "repsOfSet3": 6,
+    "excluded": false,
+    "readyReps": 10,
+    "set3IsHeavier": false
+   },
+   {
+    "name": "beginner in week 2, or protected joint",
+    "newestFirst": [
+     {
+      "kg": 50,
+      "planned": 10,
+      "done": 10,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     },
+     {
+      "kg": 50,
+      "planned": 10,
+      "done": 10,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     }
+    ],
+    "nextReferenceKg": 50,
+    "stepShareOfSet3": 0.1,
+    "repsOfSet3": 6,
+    "excluded": true,
+    "readyReps": 10,
+    "set3IsHeavier": false
+   },
+   {
+    "name": "first workout after the weight went up",
+    "newestFirst": [
+     {
+      "kg": 50,
+      "planned": 12,
+      "done": 12,
+      "left": null,
+      "lastHeavier": true,
+      "lastShort": 0,
+      "hard": false
+     },
+     {
+      "kg": 50,
+      "planned": 12,
+      "done": 12,
+      "left": null,
+      "lastHeavier": true,
+      "lastShort": 0,
+      "hard": false
+     }
+    ],
+    "nextReferenceKg": 55,
+    "stepShareOfSet3": 0.091,
+    "repsOfSet3": 6,
+    "excluded": false,
+    "readyReps": 10,
+    "set3IsHeavier": false
+   },
+   {
+    "name": "second workout after it, set 3 was heavier before",
+    "newestFirst": [
+     {
+      "kg": 55,
+      "planned": 10,
+      "done": 10,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     },
+     {
+      "kg": 50,
+      "planned": 12,
+      "done": 12,
+      "left": null,
+      "lastHeavier": true,
+      "lastShort": 0,
+      "hard": false
+     }
+    ],
+    "nextReferenceKg": 55,
+    "stepShareOfSet3": 0.091,
+    "repsOfSet3": 6,
+    "excluded": false,
+    "readyReps": 10,
+    "set3IsHeavier": true
+   },
+   {
+    "name": "second workout after it, set 3 was not heavier before",
+    "newestFirst": [
+     {
+      "kg": 55,
+      "planned": 10,
+      "done": 10,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     },
+     {
+      "kg": 50,
+      "planned": 12,
+      "done": 12,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false
+     }
+    ],
+    "nextReferenceKg": 55,
+    "stepShareOfSet3": 0.091,
+    "repsOfSet3": 6,
+    "excluded": false,
+    "readyReps": 10,
+    "set3IsHeavier": false
+   },
+   {
+    "name": "rated easy, no answer, once",
+    "newestFirst": [
+     {
+      "kg": 50,
+      "planned": 10,
+      "done": 10,
+      "left": null,
+      "lastHeavier": false,
+      "lastShort": 0,
+      "hard": false,
+      "easy": true
+     }
+    ],
+    "nextReferenceKg": 50,
+    "stepShareOfSet3": 0.1,
+    "repsOfSet3": 6,
+    "excluded": false,
+    "readyReps": 10,
+    "set3IsHeavier": true
+   }
+  ]
+ }
+}

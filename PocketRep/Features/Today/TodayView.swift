@@ -1,0 +1,112 @@
+import SwiftUI
+
+/// Answers one question: what do I do now?
+struct TodayView: View {
+    @Bindable var coordinator: TodayCoordinator
+    let store: TrainingStore
+    let workoutCoordinator: WorkoutCoordinator
+    let workoutBuilder: NextWorkoutBuilder
+    let language: LanguageService
+    let editor: any TrainingPlanEditing
+    let advisor: any NewBlockAdvising
+    /// Coming back on another day has to update the dates.
+    @Environment(\.scenePhase) private var scenePhase
+
+    var body: some View {
+        NavigationStack(path: $coordinator.path) {
+            CardScreen {
+                if store.isLoaded { content }
+            }
+            .screenTitle(.tabToday)
+            .toolbar { LanguageMenu(settings: language) }
+            .sheet(item: $coordinator.sheet, content: sheet)
+            .planDestinations(
+                store: store, workoutBuilder: workoutBuilder, workoutCoordinator: workoutCoordinator, onOpen: coordinator.open)
+        }
+    }
+
+    @ViewBuilder private func sheet(_ sheet: TodayCoordinator.Sheet) -> some View {
+        switch sheet {
+        case .adjustment:
+            AdjustView(model: AdjustViewModel(store: store, workoutBuilder: workoutBuilder, editor: editor, now: workoutCoordinator.now)) {
+                coordinator.present(.planSettings)
+            }
+        case .planSettings:
+            PlanSettingsView(model: PlanSettingsViewModel(store: store, catalog: workoutBuilder.catalog, now: workoutCoordinator.now))
+        case .newBlock(let offer):
+            NewBlockView(
+                model: NewBlockViewModel(offer: offer, store: store, catalog: workoutBuilder.catalog))
+        case .logForgottenWorkout: LogForgottenWorkoutView(store: store, workoutCoordinator: workoutCoordinator)
+        case .emptyBarQuestions: EmptyBarQuestionsView(checks: store.emptyBarQuestions, onSave: store.answerEmptyBarQuestions)
+        }
+    }
+
+    @ViewBuilder private var content: some View {
+        let progress = store.progress
+        let _ = scenePhase
+        let now = workoutCoordinator.now()
+        let loadReduction = workoutBuilder.loadReduction(plan: store.plan, history: store.workouts, now: now)
+        let question = store.draft == nil ? workoutBuilder.breaks.question(plan: store.plan, history: store.workouts, now: now) : nil
+        if let week = progress.currentWeek {
+            Text(.todayWeek(week: week, total: PlanConstants.weeksInTrainingBlock)).font(Typography.cardTitle).captionColor()
+        }
+        if store.plan.notice == .gymPlan { GymPlanCard { Task { await store.dismissNotice() } } }
+        if let question {
+            BreakCard(question: question) { trained in
+                Task {
+                    await store.answer(question, trained: trained)
+                    if trained { coordinator.present(.logForgottenWorkout) }
+                }
+            }
+        }
+        BarbellView().frame(height: Artwork.todayHeight).padding(.horizontal, -Spacing.large)
+        if let day = resumableDay {
+            NextWorkoutCard(caption: .todayInProgress(day: day.id), day: day, action: .workoutResume, onStart: workoutCoordinator.resume)
+        } else if let week = progress.currentWeek, let day = progress.nextDay {
+            if progress.startsNewWeek { Text(.todayWeekDone(finished: week - 1, week: week)).font(Typography.rowTitle) }
+            NextWorkoutCard(
+                caption: .programNextSession(day: day.id), day: workoutBuilder.workout(day, plan: store.plan, loadReduction: loadReduction),
+                action: .workoutStart
+            ) { workoutCoordinator.open(day) }
+            AdjustButton(isBlocked: store.draft != nil) { coordinator.present(.adjustment) }
+            LastChangeNote(store: store, now: now)
+            if let loadReduction, question == nil {
+                LoadReductionNote(
+                    loadReduction: loadReduction, reasons: workoutBuilder.reasons(for: day, plan: store.plan, loadReduction: loadReduction),
+                    store: store, workoutBuilder: workoutBuilder, now: now)
+            }
+            if loadReduction?.isReturn != true {
+                RecoveryNote(day: day, store: store, workoutBuilder: workoutBuilder, workoutCoordinator: workoutCoordinator, now: now)
+            }
+        } else {
+            BlockDoneCard(
+                block: progress.block,
+                results: BlockResults(block: progress.block, workouts: store.workouts, catalog: workoutBuilder.catalog),
+                catalog: workoutBuilder.catalog, onChange: { coordinator.present(.planSettings) }
+            ) {
+                // Usually there is nothing to ask, and the block simply starts.
+                if let offer = advisor.offer(for: store.plan, history: store.workouts, now: now) {
+                    coordinator.present(.newBlock(offer))
+                } else {
+                    await store.startNextBlock()
+                }
+            }
+            if workoutBuilder.isBodyWeightOld(plan: store.plan, history: store.workouts, now: now) {
+                BodyWeightCard(store: store, now: now)
+            }
+        }
+        if !store.emptyBarQuestions.isEmpty {
+            EmptyBarCard(isEarned: store.emptyBarQuestions.contains(where: \.isEarned)) { coordinator.present(.emptyBarQuestions) }
+        }
+        if store.workouts.isEmpty { Note(text: .todayHowItWorks) }
+        if let week = progress.currentWeek {
+            WeekCard(block: progress.block, week: week, workouts: progress.workouts(week: week), onOpen: coordinator.open) {
+                workoutBuilder.preview($0, plan: store.plan, history: store.workouts, now: now)
+            }
+        }
+    }
+
+    private var resumableDay: TrainingDay? {
+        store.draft.map { $0.day(in: store.plan.schedule) }
+    }
+}

@@ -1,0 +1,142 @@
+{
+  "version": 7,
+  "reps": {
+    "compound": {
+      "rising": [
+        12,
+        10,
+        6
+      ],
+      "hold": [
+        12,
+        10,
+        10
+      ]
+    },
+    "strengthGoalBarbell": {
+      "rising": [
+        10,
+        8,
+        5
+      ],
+      "hold": [
+        10,
+        8,
+        8
+      ],
+      "exercises": [
+        "back-squat",
+        "barbell-rdl",
+        "barbell-row",
+        "bench-press",
+        "deadlift",
+        "hack-squat",
+        "hip-thrust",
+        "overhead-press",
+        "smith-machine-squat"
+      ]
+    },
+    "smallMuscle": {
+      "rising": [
+        15,
+        12,
+        10
+      ],
+      "hold": [
+        15,
+        12,
+        12
+      ],
+      "exercises": [
+        "ab-crunch-machine",
+        "barbell-curl",
+        "biceps-curl-machine",
+        "cable-crunch",
+        "cable-fly",
+        "dumbbell-curl",
+        "dumbbell-lateral-raise",
+        "face-pull",
+        "glute-kickback-machine",
+        "hip-abduction-machine",
+        "hip-adduction-machine",
+        "lateral-raise-machine",
+        "leg-extension",
+        "lying-leg-curl",
+        "pec-deck",
+        "reverse-pec-deck",
+        "seated-calf-raise",
+        "seated-leg-curl",
+        "standing-calf-raise",
+        "torso-rotation-machine",
+        "triceps-extension-machine",
+        "triceps-pushdown"
+      ]
+    }
+  },
+  "easierReps": [
+    12,
+    12,
+    12
+  ],
+  "older": {
+    "fromAge": 65,
+    "lastSetReps": 8
+  },
+  "warmUp": {
+    "share": 0.5,
+    "reps": 10,
+    "repsWithHelp": 8,
+    "stepsOfMoreHelp": 2,
+    "shareWithoutWeight": 0.6
+  },
+  "steps": {
+    "aim": 0.1,
+    "largestUp": 0.2,
+    "largestDown": 0.35
+  },
+  "progression": {
+    "repsLeft": 2,
+    "workouts": 2,
+    "missedReps": 2,
+    "missedWorkouts": 2,
+    "addedReps": 1,
+    "mostReps": 15,
+    "mostRepsOfSmallMuscles": 20,
+    "firstRisingWeekOfBeginners": 3
+  },
+  "timeLimits": [
+    {
+      "minutes": 20,
+      "exercises": 2,
+      "isShort": true
+    },
+    {
+      "minutes": 30,
+      "exercises": 3,
+      "isShort": true
+    },
+    {
+      "minutes": 45,
+      "exercises": 4,
+      "isShort": false
+    },
+    {
+      "minutes": 60,
+      "exercises": 6,
+      "isShort": false
+    }
+  ],
+  "mostExercisesOfBeginners": 5,
+  "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/20300012/",
+    "https://pubmed.ncbi.nlm.nih.gov/14971985/",
+    "https://pubmed.ncbi.nlm.nih.gov/37330772/",
+    "https://pubmed.ncbi.nlm.nih.gov/29120984/",
+    "https://pubmed.ncbi.nlm.nih.gov/27749731/",
+    "https://pubmed.ncbi.nlm.nih.gov/28130627/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11022786/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8449772/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7558980/"
+  ],
+  "workingSets": 3
+}

@@ -1,0 +1,44 @@
+import SwiftUI
+
+extension View {
+    /// The one main button of a screen: a large, full-width, filled capsule.
+    func primaryActionStyle() -> some View {
+        buttonStyle(.glassProminent)
+            .controlSize(.large)
+            .buttonSizing(.flexible)
+            .foregroundStyle(Palette.onAccent)
+    }
+
+    /// The main button on the light card: black, full width.
+    func focusCardActionStyle() -> some View { buttonStyle(FocusCardButtonStyle()) }
+
+    /// Same size as the main action, without its weight.
+    func secondaryActionStyle() -> some View {
+        buttonStyle(.glass)
+            .controlSize(.large)
+            .buttonSizing(.flexible)
+    }
+
+    /// Keeps the main action in reach above the bottom edge while the content scrolls behind it.
+    func bottomAction(@ViewBuilder content: () -> some View) -> some View {
+        safeAreaBar(edge: .bottom) {
+            VStack(spacing: Spacing.medium, content: content)
+                .padding(.horizontal, Spacing.large)
+                .padding(.bottom, Spacing.small)
+        }
+    }
+}
+
+private struct FocusCardButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(Typography.sectionTitle)
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity, minHeight: TouchTarget.comfortable)
+            .padding(.horizontal, Spacing.large)
+            .foregroundStyle(Color.accentColor)
+            .background(Palette.onAccent, in: .capsule)
+            .contentShape(.capsule)
+            .opacity(configuration.isPressed ? Opacity.pressed : 1)
+    }
+}
