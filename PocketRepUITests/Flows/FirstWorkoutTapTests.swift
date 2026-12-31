@@ -29,7 +29,7 @@ final class FirstWorkoutTapTests: XCTestCase {
         app.wait(for: .walkTimer)
         app.photo("4-timer")
         app.tap(.walkDone)
-        try app.expect(.progressionStartPerHand(weight: CatalogText.anyText))
+        try app.expect(.progressionStartOneDumbbell(weight: CatalogText.anyText))
         app.photo("5-exercise")
 
         workout.doAllSets()
