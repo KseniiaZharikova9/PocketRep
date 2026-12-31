@@ -18,6 +18,10 @@ struct ExerciseMotionView: View {
     /// All timers have to be running already.
     private static let headStart = 2 * secondsPerLoop
     private static let scale: CGFloat = 3
+    /// The system removes every activity after 12 hours.
+    private static let longestActivityInSeconds: TimeInterval = 13 * 3600
+    /// As in 12:00:00.
+    private static let mostCharacters: CGFloat = 8
 
     var body: some View {
         // The always-on display updates once a minute, so a frame could be missing there.
@@ -51,15 +55,16 @@ struct ExerciseMotionView: View {
     }
 
     /// Only the last digit is inside of the frame. It is as wide as the picture.
+    /// The text gets a fixed width, because the Lock Screen draws no timer that has to find its own.
     private func window(_ frame: Int, _ start: Date, _ width: CGFloat) -> some View {
-        Color.clear
+        let start = start.addingTimeInterval(Double(frame) * Self.secondsPerFrame)
+        return Color.clear
             .overlay(alignment: .trailing) {
-                Text(
-                    timerInterval: start.addingTimeInterval(Double(frame) * Self.secondsPerFrame)...Date.distantFuture, countsDown: false
-                )
-                .font(.custom(MotionWindowFont.name, fixedSize: width))
-                .lineLimit(1)
-                .fixedSize()
+                Text(timerInterval: start...start.addingTimeInterval(Self.longestActivityInSeconds), countsDown: false)
+                    .font(.custom(MotionWindowFont.name, fixedSize: width))
+                    .lineLimit(1)
+                    .multilineTextAlignment(.trailing)
+                    .frame(width: width * Self.mostCharacters, alignment: .trailing)
             }
             .clipped()
     }

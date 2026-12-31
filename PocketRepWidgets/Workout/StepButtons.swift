@@ -45,6 +45,7 @@ private struct ActivityButtonStyle: ButtonStyle {
         configuration.label
             .font(Typography.sectionTitle)
             .lineLimit(1)
+            .multilineTextAlignment(.center)
             .minimumScaleFactor(ActivityLayout.smallestTextScale)
             .padding(.horizontal, Spacing.small)
             .frame(maxWidth: isMain ? .infinity : nil, minHeight: ActivityLayout.buttonHeight)
