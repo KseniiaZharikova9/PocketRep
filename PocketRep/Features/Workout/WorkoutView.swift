@@ -52,7 +52,9 @@ struct WorkoutView: View {
     }
 
     @ViewBuilder private var content: some View {
-        if let walk = model.walk, walk.place == .before { WalkCard(state: walk, onStart: model.startWalk, onEnd: model.endWalk) }
+        if let walk = model.walk, walk.place == .before {
+            WalkCard(state: walk, pausedAt: model.pausedAt, onStart: model.startWalk, onEnd: model.endWalk)
+        }
         if let entry = model.current, model.walk?.place != .before {
             ExerciseHeader(entry: entry, number: model.index + 1, total: model.entries.count, note: model.weightNote)
             DemoCard(exercise: entry.exercise) {}
@@ -69,7 +71,7 @@ struct WorkoutView: View {
                 RepsInReserveRow(answer: model.repsInReserveAnswer, onAnswer: model.answer).id(QuestionCard.repsInReserve)
             }
             // Where the last set was, so it is in sight at once.
-            if let walk = model.walk { WalkCard(state: walk, onStart: model.startWalk, onEnd: model.endWalk) }
+            if let walk = model.walk { WalkCard(state: walk, pausedAt: model.pausedAt, onStart: model.startWalk, onEnd: model.endWalk) }
         }
         if dynamicTypeSize.isAccessibilitySize { controls }
         if let entry = model.current, model.walk?.place != .before {
@@ -114,9 +116,7 @@ struct WorkoutView: View {
             }
         }
         ToolbarItem(placement: .principal) {
-            Text(timerInterval: model.startedAt...Date.distantFuture, countsDown: false)
-                .font(Typography.sectionTitle.monospacedDigit())
-                .accessibilityHint(Text(.workoutElapsed))
+            PauseButton(start: model.clockStart, pausedAt: model.pausedAt) { model.pausedAt == nil ? model.pause() : model.resume() }
         }
         ToolbarItem(placement: .primaryAction) {
             Button(.workoutExercises, systemImage: Icon.exercises) { coordinator.present(.exercises) }

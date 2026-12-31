@@ -23,12 +23,17 @@ final class WorkoutCoordinator {
     private let store: TrainingStore
     private let workoutBuilder: NextWorkoutBuilder
     private let alerts: any RestNotifying
+    private let activity: (any WorkoutActivityPresenting)?
     let now: () -> Date
 
-    init(store: TrainingStore, workoutBuilder: NextWorkoutBuilder, alerts: any RestNotifying, now: @escaping () -> Date = { .now }) {
+    init(
+        store: TrainingStore, workoutBuilder: NextWorkoutBuilder, alerts: any RestNotifying,
+        activity: (any WorkoutActivityPresenting)? = nil, now: @escaping () -> Date = { .now }
+    ) {
         self.store = store
         self.workoutBuilder = workoutBuilder
         self.alerts = alerts
+        self.activity = activity
         self.now = now
     }
 
@@ -54,10 +59,23 @@ final class WorkoutCoordinator {
 
     /// An alert that is already waiting has to speak the new language.
     func languageChanged() {
+        if let active, active.summary == nil { activity?.update(active) }
         guard let draft = store.draft, let end = draft.restEndsAt, end > now(), draft.entries.indices.contains(draft.index),
             let exercise = workoutBuilder.catalog[draft.entries[draft.index].exerciseID]
         else { return }
         alerts.schedule(at: end, exercise: exercise.name)
+    }
+
+    /// Takes a workout off the Lock Screen that is no longer open, such as after a crash.
+    func removeLeftoverActivity() { if store.isLoaded, store.draft == nil, active == nil { activity?.end() } }
+
+    /// Does what a button outside of the app asks for, and returns when it is saved and shown.
+    func perform(_ command: WorkoutCommand, stepID: String) async {
+        if active == nil { resume() }
+        guard let active, active.summary == nil else { return removeLeftoverActivity() }
+        await active.perform(command, stepID: stepID, locale: activity?.locale ?? .current)
+        await store.finishSaving()
+        await activity?.finishUpdating()
     }
 
     private func position(for day: TrainingDay) -> WorkoutPosition {
@@ -81,6 +99,7 @@ final class WorkoutCoordinator {
 
     private func show(_ draft: WorkoutDraft) {
         active = WorkoutViewModel(
-            draft: draft, day: draft.day(in: store.plan.schedule), store: store, workoutBuilder: workoutBuilder, alerts: alerts, now: now)
+            draft: draft, day: draft.day(in: store.plan.schedule), store: store, workoutBuilder: workoutBuilder, alerts: alerts,
+            activity: activity, now: now)
     }
 }

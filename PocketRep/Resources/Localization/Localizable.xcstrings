@@ -1,6 +1,150 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "activity.allDone" : {
+      "comment" : "Lock Screen: under the last exercise.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All sets done"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все подходы сделаны"
+          }
+        }
+      }
+    },
+    "activity.commandName" : {
+      "comment" : "Name of the action behind the buttons on the Lock Screen. The system needs it, the user does not see it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workout button"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кнопка тренировки"
+          }
+        }
+      }
+    },
+    "activity.finished" : {
+      "comment" : "Lock Screen: after the end of the workout.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workout saved"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тренировка сохранена"
+          }
+        }
+      }
+    },
+    "activity.next" : {
+      "comment" : "Lock Screen: the exercise after this one.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next: %(exercise)@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дальше: %(exercise)@"
+          }
+        }
+      }
+    },
+    "activity.set" : {
+      "comment" : "Lock Screen: a set and what to do, such as Set 2: 40 kg × 10 reps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$(name)@: %2$(target)@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$(name)@: %2$(target)@"
+          }
+        }
+      }
+    },
+    "activity.setCount" : {
+      "comment" : "Dynamic Island: how many sets of the exercise are done.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$(done)lld/%2$(total)lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$(done)lld/%2$(total)lld"
+          }
+        }
+      }
+    },
+    "activity.walk" : {
+      "comment" : "Lock Screen: length and speed of the walk.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$(minutes)@ at %2$(speed)@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$(minutes)@, %2$(speed)@"
+          }
+        }
+      }
+    },
+    "activity.workout" : {
+      "comment" : "Lock Screen: small title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workout"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тренировка"
+          }
+        }
+      }
+    },
     "adjust.afterIllness" : {
       "comment" : "Used in the app as: adjust.afterIllness",
       "extractionState" : "manual",
@@ -8651,6 +8795,24 @@
         }
       }
     },
+    "workout.continue" : {
+      "comment" : "Lets the clocks of a paused workout go on.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resume"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить"
+          }
+        }
+      }
+    },
     "workout.discardConfirm" : {
       "comment" : "Destructive button in the confirmation dialog.",
       "extractionState" : "manual",
@@ -9007,6 +9169,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сделайте это упражнение без веса."
+          }
+        }
+      }
+    },
+    "workout.pause" : {
+      "comment" : "Stops the clocks of the workout.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пауза"
           }
         }
       }

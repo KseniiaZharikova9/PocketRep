@@ -13,12 +13,11 @@ struct MainTabView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     init(
-        store: TrainingStore, dependencies: AppDependencies, onStartOver: @escaping () async -> Void,
+        session: TrainingSession, dependencies: AppDependencies, onStartOver: @escaping () async -> Void,
         onBringBack: @escaping () async -> Void
     ) {
-        _store = State(initialValue: store)
-        _workoutCoordinator = State(
-            initialValue: WorkoutCoordinator(store: store, workoutBuilder: dependencies.workoutBuilder, alerts: dependencies.restAlerts))
+        _store = State(initialValue: session.store)
+        _workoutCoordinator = State(initialValue: session.workoutCoordinator)
         self.dependencies = dependencies
         self.onStartOver = onStartOver
         self.onBringBack = onBringBack
@@ -47,7 +46,10 @@ struct MainTabView: View {
                     .logsScreen(.history)
             }
         }
-        .task { await store.load() }
+        .task {
+            await store.load()
+            workoutCoordinator.removeLeftoverActivity()
+        }
         // The days since the last workout count too.
         .onChange(of: scenePhase) { if scenePhase == .active, store.isLoaded { store.refreshPredictions() } }
         .onChange(of: dependencies.language.current) { workoutCoordinator.languageChanged() }

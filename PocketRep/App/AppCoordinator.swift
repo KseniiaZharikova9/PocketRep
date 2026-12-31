@@ -21,7 +21,7 @@ final class AppCoordinator {
     private let canRun: @Sendable (TrainingPlan, [WorkoutLog]) -> Bool
     private let logger: any AppLogger
     private(set) var repository: (any TrainingRepository)?
-    private var isStarting = false
+    private var starting: Task<Void, Never>?
 
     /// - Parameter canRun: false for a plan this version would have to change first.
     init(openStore: @escaping StoreFactory, canRun: @escaping @Sendable (TrainingPlan, [WorkoutLog]) -> Bool, logger: any AppLogger) {
@@ -30,10 +30,16 @@ final class AppCoordinator {
         self.logger = logger
     }
 
+    /// Everyone who asks while the store opens waits for the same start.
     func start() async {
-        guard phase == .loading, !isStarting else { return }
-        isStarting = true
-        defer { isStarting = false }
+        guard phase == .loading else { return }
+        let task = starting ?? Task { await open() }
+        starting = task
+        await task.value
+        starting = nil
+    }
+
+    private func open() async {
         do {
             let repository = try await logger.measuring(.openingStorage) { try await openStore() }
             self.repository = repository

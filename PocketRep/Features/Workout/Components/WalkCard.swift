@@ -3,6 +3,7 @@ import SwiftUI
 /// The walk to do now: how long, how fast, and a timer that can be left alone.
 struct WalkCard: View {
     let state: WalkState
+    let pausedAt: Date?
     let onStart: () -> Void
     let onEnd: (WalkState.Outcome) -> Void
     @State private var isOver = false
@@ -21,7 +22,7 @@ struct WalkCard: View {
                 ValueWithCaption(value: Units.speed(state.walk.speedKmh, locale: locale), caption: .walkSpeed, font: Typography.mainValue)
             }
             if let start = state.startedAt, let end = state.endsAt {
-                Text(timerInterval: start...end, countsDown: true)
+                Text(timerInterval: start...end, pauseTime: pausedAt, countsDown: true)
                     .font(Typography.hero.monospacedDigit())
                     .accessibilityLabel(Text(.walkTimeLeft))
                     .elementID(.walkTimer)
@@ -38,8 +39,8 @@ struct WalkCard: View {
             }
         }
         .card(.focus)
-        .task(id: state.endsAt) {
-            guard let end = state.endsAt, end > .now else { return }
+        .task(id: [state.endsAt, pausedAt]) {
+            guard pausedAt == nil, let end = state.endsAt, end > .now else { return }
             do {
                 try await Task.sleep(for: .seconds(end.timeIntervalSinceNow))
                 isOver = true

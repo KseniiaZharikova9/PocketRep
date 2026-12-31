@@ -62,6 +62,10 @@ struct WorkoutDraft: Codable, Hashable, Sendable {
     var bodyWeightKg: Double?
     /// Nil in drafts from earlier versions, which had no walk.
     var walks: [WalkState]?
+    /// Nil while the workout runs.
+    var pausedAt: Date?
+    /// All finished pauses together. Nil when there was none.
+    var pausedSeconds: TimeInterval?
 
     struct WarmUp: Codable, Hashable, Sendable {
         let exerciseID: Exercise.ID
@@ -71,7 +75,7 @@ struct WorkoutDraft: Codable, Hashable, Sendable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case startedAt, entries, index, restEndsAt, tip, isWarmedUp, warmUp, planned, bodyWeightKg, walks
+        case startedAt, entries, index, restEndsAt, tip, isWarmedUp, warmUp, planned, bodyWeightKg, walks, pausedAt, pausedSeconds
         case position = "slot"
         case loadReduction = "ease"
     }

@@ -23,6 +23,7 @@ final class TrainingStore {
     private let predict: Predict
     private var prediction: Task<Void, Never>?
     private var pendingSave: Task<Void, Never>?
+    private var loading: Task<Void, Never>?
 
     typealias Predict = @Sendable (TrainingPlan, [WorkoutLog], Date) async -> PersonalPredictions
 
@@ -41,8 +42,13 @@ final class TrainingStore {
 
     var progress: BlockProgress { BlockProgress(plan: plan, workouts: workouts) }
 
+    /// A screen and a button on the Lock Screen can ask at the same time. Reading twice could bring back an older workout.
     func load() async {
-        guard !isLoaded else { return }
+        if loading == nil { loading = Task { await read() } }
+        await loading?.value
+    }
+
+    private func read() async {
         do {
             workouts = try await repository.workouts()
             draft = try await repository.loadDraft().map(withPlannedExercises)

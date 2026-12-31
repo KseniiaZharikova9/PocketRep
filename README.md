@@ -6,6 +6,7 @@ An iOS 27 strength coach that works entirely on the device. Only diagnostics can
 
 - Asks for the age, weight, height, sex, goal and experience, and builds a week for an ordinary gym: full body, or upper and lower body.
 - Leads through every workout set by set: one warm-up and three working sets, each with its own weight, a looping animation and the technique of the exercise.
+- Shows the running workout on the Lock Screen and in the Dynamic Island: the moving exercise, the set, the rest timer, and buttons for done, next, pause and more rest, without opening the app.
 - Works out the next weights from what was really lifted. The last week of a six-week block is lighter.
 - Starts every exercise with a number in kilograms from a table by sex, level, age and body weight. The question after the first working set corrects it.
 - Begins and ends every workout with an easy treadmill walk, with its speed and a timer.
@@ -47,6 +48,9 @@ App       AppDependencies connects all of them
 | `PocketRep/DesignSystem` | Tokens (spacing, colours, type, icons), shared components and styles. |
 | `PocketRep/Constants` | Named values by topic. |
 | `PocketRep/Resources` | `Localization` (all texts), `TrainingData` (numbers of the rules with their sources), `ExerciseDemos`, `Assets`. |
+| `PocketRepWidgets` | The Live Activity: `Workout` draws the state it gets from the app, `Motion` moves the exercise. |
+| `PocketRepActivity` | What the app and the widget share: the state, the commands and the intent behind the buttons. |
+| `Tools` | Scripts that make the pictures and the font for `Motion`. |
 | `Packages/PocketRepAI` | The two models with their own tests. |
 | `Docs` | Pictures for this page. |
 | `PocketRepTests`, `PocketRepUITests` | The same folders as the app, plus `Support`, `CodeChecks`, `CaseReports` and `LongTerm`. UI tests: `Flows`, `Screens`, `Support`. |
@@ -66,6 +70,15 @@ App       AppDependencies connects all of them
 3. The store keeps the draft, so every screen shows it, and saves it in the background with `TrainingRepository.save(_:)`.
 4. `SwiftDataTrainingRepository`, an actor away from the main thread, writes it to `StoredDraft`.
 5. If the app is closed now, the workout goes on from this set. "Finish" turns the draft into a `WorkoutLog` in `StoredWorkout`.
+
+## One tap on the Lock Screen
+
+1. A button runs `WorkoutCommandIntent` in the process of the app. The system starts the app in the background if it was closed.
+2. `WorkoutRemote` opens the plan if needed and hands the command to the same `WorkoutViewModel` the screen uses. A second tap for the same set is ignored.
+3. `WorkoutActivityContent` turns the view model into texts and buttons, and `WorkoutActivityService` sends them to the Lock Screen.
+4. While the app is asleep, the system itself shows the next set when the rest is over: it is already in the state as `stepAfterTimer`.
+
+Live Activities play no video. `ExerciseMotionView` explains how timer texts move 20 frames of a clip instead. After a new clip, run `Tools/make-exercise-motion.sh`.
 
 ## Saved data keeps its old names
 

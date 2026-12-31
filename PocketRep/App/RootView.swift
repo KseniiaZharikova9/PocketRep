@@ -3,6 +3,7 @@ import SwiftUI
 struct RootView: View {
     @Bindable var coordinator: AppCoordinator
     let dependencies: AppDependencies
+    let sessions: TrainingSessionKeeper
 
     var body: some View {
         Group {
@@ -20,7 +21,7 @@ struct RootView: View {
             case .ready(let plan):
                 if let repository = coordinator.repository {
                     MainTabView(
-                        store: dependencies.makeStore(plan, repository: repository), dependencies: dependencies,
+                        session: sessions.session(for: plan, repository: repository), dependencies: dependencies,
                         onStartOver: { await coordinator.startOver() }, onBringBack: { await coordinator.bringBack() }
                     )
                     // Another plan gets screens of its own.
@@ -29,6 +30,7 @@ struct RootView: View {
             }
         }
         .task { await coordinator.start() }
+        .onChange(of: coordinator.phase) { if coordinator.phase == .onboarding { sessions.close() } }
         .task { await dependencies.movementModel.load() }
         .alert(Text(.alertTitle), isPresented: hasError, presenting: coordinator.error) { _ in
             Button(.alertDismiss, role: .cancel) {}

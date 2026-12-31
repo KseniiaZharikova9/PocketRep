@@ -11,6 +11,8 @@ enum WorkoutConstants {
     /// A workout resumed much later has no meaningful length.
     static let longestWorkoutWithKnownDurationInSeconds: TimeInterval = 4 * TimeConstants.secondsPerHour
 
+    static let secondsTheFinishedWorkoutStaysOnTheLockScreen: TimeInterval = 5 * 60
+
     // MARK: What can be entered
 
     static let allowedRepsOrSecondsPerSet = 1...300

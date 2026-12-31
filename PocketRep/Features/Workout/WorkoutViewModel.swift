@@ -16,7 +16,8 @@ final class WorkoutViewModel: Identifiable {
     private var draft: WorkoutDraft {
         didSet {
             store.record(draft)
-            if draft.restEndsAt != oldValue.restEndsAt { restChanged() }
+            if draft.restEndsAt != oldValue.restEndsAt || draft.pausedAt != oldValue.pausedAt { restChanged() }
+            activity?.update(self)
         }
     }
     /// The set the user opened by hand. Without one, the first set that is not done is current.
@@ -24,11 +25,13 @@ final class WorkoutViewModel: Identifiable {
     private let store: TrainingStore
     private let workoutBuilder: NextWorkoutBuilder
     private let alerts: any RestNotifying
+    /// The workout on the Lock Screen. Nil where there is none.
+    private let activity: (any WorkoutActivityPresenting)?
     private let now: () -> Date
 
     init(
         draft: WorkoutDraft, day: TrainingDay, store: TrainingStore, workoutBuilder: NextWorkoutBuilder, alerts: any RestNotifying,
-        now: @escaping () -> Date
+        activity: (any WorkoutActivityPresenting)? = nil, now: @escaping () -> Date
     ) {
         self.day = day
         self.draft = draft
@@ -36,12 +39,19 @@ final class WorkoutViewModel: Identifiable {
         self.now = now
         self.workoutBuilder = workoutBuilder
         self.alerts = alerts
+        self.activity = activity
         store.record(draft)
+        activity?.begin(self)
     }
 
     // MARK: State for the screen
 
     var startedAt: Date { draft.startedAt }
+    /// The start without the pauses, for the clock.
+    var clockStart: Date { draft.clockStart }
+    var pausedAt: Date? { draft.pausedAt }
+    /// Stands still during a pause.
+    var clockNow: Date { pausedAt ?? now() }
     var index: Int { draft.index }
     var hasProgress: Bool { draft.hasProgress }
     /// Nothing would be lost by closing.
@@ -51,7 +61,7 @@ final class WorkoutViewModel: Identifiable {
     var current: WorkoutEntry? { draft.entries.indices.contains(index) ? entry(draft.entries[index]) : nil }
 
     /// Nil when no rest is running.
-    var restEndsAt: Date? { draft.restEndsAt.flatMap { $0 > now() ? $0 : nil } }
+    var restEndsAt: Date? { draft.restEndsAt.flatMap { $0 > clockNow ? $0 : nil } }
 
     var currentSet: WorkoutDraft.Row? {
         guard let current else { return nil }
@@ -67,7 +77,10 @@ final class WorkoutViewModel: Identifiable {
 
     // MARK: Sets
 
-    func open(_ id: WorkoutDraft.Row.ID) { openedSet = id }
+    func open(_ id: WorkoutDraft.Row.ID) {
+        openedSet = id
+        activity?.update(self)
+    }
 
     /// The working sets that are still to come move along, so their weights keep rising. Finished sets and the warm-up stay.
     func changeWeight(up: Bool) {
@@ -102,6 +115,7 @@ final class WorkoutViewModel: Identifiable {
         guard let set = currentSet, let current else { return }
         let rest = set.isWarmUp ? WorkoutConstants.restAfterWarmUpInSeconds : current.planned.restSeconds
         var draft = draft
+        draft.resume(at: now())
         openedSet = nil
         draft.entries[index].sets.change {
             $0.id == set.id
@@ -210,11 +224,13 @@ final class WorkoutViewModel: Identifiable {
 
     func startWalk() {
         let now = now()
+        resume()
         draft.changeOpenWalk { $0.startedAt = now }
     }
 
     func endWalk(_ outcome: WalkState.Outcome) {
         let now = now()
+        resume()
         draft.changeOpenWalk { ($0.outcome, $0.endedAt) = (outcome, now) }
         if draft.restEndsAt != nil { draft.restEndsAt = nil }
     }
@@ -256,7 +272,7 @@ final class WorkoutViewModel: Identifiable {
     func declineAlerts() { alerts.decline() }
 
     private func restChanged() {
-        guard let end = restEndsAt, let exercise = current?.exercise else { return alerts.cancel() }
+        guard pausedAt == nil, let end = restEndsAt, let exercise = current?.exercise else { return alerts.cancel() }
         alerts.schedule(at: end, exercise: exercise.name)
         Task { if await alerts.shouldAsk() { asksAboutAlerts = true } }
     }
@@ -274,6 +290,20 @@ final class WorkoutViewModel: Identifiable {
         guard draft.entries.indices.contains(index) else { return }
         openedSet = nil
         draft.index = index
+    }
+
+    // MARK: Pause and Lock Screen
+
+    func refreshActivity() { activity?.update(self) }
+
+    func pause() {
+        let now = now()
+        draft.pause(at: now)
+    }
+
+    func resume() {
+        let now = now()
+        if pausedAt != nil { draft.resume(at: now) }
     }
 
     // MARK: Swapping
@@ -356,8 +386,10 @@ final class WorkoutViewModel: Identifiable {
         isSaving = true
         defer { isSaving = false }
         let earlierWorkouts = store.workouts
+        resume()
         guard let workout = await store.finish(draft, at: now()) else { return }
         alerts.cancel()
+        activity?.finish(self)
         await dismissTip()
         summary = WorkoutSummaryViewModel(workout: workout, earlierWorkouts: earlierWorkouts, store: store, catalog: workoutBuilder.catalog)
     }
@@ -365,6 +397,7 @@ final class WorkoutViewModel: Identifiable {
     func discard() async -> Bool {
         guard await store.discardDraft() else { return false }
         alerts.cancel()
+        activity?.end()
         return true
     }
 

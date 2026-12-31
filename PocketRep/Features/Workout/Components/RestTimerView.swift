@@ -3,6 +3,7 @@ import SwiftUI
 /// Counts to a fixed moment, so it stays right when the app was in the background.
 struct RestTimerView: View {
     let end: Date
+    let pausedAt: Date?
     let onExtend: () -> Void
     let onEnd: () -> Void
     @State private var start = Date.now
@@ -28,8 +29,9 @@ struct RestTimerView: View {
         .padding(.trailing, Spacing.small)
         .padding(.vertical, Spacing.small)
         .background(Palette.control, in: .rect(cornerRadius: CornerRadius.card))
-        .task(id: end) {
-            start = .now
+        .task(id: [end, pausedAt]) {
+            start = pausedAt ?? .now
+            guard pausedAt == nil else { return }
             do {
                 try await Task.sleep(for: .seconds(max(end.timeIntervalSinceNow, 0)))
                 ended = true
@@ -44,7 +46,7 @@ struct RestTimerView: View {
     private var time: some View {
         VStack(alignment: .leading) {
             Text(.workoutRest).font(Typography.caption).captionColor()
-            Text(timerInterval: start...max(start, end), countsDown: true).font(Typography.value)
+            Text(timerInterval: start...max(start, end), pauseTime: pausedAt, countsDown: true).font(Typography.value)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

@@ -1,8 +1,10 @@
+import AppIntents
 import SwiftUI
 
 @main
 struct PocketRepApp: App {
     private let dependencies: AppDependencies
+    private let sessions: TrainingSessionKeeper
     @State private var coordinator: AppCoordinator
 
     init() {
@@ -12,10 +14,15 @@ struct PocketRepApp: App {
             let dependencies = AppDependencies.live()
         #endif
         self.dependencies = dependencies
-        _coordinator = State(initialValue: dependencies.makeAppCoordinator())
+        let coordinator = dependencies.makeAppCoordinator(), sessions = dependencies.makeSessionKeeper()
+        self.sessions = sessions
+        _coordinator = State(initialValue: coordinator)
+        let remote = WorkoutRemote(coordinator: coordinator, sessions: sessions)
+        AppDependencyManager.shared.add(
+            dependency: WorkoutCommandReceiver { command, stepID in await remote.perform(command, stepID: stepID) })
     }
 
     var body: some Scene {
-        WindowGroup { RootView(coordinator: coordinator, dependencies: dependencies) }
+        WindowGroup { RootView(coordinator: coordinator, dependencies: dependencies, sessions: sessions) }
     }
 }

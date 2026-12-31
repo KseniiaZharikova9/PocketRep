@@ -25,7 +25,7 @@ struct WorkoutSummary: Equatable, Sendable {
     init(workout: WorkoutLog, earlierWorkouts: [WorkoutLog], catalog: ExerciseCatalog) {
         exercises = workout.exercises.map { DoneExercise(exerciseID: $0.exerciseID, sets: workout.doneSets(of: $0)) }
         setCount = workout.exercises.reduce(0) { $0 + $1.sets.count }
-        let length = workout.finishedAt.timeIntervalSince(workout.startedAt)
+        let length = workout.finishedAt.timeIntervalSince(workout.startedAt) - (workout.record?.pausedSeconds ?? 0)
         minutes =
             length <= WorkoutConstants.longestWorkoutWithKnownDurationInSeconds ? max(Int(length) / TimeConstants.secondsPerMinute, 1) : nil
         var compared = false

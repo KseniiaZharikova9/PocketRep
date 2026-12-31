@@ -92,6 +92,7 @@ extension ElementID {
     static let closeWorkout = ElementID("workout", "close")
     static let keepWorkout = ElementID("workout", "keep")
     static let resumeWorkout = ElementID("workout", "resume")
+    static let pauseWorkout = ElementID("workout", "pause")
     static let setDone = ElementID("workout", "setDone")
     static func set(_ number: Int) -> ElementID { ElementID("workout", "set", number) }
     static let nextExercise = ElementID("workout", "next")

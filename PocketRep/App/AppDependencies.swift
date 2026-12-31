@@ -14,6 +14,7 @@ struct AppDependencies {
     let ruleBook: TrainingRuleBook?
     let startingWeights: StartingWeightTable?
     let restAlerts: any RestNotifying
+    let workoutActivity: any WorkoutActivityPresenting
     let language: LanguageService
     let logger: any AppLogger
     let diagnostics: DiagnosticsService
@@ -48,6 +49,7 @@ struct AppDependencies {
             ruleBook: book,
             startingWeights: weights,
             restAlerts: RestNotificationService(language: language, logger: logger),
+            workoutActivity: WorkoutActivityService(language: language, logger: logger),
             language: language,
             logger: logger,
             diagnostics: diagnostics
@@ -143,6 +145,16 @@ struct AppDependencies {
     func makeAppCoordinator() -> AppCoordinator {
         let editor = editor
         return AppCoordinator(openStore: openStore, canRun: { editor.canRun($0, history: $1) }, logger: logger)
+    }
+
+    func makeSessionKeeper() -> TrainingSessionKeeper {
+        TrainingSessionKeeper { plan, repository in
+            let store = makeStore(plan, repository: repository)
+            return TrainingSession(
+                store: store,
+                workoutCoordinator: WorkoutCoordinator(
+                    store: store, workoutBuilder: workoutBuilder, alerts: restAlerts, activity: workoutActivity))
+        }
     }
 
     func makeOnboarding(onComplete: @escaping (TrainingPlan) async -> Void) -> OnboardingViewModel {

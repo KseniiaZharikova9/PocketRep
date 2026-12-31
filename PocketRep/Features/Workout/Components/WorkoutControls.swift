@@ -6,7 +6,9 @@ struct WorkoutControls: View {
 
     var body: some View {
         VStack(spacing: Spacing.medium) {
-            if let end = model.restEndsAt { RestTimerView(end: end, onExtend: model.extendRest, onEnd: model.endRest) }
+            if let end = model.restEndsAt {
+                RestTimerView(end: end, pausedAt: model.pausedAt, onExtend: model.extendRest, onEnd: model.endRest)
+            }
             if model.current?.isDone == true {
                 if model.nextIndex == nil {
                     // The walk card asks first.

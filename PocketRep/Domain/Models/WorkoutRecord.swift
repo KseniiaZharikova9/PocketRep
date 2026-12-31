@@ -56,9 +56,11 @@ struct WorkoutRecord: Codable, Hashable, Sendable {
     var editedAt: Date?
     /// A walk that was not answered counts as skipped. Nil when unknown, as in a workout that was logged later.
     var walks: [WalkState]?
+    /// All pauses together. Nil when there was none.
+    var pausedSeconds: TimeInterval?
 
     private enum CodingKeys: String, CodingKey {
-        case planned, items, bodyWeightKg, isLoggedLater, editedAt, walks
+        case planned, items, bodyWeightKg, isLoggedLater, editedAt, walks, pausedSeconds
         case loadReduction = "ease"
     }
 }
@@ -70,6 +72,7 @@ extension WorkoutRecord {
         loadReduction = draft.loadReduction
         bodyWeightKg = draft.bodyWeightKg
         self.isLoggedLater = isLoggedLater
+        pausedSeconds = draft.pausedSeconds
         walks =
             isLoggedLater
             ? nil
