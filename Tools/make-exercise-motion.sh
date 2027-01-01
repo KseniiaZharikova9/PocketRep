@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Makes the pictures for ExerciseMotion: 20 frames of every clip of the app, 5 in a row. Needs ffmpeg.
-# Grey JPEG, because it takes the least memory to open: the clips have no colour, and iOS gives a widget only about 30 MB.
+# JPEG, because an iPhone denies widgets the video decoder that HEIC needs. Grey, because the clips have no colour.
 set -euo pipefail
 cd "${0:a:h}/.."
 

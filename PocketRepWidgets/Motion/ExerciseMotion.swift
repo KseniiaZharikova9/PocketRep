@@ -7,6 +7,7 @@ import ImageIO
 struct ExerciseMotion {
     static let frameCount = 20
     static let framesPerRow = 5
+    /// Not HEIC: it needs the video decoder, which an iPhone denies to widgets. The card then stays empty, but not in the simulator.
     static let fileExtension = "jpg"
 
     private static let bitsPerPixel = 8
@@ -30,8 +31,7 @@ struct ExerciseMotion {
         self.init(contentsOf: url)
     }
 
-    /// Opens the picture once and in grey. iOS stops a widget that needs more than about 30 MB,
-    /// and a picture that is opened again for every frame takes more than that.
+    /// Opens the picture once and in grey, because iOS gives a widget little memory.
     /// The device grey keeps the values of the clip, so the picture stays as dark as the card.
     init?(contentsOf url: URL) {
         let withoutCache = [kCGImageSourceShouldCache: false] as CFDictionary
