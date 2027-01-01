@@ -14,7 +14,7 @@ final class TrainingScenario {
     init(
         repository: any TrainingRepository, plan: TrainingPlan? = nil, editor: TrainingPlanEditor? = nil,
         logger: any AppLogger = .test, activity: FakeWorkoutActivity? = nil,
-        predict: @escaping TrainingStore.Predict = { _, _, _ in .none }
+        predict: @escaping PersonalPredictor.Predict = { _, _, _ in .none }
     ) async throws {
         store = TrainingStore(
             plan: try plan ?? .sample(), repository: repository, editor: try editor ?? TrainingPlanEditor(rules: try .test()),

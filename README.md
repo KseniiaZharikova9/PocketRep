@@ -70,7 +70,7 @@ App       AppDependencies connects all of them
 | `PocketRep/Domain/Models` | Plain values: `TrainingPlan`, `TrainingDay`, `WorkoutDraft`, `WorkoutLog`, `Exercise`, `UserProfile`. |
 | `PocketRep/Domain/Diagnostics` | What the app may log: closed lists of events, problems and timed work. |
 | `PocketRep/Domain/Training` | The rules: `PlanBuilding`, `StartingWeights`, `Progression`, `NewBlock`, `Breaks`, `Adjustments`, `Validation`. No SwiftUI and no SwiftData. |
-| `PocketRep/Data` | `TrainingStore`, saving with SwiftData in `Persistence`, reading the JSON files in `Catalog`. |
+| `PocketRep/Data` | `TrainingStore` with its helpers `DraftSaver`, `PersonalPredictor` and `TrainingEventRecorder`, saving with SwiftData in `Persistence`, reading the JSON files in `Catalog`. |
 | `PocketRep/Services` | Notifications, reminders, language and units, video, diagnostics, and the adapters between the app and the models of the package. |
 | `PocketRep/DesignSystem` | Tokens (spacing, colours, type, icons), shared components and styles. |
 | `PocketRep/Constants` | Named values by topic. |
@@ -98,7 +98,7 @@ App       AppDependencies connects all of them
 
 1. `WorkoutControls` calls `WorkoutViewModel.completeSet()`.
 2. The view model marks the set in its `WorkoutDraft`, starts the rest and hands the draft to `TrainingStore.record(_:)`.
-3. The store keeps the draft, so every screen shows it, and saves it in the background with `TrainingRepository.save(_:)`.
+3. The store keeps the draft, so every screen shows it, and its `DraftSaver` saves it in the background with `TrainingRepository.save(_:)`.
 4. `SwiftDataTrainingRepository`, an actor away from the main thread, writes it to `StoredDraft`.
 5. If the app is closed now, the workout goes on from this set. "Finish" turns the draft into a `WorkoutLog` in `StoredWorkout`.
 

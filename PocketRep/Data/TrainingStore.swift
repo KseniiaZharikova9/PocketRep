@@ -12,35 +12,35 @@ final class TrainingStore {
     /// The plan before this one, as long as it can be brought back.
     private var previousPlan: TrainingPlan?
     private(set) var isLoaded = false
-    /// What the small model says about the next weights. Worked out again after every change.
-    private(set) var predictions = PersonalPredictions.none
     var error: TrainingStoreError?
 
     private let repository: any TrainingRepository
     private let editor: any TrainingPlanEditing
     private let logger: any AppLogger
     private let now: () -> Date
-    private let predict: Predict
-    private var prediction: Task<Void, Never>?
-    private var pendingSave: Task<Void, Never>?
+    private let predictor: PersonalPredictor
+    private let draftSaver: DraftSaver
+    private let eventRecorder: TrainingEventRecorder
     private var loading: Task<Void, Never>?
-
-    typealias Predict = @Sendable (TrainingPlan, [WorkoutLog], Date) async -> PersonalPredictions
 
     init(
         plan: TrainingPlan, repository: any TrainingRepository, editor: any TrainingPlanEditing, logger: any AppLogger,
         now: @escaping () -> Date = { .now },
-        predict: @escaping Predict = { _, _, _ in .none }
+        predict: @escaping PersonalPredictor.Predict = { _, _, _ in .none }
     ) {
         self.plan = plan
         self.repository = repository
         self.editor = editor
         self.logger = logger
         self.now = now
-        self.predict = predict
+        predictor = PersonalPredictor(predict: predict)
+        draftSaver = DraftSaver(repository: repository)
+        eventRecorder = TrainingEventRecorder(repository: repository, logger: logger, now: now)
     }
 
     var progress: BlockProgress { BlockProgress(plan: plan, workouts: workouts) }
+    /// What the small model says about the next weights. Worked out again after every change.
+    var predictions: PersonalPredictions { predictor.predictions }
 
     /// A screen and a button on the Lock Screen can ask at the same time. Reading twice could bring back an older workout.
     func load() async {
@@ -64,19 +64,12 @@ final class TrainingStore {
         isLoaded = true
     }
 
-    /// The model reads the whole log, so it runs away from the main actor. Until it is done, the rules decide alone.
-    func refreshPredictions() {
-        prediction?.cancel()
-        prediction = Task {
-            let result = await predict(plan, workouts, now())
-            if !Task.isCancelled { predictions = result }
-        }
-    }
+    func refreshPredictions() { predictor.refresh(plan: plan, workouts: workouts, now: now()) }
 
-    func finishPredicting() async { await prediction?.value }
+    func finishPredicting() async { await predictor.finish() }
 
     private func forgetPredictions() {
-        predictions = predictions.withoutAnswers
+        predictor.forgetAnswers()
         refreshPredictions()
     }
 
@@ -109,18 +102,10 @@ final class TrainingStore {
     func record(_ draft: WorkoutDraft) {
         if self.draft == nil { logger.record(.workoutStarted) }
         self.draft = draft
-        let previous = pendingSave
-        pendingSave = Task {
-            await previous?.value
-            do {
-                try await repository.save(draft)
-            } catch {
-                report(.notSaved, cause: error)
-            }
-        }
+        draftSaver.save(draft) { self.report(.notSaved, cause: $0) }
     }
 
-    func finishSaving() async { await pendingSave?.value }
+    func finishSaving() async { await draftSaver.finish() }
 
     /// Returns nil, and keeps the workout open, when it could not be saved.
     func finish(_ draft: WorkoutDraft, at date: Date) async -> WorkoutLog? {
@@ -305,15 +290,7 @@ final class TrainingStore {
         await change(to: next)
     }
 
-    /// The log of decisions. A failure is only logged, because nothing the user sees depends on it.
-    func note(_ kind: TrainingEvent.Kind) async {
-        logger.record(kind.appEvent)
-        do {
-            try await repository.add(TrainingEvent(date: now(), kind: kind))
-        } catch {
-            logger.report(.eventNotSaved, cause: error)
-        }
-    }
+    func note(_ kind: TrainingEvent.Kind) async { await eventRecorder.note(kind) }
 
     func dismissNotice() async {
         var next = plan
