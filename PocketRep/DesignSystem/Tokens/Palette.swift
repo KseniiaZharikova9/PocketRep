@@ -1,6 +1,7 @@
 import SwiftUI
 
 /// Colours by role. The interface is always dark and monochrome. Colour appears only with a meaning.
+/// One muted hue, the guide, leads the eye to small details: small texts, counts and small arrows. Never a button or a large number.
 enum Palette {
     static let backdrop = Color(.backdrop)
     static let backdropGlow = Color(.backdropGlow)
@@ -11,5 +12,8 @@ enum Palette {
     static let caption = Color(.caption)
     static let onAccent = Color(.onAccent)
     static let onAccentCaption = Color(.onAccentCaption)
+    static let guide = Color(.guide)
+    /// The guide on the light card.
+    static let onAccentGuide = Color(.onAccentGuide)
     static let error = Color.red
 }

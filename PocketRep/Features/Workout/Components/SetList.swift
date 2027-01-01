@@ -23,9 +23,13 @@ struct SetList: View {
         } label: {
             SetRow(
                 name: SetText.name(number: set.id, isWarmUp: set.isWarmUp), text: text.line(count: set.count, weightKg: set.weightKg),
-                spoken: state.string(in: locale)
+                spoken: state.string(in: locale), isCurrent: isCurrent
             ) {
-                Image(systemName: set.isDone ? Icon.done : Icon.notDone).font(Typography.sectionTitle)
+                if set.isDone {
+                    Image(systemName: Icon.done).font(Typography.sectionTitle).guideColor()
+                } else {
+                    Image(systemName: Icon.notDone).font(Typography.sectionTitle)
+                }
             }
             .fontWeight(isCurrent ? .semibold : nil)
             .padding(.horizontal, Spacing.large)

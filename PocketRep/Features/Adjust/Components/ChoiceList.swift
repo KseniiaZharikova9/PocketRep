@@ -17,7 +17,7 @@ struct ChoiceList<Choice: Hashable>: View {
                     HStack(spacing: Spacing.medium) {
                         Text(title(choice)).font(Typography.rowTitle).multilineTextAlignment(.leading)
                         Spacer()
-                        Image(systemName: Icon.opensDetail).font(Typography.caption).captionColor().accessibilityHidden(true)
+                        Image(systemName: Icon.opensDetail).font(Typography.caption).guideColor().accessibilityHidden(true)
                     }
                     .frame(minHeight: TouchTarget.comfortable)
                     .contentShape(.rect)

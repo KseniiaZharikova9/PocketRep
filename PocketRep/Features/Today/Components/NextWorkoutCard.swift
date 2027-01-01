@@ -11,7 +11,7 @@ struct NextWorkoutCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.card) {
             VStack(alignment: .leading, spacing: Spacing.xSmall) {
-                Text(caption).font(Typography.rowDetail).captionColor()
+                Text(caption).font(Typography.rowDetail).guideColor()
                 Text(day.focus.title).font(Typography.screenTitle)
             }
             .accessibilityElement(children: .combine)

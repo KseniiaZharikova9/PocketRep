@@ -8,7 +8,7 @@ struct StepProgress: View {
         VStack(alignment: .leading, spacing: Spacing.small) {
             Text(.onboardingProgress(step: step.number, total: total))
                 .font(Typography.caption)
-                .foregroundStyle(Palette.caption)
+                .guideColor()
             ProgressView(value: Double(step.number), total: Double(total)).accessibilityHidden(true)
         }
         .padding(.bottom, Spacing.small)

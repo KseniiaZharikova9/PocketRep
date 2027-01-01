@@ -34,7 +34,7 @@ struct WeekCard: View {
                 Text(detail(workout)).font(Typography.rowDetail).captionColor()
             }
             Spacer()
-            Image(systemName: Icon.opensDetail).font(Typography.caption).captionColor().accessibilityHidden(true)
+            Image(systemName: Icon.opensDetail).font(Typography.caption).guideColor().accessibilityHidden(true)
         }
         .padding(.vertical, Spacing.medium)
         .contentShape(.rect)

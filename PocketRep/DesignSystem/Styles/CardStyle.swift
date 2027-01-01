@@ -3,6 +3,7 @@ import SwiftUI
 extension EnvironmentValues {
     /// Set by the surface under the text. Buttons fade `.secondary`, which would break the contrast.
     @Entry var captionColor = Palette.caption
+    @Entry var guideColor = Palette.guide
 }
 
 /// Quiet text in the colour that suits the surface it is on.
@@ -11,8 +12,16 @@ private struct CaptionColor: ViewModifier {
     func body(content: Content) -> some View { content.foregroundStyle(color) }
 }
 
+/// A small detail to look at first, in the guide colour that suits the surface it is on.
+private struct GuideColor: ViewModifier {
+    @Environment(\.guideColor) private var color
+    func body(content: Content) -> some View { content.foregroundStyle(color) }
+}
+
 extension View {
     func captionColor() -> some View { modifier(CaptionColor()) }
+    /// For small texts, counts and arrows only. Something else has to say the same without colour.
+    func guideColor() -> some View { modifier(GuideColor()) }
 }
 
 enum CardProminence {
@@ -37,6 +46,7 @@ extension View {
             .padding(Spacing.card)
             .foregroundStyle(isFocus ? Palette.onAccent : Color.accentColor)
             .environment(\.captionColor, isFocus ? Palette.onAccentCaption : Palette.caption)
+            .environment(\.guideColor, isFocus ? Palette.onAccentGuide : Palette.guide)
             .background(isFocus ? Color.accentColor : Palette.card, in: .rect(cornerRadius: CornerRadius.card))
             .contentShape(.rect(cornerRadius: CornerRadius.card))
     }

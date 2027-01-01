@@ -11,7 +11,7 @@ struct HistoryRow: View {
                 detail.font(Typography.rowDetail.monospacedDigit()).captionColor()
             }
             Spacer()
-            Image(systemName: Icon.opensDetail).font(Typography.caption).captionColor().accessibilityHidden(true)
+            Image(systemName: Icon.opensDetail).font(Typography.caption).guideColor().accessibilityHidden(true)
         }
         .padding(.vertical, Spacing.small)
         .contentShape(.rect)

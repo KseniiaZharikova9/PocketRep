@@ -5,6 +5,7 @@ struct SetRow<Mark: View>: View {
     let name: LocalizedStringResource
     let text: String
     let spoken: String
+    var isCurrent = false
     @ViewBuilder let mark: Mark
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -33,7 +34,11 @@ struct SetRow<Mark: View>: View {
         .accessibilityValue(Text(verbatim: spoken))
     }
 
-    private var title: some View { Text(name).font(Typography.rowDetail).captionColor() }
+    @ViewBuilder private var title: some View {
+        let title = Text(name).font(Typography.rowDetail)
+        if isCurrent { title.guideColor() } else { title.captionColor() }
+    }
+
     private var detail: some View { Text(verbatim: text).font(Typography.rowTitle.monospacedDigit()) }
 }
 

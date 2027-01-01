@@ -94,7 +94,7 @@ Every workout keeps what was planned and what was done: each set with its weight
 
 - **Texts** live in `Resources/Localization/*.xcstrings` under stable keys, never in Swift. Tests use the keys too.
 - **No bare numbers.** Values with sources are in `Resources/TrainingData/*.json`. Choices of the app are in `Constants`, visual values are tokens, and a value used by one type is a named constant at its top. `BareNumberTests` reports a new number without a name. Expected values in tests may be plain numbers.
-- **Dark, monochrome, one focus per screen.** Navigation, tabs, sheets and wheels are native, and colour is used only for errors and switches. Every screen must work at the largest text size.
+- **Dark, monochrome, one focus per screen.** Navigation, tabs, sheets and wheels are native, and colour is used only for errors, switches and one muted guide colour. The guide marks small texts, counts and small arrows, never whole buttons or large numbers, and never says anything alone. Every screen must work at the largest text size.
 - **Look at the result.** `ScreenPhotoTests` saves a picture of every screen, also at the largest text size.
 - **One format.** `xcrun swift-format format -i -r PocketRep PocketRepTests PocketRepUITests PocketRepTestSupport Packages` uses `.swift-format`: 140 characters a line.
 - **SOLID within MVVM.** One job per type, dependencies passed in, and a protocol only where a second implementation or a test needs it.

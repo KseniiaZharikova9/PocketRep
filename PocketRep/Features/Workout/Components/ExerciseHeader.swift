@@ -10,7 +10,7 @@ struct ExerciseHeader: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xSmall) {
             Text(entry.exercise.name).font(Typography.cardTitle).accessibilityAddTraits(.isHeader)
-            Text(.workoutProgress(exercise: number, total: total)).captionColor()
+            Text(.workoutProgress(exercise: number, total: total)).guideColor()
             // Needed to choose the weight. After the first set the room is for the rest timer.
             if entry.doneCount == 0 {
                 if let last = entry.last {

@@ -20,7 +20,7 @@ struct WheelRow<Value: Hashable>: View {
                 Text(title).foregroundStyle(Color.accentColor).frame(maxWidth: .infinity, alignment: .leading)
                 HStack(spacing: Spacing.small) {
                     Text(format(selection)).font(Typography.value).foregroundStyle(Color.accentColor)
-                    Image(systemName: Icon.opensPicker).font(Typography.caption).captionColor()
+                    Image(systemName: Icon.opensPicker).font(Typography.caption).guideColor()
                 }
             }
             .frame(minHeight: TouchTarget.minimum)

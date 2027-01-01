@@ -18,7 +18,7 @@ struct ExerciseListView: View {
                                 Text(entry.exercise.name).font(Typography.rowTitle)
                                 Text(.workoutSetsDone(done: entry.doneCount, total: entry.working.count))
                                     .font(Typography.rowDetail)
-                                    .captionColor()
+                                    .guideColor()
                             }
                             Spacer()
                             Image(systemName: entry.isDone ? Icon.done : index == model.index ? Icon.next : Icon.notDone)
