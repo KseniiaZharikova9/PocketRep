@@ -7,7 +7,7 @@ struct StepPicture: View {
 
     var body: some View {
         Group {
-            if case .exercise(let id) = content.step.picture, let motion = ExerciseMotion(exerciseID: id) {
+            if case .exercise(let id) = content.step.picture, let motion = ExerciseMotion.of(id) {
                 ExerciseMotionView(motion: motion, isMoving: !content.isPaused)
             } else {
                 Image(systemName: content.icon).font(ActivityFont.symbol)
