@@ -143,6 +143,7 @@ struct ScreenPhotoTests {
                 language: language, editor: editor, advisor: advisor), as: "8-today-after" + suffix, text: text, language)
         workoutCoordinator.open(plan.schedule.days[1])
         let machines = try #require(workoutCoordinator.active)
+        machines.endWalk(.skipped)
         for (name, isStack) in [("7-workout-machine", true), ("7-workout-plates", false)] {
             guard
                 let index = machines.entries.firstIndex(where: {
