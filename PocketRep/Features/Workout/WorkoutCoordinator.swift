@@ -69,6 +69,13 @@ final class WorkoutCoordinator {
     /// Takes a workout off the Lock Screen that is no longer open, such as after a crash.
     func removeLeftoverActivity() { if store.isLoaded, store.draft == nil, active == nil { activity?.end() } }
 
+    /// The workout in progress was deleted together with its plan. Nothing outside of the app may still speak of it.
+    func forgetWorkout() {
+        active = nil
+        alerts.cancel()
+        activity?.end()
+    }
+
     /// Does what a button outside of the app asks for, and returns when it is saved and shown.
     func perform(_ command: WorkoutCommand, stepID: String) async {
         if active == nil { resume() }

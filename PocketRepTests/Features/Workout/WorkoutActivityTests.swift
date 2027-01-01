@@ -141,6 +141,22 @@ struct WorkoutActivityTests {
         #expect(sessions.session(for: opened, repository: repository).store.draft?.entries.first?.sets.first?.isDone == true)
     }
 
+    /// Starting over deletes the workout in progress, so neither its card nor its alert may stay.
+    @Test func startingOverTakesTheWorkoutOffTheLockScreen() async throws {
+        let repository = try SwiftDataTrainingRepository.inMemory()
+        let plan = try TrainingPlan.sample(), user = try await user(repository)
+        let sessions = TrainingSessionKeeper { _, _ in
+            TrainingSession(store: user.store, workoutCoordinator: user.workoutCoordinator)
+        }
+        _ = sessions.session(for: plan, repository: repository)
+        let workout = try user.open()
+        workout.endWalk(.skipped)
+        workout.completeSet()
+        #expect(activity.shown != nil && user.alerts.scheduled != nil)
+        sessions.close()
+        #expect(activity.shown == nil && user.alerts.scheduled == nil && user.workoutCoordinator.active == nil)
+    }
+
     @Test func discardingTakesTheWorkoutOffTheLockScreen() async throws {
         let user = try await user(), workout = try user.open()
         #expect(await workout.discard())
