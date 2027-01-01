@@ -24,6 +24,6 @@ struct DiagnosticsQuestionView: View {
 
     @ViewBuilder private var answers: some View {
         Button(.diagnosticsAllow) { onAnswer(true) }.primaryActionStyle().elementID(.allowDiagnostics)
-        Button(.diagnosticsDecline) { onAnswer(false) }.secondaryActionStyle().elementID(.declineDiagnostics)
+        Button(.diagnosticsDecline) { onAnswer(false) }.secondaryActionStyle().solidCapsule().elementID(.declineDiagnostics)
     }
 }

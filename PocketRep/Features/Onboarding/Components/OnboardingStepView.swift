@@ -26,7 +26,7 @@ struct OnboardingStepView: View {
 
     private var action: some View {
         VStack(spacing: Spacing.medium) {
-            if let error = model.error { ErrorNote(text: error.message(in: locale)) }
+            if let error = model.error { ErrorNote(text: error.message(in: locale)).card() }
             Button {
                 Task { await onFinish() }
             } label: {

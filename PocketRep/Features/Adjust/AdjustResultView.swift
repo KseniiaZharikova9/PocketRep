@@ -26,7 +26,7 @@ struct AdjustResultView: View {
                 Button(.changeApply) { Task { if await model.apply(option, proposal) { onClose() } } }.primaryActionStyle().disabled(
                     model.isSaving
                 ).elementID(.applyChange)
-                Button(.adviceCancel) { leave(.cancelled) }.secondaryActionStyle().elementID(.cancelChange)
+                Button(.adviceCancel) { leave(.cancelled) }.secondaryActionStyle().solidCapsule().elementID(.cancelChange)
             case .say: Button(.adjustClose) { leave(.unchanged) }.primaryActionStyle().elementID(.closeAnswer)
             }
         }

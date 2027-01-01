@@ -7,6 +7,7 @@ extension View {
             .controlSize(.large)
             .buttonSizing(.flexible)
             .foregroundStyle(Palette.onAccent)
+            .solidCapsule()
     }
 
     /// The main button on the light card: black, full width.
@@ -21,6 +22,9 @@ extension View {
             .controlSize(.large)
             .buttonSizing(.flexible)
     }
+
+    /// Hides the content that scrolls behind a button of glass. A disabled one is see-through even when it is prominent.
+    func solidCapsule() -> some View { background(Palette.card, in: .capsule) }
 
     /// Keeps the main action in reach above the bottom edge while the content scrolls behind it.
     func bottomAction(@ViewBuilder content: () -> some View) -> some View {

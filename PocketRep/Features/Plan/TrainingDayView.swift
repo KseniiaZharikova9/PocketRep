@@ -30,7 +30,7 @@ struct TrainingDayView: View {
             if let walk = model.day.walks?.after { WalkLine(place: .after, walk: walk).card() }
         }
         .bottomAction {
-            if action == .blocked { Note(text: .dayBlocked) }
+            if action == .blocked { Note(text: .dayBlocked).card() }
             if let action {
                 Button(action == .resume ? .workoutResume : .workoutStart, action: onStart).elementID(.startWorkout)
                     .primaryActionStyle()

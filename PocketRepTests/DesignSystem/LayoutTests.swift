@@ -44,7 +44,9 @@ struct LayoutTests {
             width: content, text: text)
         let button = size(Button(.onboardingCreate) {}.primaryActionStyle(), width: width - Spacing.large * 2, text: text)
         let errors = [PlanError.profileOutOfRange, .noSafeExercise(.shoulders), .generationFailed]
-            .map { size(ErrorNote(text: $0.message(in: Locale(identifier: "ru"))), width: width - Spacing.large * 2, text: text).height }
+            .map {
+                size(ErrorNote(text: $0.message(in: Locale(identifier: "ru"))).card(), width: width - Spacing.large * 2, text: text).height
+            }
         #expect(sets.allSatisfy { $0 <= content } && row.width <= content && chips.width <= content && button.width <= width)
         // At accessibility sizes the action scrolls with the form, so only the pinned bar has to stay small.
         if !text.isAccessibilitySize {
