@@ -2,7 +2,7 @@ import ActivityKit
 import SwiftUI
 import WidgetKit
 
-/// The running workout on the Lock Screen and in the Dynamic Island.
+/// The running workout on the Lock Screen.
 struct WorkoutLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: WorkoutActivityAttributes.self) { context in
@@ -10,19 +10,16 @@ struct WorkoutLiveActivity: Widget {
                 .shownWhileLocked()
                 .activityBackgroundTint(Palette.demoBackdrop)
                 .activitySystemActionForegroundColor(.white)
-        } dynamicIsland: { context in
-            let content = WorkoutActivityStatus(context)
-            return DynamicIsland {
-                // Beside the camera the texts would be cut off. Below it they have the whole width.
-                DynamicIslandExpandedRegion(.bottom) {
-                    WorkoutStepView(content: content, place: ActivityLayout.dynamicIsland).shownWhileLocked()
-                }
+        } dynamicIsland: { _ in
+            // iOS asks for these parts, so they are empty: the workout belongs on the Lock Screen only.
+            DynamicIsland {
+                DynamicIslandExpandedRegion(.bottom) { EmptyView() }
             } compactLeading: {
-                Image(systemName: content.icon).shownWhileLocked()
+                EmptyView()
             } compactTrailing: {
-                CompactStatus(content: content).shownWhileLocked()
+                EmptyView()
             } minimal: {
-                Image(systemName: content.icon).shownWhileLocked()
+                EmptyView()
             }
         }
     }

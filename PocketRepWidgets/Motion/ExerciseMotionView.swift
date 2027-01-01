@@ -4,7 +4,9 @@ import SwiftUI
 ///
 /// Only timer texts move there by themselves. So every frame lies behind a timer whose font, `MotionWindow`, draws a full
 /// square for the seconds that end in 0 or 5 and nothing for all others: the frame is seen for one second out of five.
-/// Each timer starts a quarter of a second after the one before, and the newest frame lies on top.
+/// Each timer starts a tenth of a second after the one before, and the newest frame lies on top.
+///
+/// The system draws all timers again every second. So they are tiny, and only their result is made as large as the picture.
 struct ExerciseMotionView: View {
     let motion: ExerciseMotion
     let isMoving: Bool
@@ -13,11 +15,12 @@ struct ExerciseMotionView: View {
 
     private static let secondsPerLoop = 5.0
     private static let secondsPerFrame = secondsPerLoop / Double(ExerciseMotion.frameCount)
-    /// How many frames are seen at once, because each one stays for a whole second.
-    private static let framesPerSecond = Int(1 / secondsPerFrame)
+    /// The frames of the last second of the loop. They lie above the first ones and would still be seen when it starts again.
+    private static let firstFrameOfTheLastSecond = ExerciseMotion.frameCount - ExerciseMotion.frameCount / Int(secondsPerLoop)
     /// All timers have to be running already.
     private static let headStart = 2 * secondsPerLoop
-    private static let scale: CGFloat = 3
+    private static let scale: CGFloat = 2
+    private static let fontSize: CGFloat = 4
     /// The system removes every activity after 12 hours.
     private static let longestActivityInSeconds: TimeInterval = 13 * 3600
     /// As in 12:00:00.
@@ -28,21 +31,13 @@ struct ExerciseMotionView: View {
         if isMoving, !isLuminanceReduced, !reduceMotion {
             let start = Date(timeIntervalSinceReferenceDate: (Date.now.timeIntervalSinceReferenceDate - Self.headStart).rounded(.down))
             GeometryReader { geometry in
+                let width = geometry.size.width
                 ZStack {
                     picture(0)
-                    ForEach(motion.frames.indices, id: \.self) { frame in
-                        let isOnTopOfTheNextLoop = frame > ExerciseMotion.frameCount - Self.framesPerSecond
-                        picture(frame)
-                            .mask { window(frame, start, geometry.size.width) }
-                            // The last frames lie above the first ones, so they have to be gone when the loop starts again.
-                            .mask {
-                                if isOnTopOfTheNextLoop {
-                                    window(ExerciseMotion.frameCount - Self.framesPerSecond, start, geometry.size.width)
-                                } else {
-                                    Rectangle()
-                                }
-                            }
-                    }
+                    frames(0..<Self.firstFrameOfTheLastSecond, start, width)
+                    // All of them are gone with the first of them.
+                    ZStack { frames(Self.firstFrameOfTheLastSecond..<ExerciseMotion.frameCount, start, width) }
+                        .mask { window(Self.firstFrameOfTheLastSecond, start, width) }
                 }
             }
         } else {
@@ -50,21 +45,28 @@ struct ExerciseMotionView: View {
         }
     }
 
+    private func frames(_ range: Range<Int>, _ start: Date, _ width: CGFloat) -> some View {
+        ForEach(range, id: \.self) { frame in
+            picture(frame).mask { window(frame, start, width) }
+        }
+    }
+
     private func picture(_ frame: Int) -> some View {
         Image(decorative: motion.frames[frame], scale: Self.scale).resizable().scaledToFit()
     }
 
-    /// Only the last digit is inside of the frame. It is as wide as the picture.
+    /// Only the last digit is inside of the frame. It becomes as wide as the picture.
     /// The text gets a fixed width, because the Lock Screen draws no timer that has to find its own.
     private func window(_ frame: Int, _ start: Date, _ width: CGFloat) -> some View {
         let start = start.addingTimeInterval(Double(frame) * Self.secondsPerFrame)
         return Color.clear
             .overlay(alignment: .trailing) {
                 Text(timerInterval: start...start.addingTimeInterval(Self.longestActivityInSeconds), countsDown: false)
-                    .font(.custom(MotionWindowFont.name, fixedSize: width))
+                    .font(.custom(MotionWindowFont.name, fixedSize: Self.fontSize))
                     .lineLimit(1)
                     .multilineTextAlignment(.trailing)
-                    .frame(width: width * Self.mostCharacters, alignment: .trailing)
+                    .frame(width: Self.fontSize * Self.mostCharacters, alignment: .trailing)
+                    .scaleEffect(width / Self.fontSize, anchor: .trailing)
             }
             .clipped()
     }

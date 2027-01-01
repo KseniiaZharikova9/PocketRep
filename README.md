@@ -6,7 +6,7 @@ An iOS 27 strength coach that works entirely on the device. Only diagnostics can
 
 - Asks for the age, weight, height, sex, goal and experience, and builds a week for an ordinary gym: full body, or upper and lower body.
 - Leads through every workout set by set: one warm-up and three working sets, each with its own weight, a looping animation and the technique of the exercise.
-- Shows the running workout on the Lock Screen and in the Dynamic Island: the moving exercise, the set, the rest timer, and buttons for done, next, pause and more rest, without opening the app.
+- Shows the running workout on the Lock Screen: the moving exercise, the set, the rest timer, and buttons for done, next, pause and more rest, without opening the app.
 - Works out the next weights from what was really lifted. The last week of a six-week block is lighter.
 - Starts every exercise with a number in kilograms from a table by sex, level, age and body weight. The question after the first working set corrects it.
 - Begins and ends every workout with an easy treadmill walk, with its speed and a timer.
@@ -77,7 +77,7 @@ App       AppDependencies connects all of them
 3. `WorkoutActivityContent` turns the view model into texts and buttons, and `WorkoutActivityService` sends them to the Lock Screen.
 4. While the app is asleep, the system itself shows the next set when the rest is over: it is already in the state as `stepAfterTimer`.
 
-Live Activities play no video. `ExerciseMotionView` explains how timer texts move 20 frames of a clip instead. After a new clip, run `Tools/make-exercise-motion.sh`.
+Live Activities play no video. `ExerciseMotionView` explains how timer texts move 50 small frames of a clip instead. After a new clip, run `Tools/make-exercise-motion.sh`.
 
 ## Saved data keeps its old names
 

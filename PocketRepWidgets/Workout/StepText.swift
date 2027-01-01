@@ -50,16 +50,3 @@ struct ActivityTimer: View {
             .frame(width: width, alignment: .trailing)
     }
 }
-
-/// Beside the camera: the time that is left, or the sets that are done.
-struct CompactStatus: View {
-    let content: WorkoutActivityStatus
-
-    var body: some View {
-        if let timer = content.timer {
-            ActivityTimer(timer: timer, pausedAt: content.state.pausedAt, width: ActivityLayout.compactTimerWidth)
-        } else {
-            Text(content.step.short).monospacedDigit()
-        }
-    }
-}

@@ -1,4 +1,4 @@
-/// What the user can do with a workout from the Lock Screen and the Dynamic Island.
+/// What the user can do with a workout from the Lock Screen.
 enum WorkoutCommand: Codable, Hashable, Sendable {
     case startWalk, finishWalk, skipWalk
     case completeSet, nextExercise

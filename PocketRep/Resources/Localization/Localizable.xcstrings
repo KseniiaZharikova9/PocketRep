@@ -109,24 +109,6 @@
         }
       }
     },
-    "activity.setNumber" : {
-      "comment" : "Dynamic Island: the set to do now, and how many there are. The warm-up is not counted.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$(number)lld/%2$(total)lld"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$(number)lld/%2$(total)lld"
-          }
-        }
-      }
-    },
     "activity.sixOrMore" : {
       "comment" : "Lock Screen: a short button for six or more reps.",
       "extractionState" : "manual",
@@ -159,24 +141,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$(minutes)@, %2$(speed)@"
-          }
-        }
-      }
-    },
-    "activity.warmUp" : {
-      "comment" : "Dynamic Island: one letter for the warm-up set, in place of its number.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "W"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Р"
           }
         }
       }

@@ -1,7 +1,7 @@
 import ActivityKit
 import Foundation
 
-/// The workout on the Lock Screen and in the Dynamic Island.
+/// The workout on the Lock Screen.
 /// The app writes every text in its own language, so the widget only draws and needs no rules and no catalogs.
 struct WorkoutActivityAttributes: ActivityAttributes {
     /// Which workout this is.
@@ -36,8 +36,6 @@ struct WorkoutActivityAttributes: ActivityAttributes {
         let caption: String
         let title: String
         let detail: String?
-        /// The shortest form, for the Dynamic Island.
-        let short: String
         /// Buttons of equal weight that answer the question in `title`.
         var answers: [Button] = []
         var mainButton: Button?

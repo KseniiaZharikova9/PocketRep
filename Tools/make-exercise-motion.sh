@@ -1,10 +1,10 @@
 #!/bin/zsh
-# Makes the pictures for ExerciseMotion: 20 frames of every clip of the app, 5 in a row. Needs ffmpeg.
+# Makes the pictures for ExerciseMotion: 50 small frames of every clip of the app, 10 in a row. Needs ffmpeg.
 # JPEG, because an iPhone denies widgets the video decoder that HEIC needs. Grey, because the clips have no colour.
 set -euo pipefail
 cd "${0:a:h}/.."
 
-frames=20 row=5 width=333 height=222 quality=3
+frames=50 row=10 width=222 height=148 quality=6
 clips=PocketRep/Resources/ExerciseDemos
 pictures=PocketRepWidgets/Resources/ExerciseMotion
 

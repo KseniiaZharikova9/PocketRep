@@ -1,6 +1,6 @@
 import Foundation
 
-/// Shows the workout on the Lock Screen and in the Dynamic Island.
+/// Shows the workout on the Lock Screen.
 @MainActor
 protocol WorkoutActivityPresenting {
     /// The language of the texts.

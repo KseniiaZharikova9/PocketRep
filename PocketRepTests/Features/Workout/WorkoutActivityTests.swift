@@ -44,24 +44,6 @@ struct WorkoutActivityTests {
         #expect(log.record?.walks?.allSatisfy { $0.outcome == .done } == true)
     }
 
-    /// As in the app: the first working set is 1, and the warm-up has no number.
-    @Test func theIslandNamesTheSetToDoNow() async throws {
-        let user = try await user(), workout = try user.open()
-        var presses = 0
-        while workout.summary == nil, presses < 500 {
-            presses += 1
-            let step = try #require(activity.shown).step
-            if case .completeSet = step.mainButton?.command, let set = workout.currentSet {
-                let total = try #require(workout.current).working.count
-                #expect(step.short == (set.isWarmUp ? "W" : "\(set.id)/\(total)"))
-                #expect(set.isWarmUp || (1...total).contains(set.id))
-            }
-            user.wait(5)
-            try await press(try #require(step.answers.first ?? step.mainButton).command, user)
-        }
-        #expect(workout.summary != nil)
-    }
-
     @Test func aSecondTapDoesNotMarkTheNextSet() async throws {
         let user = try await user(), workout = try user.open()
         for place in [workout.walk?.place].compactMap({ $0 }) where place == .before { workout.endWalk(.skipped) }
