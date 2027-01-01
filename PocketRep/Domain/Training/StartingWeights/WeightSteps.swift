@@ -12,17 +12,26 @@ struct WeightSteps: Sendable {
     let heaviest: Double?
     private let coarse: LoadRules.Coarse?
     private let isLightOnly: Bool
+    private let unit: WeightUnit
     /// Only where the weight helps: what is lifted is the body without the help.
     private let bodyWeightKg: Double?
 
     /// - Parameter step: the step of the user's own machine, if it is known.
-    init(_ exercise: Exercise, step: Double? = nil, heaviest: Double? = nil, bodyWeightKg: Double? = nil) {
-        self.init(exercise.load, step: step, heaviest: heaviest, isLightOnly: exercise.isLightOnly, bodyWeightKg: bodyWeightKg)
+    init(
+        _ exercise: Exercise, step: Double? = nil, heaviest: Double? = nil, bodyWeightKg: Double? = nil, unit: WeightUnit = .kilograms
+    ) {
+        self.init(
+            exercise.load, step: step, heaviest: heaviest, isLightOnly: exercise.isLightOnly, bodyWeightKg: bodyWeightKg, unit: unit)
     }
 
-    init(_ load: LoadType, step: Double? = nil, heaviest: Double? = nil, isLightOnly: Bool = false, bodyWeightKg: Double? = nil) {
-        let rules = load.rules
-        self.step = step ?? rules.stepKg
+    init(
+        _ load: LoadType, step: Double? = nil, heaviest: Double? = nil, isLightOnly: Bool = false, bodyWeightKg: Double? = nil,
+        unit: WeightUnit = .kilograms
+    ) {
+        let rules = load.rules(in: unit)
+        // A step that was set while the app used the other unit says nothing about this one.
+        self.step = step.flatMap { unit.isMarked($0) ? $0 : nil } ?? rules.stepKg
+        self.unit = unit
         lightest = rules.lightestKg ?? self.step
         lowestToLift = rules.lowestToLiftKg ?? lightest
         isMachine = rules.isMachine
@@ -74,6 +83,12 @@ struct WeightSteps: Sendable {
         above(weight) - weight > size(at: weight) + WorkoutConstants.roundingToleranceForWeightsInKg
     }
 
+    /// The same weight where the gym has it. Otherwise the nearest easier one, such as after a change of the unit.
+    func marked(_ weight: Double) -> Double {
+        guard !unit.isMarked(weight) else { return weight }
+        return isHelp ? above(weight) : max(roundedDown(weight), lowestToLift)
+    }
+
     /// The heavier one when two are equally near.
     func nearest(_ weight: Double) -> Double {
         onGrid(weight) { ($0 + Self.halfOfOneStep + WorkoutConstants.roundingToleranceForWeightsInKg).rounded(.down) }
@@ -116,8 +131,8 @@ struct WeightSteps: Sendable {
 
     private func onGrid(_ weight: Double, _ round: (Double) -> Double) -> Double {
         guard let coarse, weight > coarse.fromKg + WorkoutConstants.roundingToleranceForWeightsInKg else {
-            return round(weight / step) * step
+            return unit.exact(round(weight / step) * step)
         }
-        return coarse.fromKg + round((weight - coarse.fromKg) / coarse.stepKg) * coarse.stepKg
+        return unit.exact(coarse.fromKg + round((weight - coarse.fromKg) / coarse.stepKg) * coarse.stepKg)
     }
 }

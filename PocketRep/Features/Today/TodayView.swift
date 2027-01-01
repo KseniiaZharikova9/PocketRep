@@ -9,6 +9,8 @@ struct TodayView: View {
     let language: LanguageService
     let editor: any TrainingPlanEditing
     let advisor: any NewBlockAdvising
+    var onStartOver: () async -> Void = {}
+    @Environment(ReminderService.self) private var reminders: ReminderService?
     /// Coming back on another day has to update the dates.
     @Environment(\.scenePhase) private var scenePhase
 
@@ -18,7 +20,9 @@ struct TodayView: View {
                 if store.isLoaded { content }
             }
             .screenTitle(.tabToday)
-            .toolbar { LanguageMenu(settings: language) }
+            .toolbar {
+                Button(.settingsTitle, systemImage: Icon.settings) { coordinator.present(.settings) }.elementID(.settings)
+            }
             .sheet(item: $coordinator.sheet, content: sheet)
             .planDestinations(
                 store: store, workoutBuilder: workoutBuilder, workoutCoordinator: workoutCoordinator, onOpen: coordinator.open)
@@ -33,6 +37,9 @@ struct TodayView: View {
             }
         case .planSettings:
             PlanSettingsView(model: PlanSettingsViewModel(store: store, catalog: workoutBuilder.catalog, now: workoutCoordinator.now))
+        case .settings:
+            SettingsView(
+                store: store, catalog: workoutBuilder.catalog, language: language, now: workoutCoordinator.now, onStartOver: onStartOver)
         case .newBlock(let offer):
             NewBlockView(
                 model: NewBlockViewModel(offer: offer, store: store, catalog: workoutBuilder.catalog))
@@ -61,12 +68,14 @@ struct TodayView: View {
         }
         BarbellView().frame(height: Artwork.todayHeight).padding(.horizontal, -Spacing.large)
         if let day = resumableDay {
-            NextWorkoutCard(caption: .todayInProgress(day: day.id), day: day, action: .workoutResume, onStart: workoutCoordinator.resume)
+            NextWorkoutCard(
+                caption: .todayInProgress(day: day.id), day: day, catalog: workoutBuilder.catalog, action: .workoutResume,
+                onStart: workoutCoordinator.resume)
         } else if let week = progress.currentWeek, let day = progress.nextDay {
             if progress.startsNewWeek { Text(.todayWeekDone(finished: week - 1, week: week)).font(Typography.rowTitle) }
             NextWorkoutCard(
                 caption: .programNextSession(day: day.id), day: workoutBuilder.workout(day, plan: store.plan, loadReduction: loadReduction),
-                action: .workoutStart
+                catalog: workoutBuilder.catalog, trainingDay: trainingDay(now), action: .workoutStart
             ) { workoutCoordinator.open(day) }
             AdjustButton(isBlocked: store.draft != nil) { coordinator.present(.adjustment) }
             LastChangeNote(store: store, now: now)
@@ -95,7 +104,8 @@ struct TodayView: View {
                 BodyWeightCard(store: store, now: now)
             }
         }
-        if !store.emptyBarQuestions.isEmpty {
+        // One question at a time.
+        if question == nil, store.plan.notice == nil, !store.emptyBarQuestions.isEmpty {
             EmptyBarCard(isEarned: store.emptyBarQuestions.contains(where: \.isEarned)) { coordinator.present(.emptyBarQuestions) }
         }
         if store.workouts.isEmpty { Note(text: .todayHowItWorks) }
@@ -104,6 +114,13 @@ struct TodayView: View {
                 workoutBuilder.preview($0, plan: store.plan, history: store.workouts, now: now)
             }
         }
+    }
+
+    /// Nil when the user chose no days.
+    private func trainingDay(_ now: Date) -> Weekday? {
+        let calendar = Calendar.current
+        let hasTrained = store.workouts.first.map { calendar.isDate($0.finishedAt, inSameDayAs: now) } ?? false
+        return reminders?.settings.nextDay(from: now, hasTrainedToday: hasTrained, calendar: calendar)
     }
 
     private var resumableDay: TrainingDay? {

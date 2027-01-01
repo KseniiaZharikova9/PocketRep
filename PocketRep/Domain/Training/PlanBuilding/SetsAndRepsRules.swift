@@ -10,7 +10,8 @@ struct SetsAndRepsRules: Sendable {
             target: exercise.isTimed ? PlanConstants.plannedHoldInSeconds : setsAndReps.reps,
             restSeconds: setsAndReps.restSeconds,
             repsInReserve: rules.effort.minimumReserve(for: profile),
-            confirmedLoadKg: rules.selector.isBarTooHeavy(exercise, for: profile) ? exercise.load.rules.emptyBarKg : nil
+            confirmedLoadKg: rules.selector.isBarTooHeavy(exercise, for: profile)
+                ? exercise.load.rules(in: profile.weightUnit).emptyBarKg : nil
         )
     }
 

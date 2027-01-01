@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The weight step of this machine, and a fresh start on another one.
+/// The weight step of this machine, and a fresh start on another one. Part of the menu of the workout.
 struct MachineMenu: View {
     let model: WorkoutViewModel
     let machine: MachineSettings
@@ -8,7 +8,7 @@ struct MachineMenu: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        let step = machine.stepKg ?? exercise.load.rules.stepKg
+        let step = model.stepKg
         Menu {
             Picker(
                 selection: Binding {
@@ -17,17 +17,19 @@ struct MachineMenu: View {
                     Task { await model.setStep(new) }
                 }
             ) {
-                ForEach(exercise.load.rules.stepChoicesKg, id: \.self) { Text(verbatim: Units.kilograms($0, locale: locale)).tag($0) }
+                ForEach(exercise.load.rules(in: locale.weightUnit).stepChoicesKg, id: \.self) {
+                    Text(verbatim: Units.weight($0, locale: locale)).tag($0)
+                }
             } label: {
                 Text(.machineStep)
             }
             .pickerStyle(.menu)
             if let heaviest = machine.heaviest(of: machine.current) {
                 Toggle(isOn: isHeaviest(heaviest)) {
-                    Text(.machineHeaviestIs(weight: Units.kilograms(heaviest, locale: locale)))
+                    Text(.machineHeaviestIs(weight: Units.weight(heaviest, locale: locale)))
                 }
             } else if let weight = model.weightOnTheMachine {
-                Toggle(isOn: isHeaviest(weight)) { Text(.machineHeaviest(weight: Units.kilograms(weight, locale: locale))) }
+                Toggle(isOn: isHeaviest(weight)) { Text(.machineHeaviest(weight: Units.weight(weight, locale: locale))) }
             }
             if model.canChangeMachine {
                 Picker(
@@ -45,9 +47,8 @@ struct MachineMenu: View {
                 Button(.machineOther, systemImage: Icon.more) { Task { await model.selectMachine(nil) } }
             }
         } label: {
-            Text(.machineMenu(number: machine.current, step: Units.kilograms(step, locale: locale)))
+            Text(.machineMenu(number: machine.current, step: Units.weight(step, locale: locale)))
         }
-        .secondaryActionStyle()
     }
 
     private func isHeaviest(_ weight: Double) -> Binding<Bool> {

@@ -143,9 +143,9 @@ extension FirstSetAnswer {
 }
 
 extension WorkoutViewModel.WeightNote {
-    var text: LocalizedStringResource {
+    func text(_ locale: Locale) -> LocalizedStringResource {
         switch self {
-        case .lighterBar: .workoutLighterBar
+        case .lighterBar: .workoutLighterBar(bar: LoadText.emptyBar(locale))
         case .noWeight: .workoutNoWeight
         case .noHelp: .workoutNoHelp
         }
@@ -157,6 +157,29 @@ extension AppLanguage {
         switch self {
         case .english: .languageEnglish
         case .russian: .languageRussian
+        }
+    }
+}
+
+extension WeightUnit {
+    var title: LocalizedStringResource {
+        switch self {
+        case .kilograms: .unitKilograms
+        case .pounds: .unitPounds
+        }
+    }
+}
+
+extension Weekday {
+    var title: LocalizedStringResource {
+        switch self {
+        case .monday: .weekdayMonday
+        case .tuesday: .weekdayTuesday
+        case .wednesday: .weekdayWednesday
+        case .thursday: .weekdayThursday
+        case .friday: .weekdayFriday
+        case .saturday: .weekdaySaturday
+        case .sunday: .weekdaySunday
         }
     }
 }

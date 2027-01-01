@@ -22,7 +22,7 @@ struct WorkoutEntryBuilder {
             steps: WeightSteps(
                 exercise, step: plan.machine(for: exercise.id).step(of: machine),
                 heaviest: plan.machine(for: exercise.id).heaviest(of: machine),
-                bodyWeightKg: plan.profile.weightKg))
+                bodyWeightKg: plan.profile.weightKg, unit: plan.profile.weightUnit))
     }
 
     func weightSuggestion(for planned: PlannedExercise, _ exercise: Exercise, machine: Int) -> WeightSuggestion {

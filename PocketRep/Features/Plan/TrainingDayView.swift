@@ -19,7 +19,7 @@ struct TrainingDayView: View {
                 if !model.leftOutForTime.isEmpty {
                     Note(text: .dayLeftOutForTime(minutes: PlanConstants.longestWorkoutWithWalksInMinutes, exercises: leftOut))
                 }
-                if model.leavesOutBar { Note(text: .dayBarTooHeavy) }
+                if model.leavesOutBar { Note(text: .dayBarTooHeavy(bar: LoadText.emptyBar(locale))) }
             }
             .padding(.bottom, Spacing.small)
             if let walk = model.day.walks?.before { WalkLine(place: .before, walk: walk).card().padding(.bottom, Spacing.large) }

@@ -15,18 +15,19 @@ final class WorkoutChangeTapTests: XCTestCase {
     private func answerTheFirstSet(_ language: AppLanguage) throws {
         let app = SampleApp(self, language: language, days: 3, finishedWorkouts: 0, restInSeconds: Self.restInSeconds)
         WorkoutScreen(app: app).doFirstSets()
-        app.tap(.skipRest)
+        app.tapInFront(.skipRest)
         let planned = app.numbers(in: .set(Self.middleSet))
         // The usual repetitions with a few left do not show that even more weight is possible.
-        app.tap(.firstSetAnswer("fourToFive"))
+        app.tapInFront(.firstSetAnswer("fourToFive"))
         try app.expect(.repsLeftResultKeep)
         XCTAssertEqual(app.numbers(in: .set(Self.middleSet)), planned)
         app.photo("first-set-kept")
 
-        // Done again after a tap on it, the set is asked about again.
-        app.tap(.set(Self.firstSet))
-        app.tap(.setDone)
-        app.tap(.firstSetAnswer("zeroToOne"))
+        // Done again after its mark was taken off, the set is asked about again.
+        app.tap(.mark(Self.firstSet))
+        app.photo("mark-removed")
+        app.tapInFront(.setDone)
+        app.tapInFront(.firstSetAnswer("zeroToOne"))
         try app.expect(.repsLeftResultLower)
         XCTAssertLessThan(app.numbers(in: .set(Self.middleSet))[0], planned[0])
         app.photo("first-set-lighter")
@@ -44,14 +45,16 @@ final class WorkoutChangeTapTests: XCTestCase {
         app.photo("today-with-a-workout")
         app.tap(.resumeWorkout)
         app.tapInFront(.pauseWorkout)
-        app.tap(.firstSetAnswer("twoToThree"))
+        app.tapInFront(.firstSetAnswer("twoToThree"))
 
         // The sets that are left move to the other exercise.
-        workout.askToSwap(to: Self.otherExercise)
+        try workout.askToSwap(to: Self.otherExercise)
         try app.expect(.Exercises.legPressName)
         app.photo("swapped")
-        app.tap(.setDone)
-        app.tapInFront(.finishEarly)
+        workout.doSetAfterRest()
+        app.tapInFront(.workoutMenu)
+        app.photo("menu")
+        try app.tapMenuRow(.workoutFinish)
         app.photo("finish-early")
         app.tapInFront(.confirmFinishEarly)
         app.wait(for: .closeSummary)
@@ -68,15 +71,14 @@ final class WorkoutChangeTapTests: XCTestCase {
     func testTheLockScreenFollowsTheWorkout() throws {
         let app = SampleApp(self, language: .english, days: 3, finishedWorkouts: 0, restInSeconds: Self.restInSeconds)
         let exercise = LocalizedStringResource.Exercises.gobletSquatName
-        WorkoutScreen(app: app).doFirstSets()
+        let workout = WorkoutScreen(app: app)
+        workout.doFirstSets()
         try app.lookAtTheLockScreen("lock-screen-rest", for: exercise)
-        app.tap(.firstSetAnswer("twoToThree"))
-        app.tap(.setDone)
+        app.tapInFront(.firstSetAnswer("twoToThree"))
+        workout.doSetAfterRest()
         try app.lookAtTheLockScreen("lock-screen-next-set", for: exercise)
         app.leaveWorkoutOpen()
-        app.open(.plan)
-        app.tapInFront(.startOver)
-        app.tapInFront(.confirmStartOver)
+        app.startOver()
         app.wait(for: .begin)
         XCTAssertFalse(try app.lookAtTheLockScreen("lock-screen-started-over", for: exercise))
     }

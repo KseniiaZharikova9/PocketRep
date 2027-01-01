@@ -8,7 +8,7 @@ struct WeightSuggestion: Hashable, Sendable {
     }
 
     var count: Int
-    let weightKg: Double?
+    var weightKg: Double?
     let reason: Reason
     var mode = SetMode.hold
     /// Added to every set, because the next weight is a big jump.

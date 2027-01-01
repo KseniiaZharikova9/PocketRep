@@ -31,6 +31,15 @@ struct StartingWeightAdvisor: StartingWeightAdvising {
     }
 
     func firstWeight(for exercise: Exercise, profile: UserProfile, stepKg: Double?) -> Double? {
+        guard profile.weightUnit == .pounds else { return firstWeightInKilograms(for: exercise, profile: profile, stepKg: stepKg) }
+        // The table is in kilograms. Its weight moves to the nearest one the gym has.
+        let steps = WeightSteps(exercise, step: stepKg, bodyWeightKg: profile.weightKg, unit: .pounds)
+        return firstWeightInKilograms(for: exercise, profile: profile, stepKg: nil).map {
+            $0 > 0 ? max(steps.nearest($0), steps.lowestToLift) : $0
+        }
+    }
+
+    private func firstWeightInKilograms(for exercise: Exercise, profile: UserProfile, stepKg: Double?) -> Double? {
         guard exercise.usesWeight else { return nil }
         let isLowest = exercise.isChoice(for: profile.limitations)
         if let weight = table?.weight(for: exercise.id, person: .init(profile), stepKg: stepKg, isLowest: isLowest) { return weight }
@@ -52,8 +61,9 @@ struct StartingWeightAdvisor: StartingWeightAdvising {
     }
 
     func canStart(_ exercise: Exercise, profile: UserProfile) -> Bool {
-        guard let bar = exercise.load.rules.emptyBarKg else { return true }
-        let least = bar + exercise.load.rules.stepKg
+        let equipment = exercise.load.rules(in: profile.weightUnit)
+        guard let bar = equipment.emptyBarKg else { return true }
+        let least = bar + equipment.stepKg
         let estimate = (estimator.load(for: exercise, profile: profile) ?? 0) * rules.barbellOffer.shareOfEstimate
         return estimate >= least && firstWeight(for: exercise, profile: profile, stepKg: nil) ?? 0 >= least
     }

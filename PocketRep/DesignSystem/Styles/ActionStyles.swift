@@ -12,6 +12,9 @@ extension View {
     /// The main button on the light card: black, full width.
     func focusCardActionStyle() -> some View { buttonStyle(FocusCardButtonStyle()) }
 
+    /// A smaller button on the light card, next to others.
+    func focusCardSmallActionStyle() -> some View { buttonStyle(FocusCardSmallButtonStyle()) }
+
     /// Same size as the main action, without its weight.
     func secondaryActionStyle() -> some View {
         buttonStyle(.glass)
@@ -40,6 +43,18 @@ private struct FocusCardButtonStyle: ButtonStyle {
             .padding(.horizontal, Spacing.large)
             .foregroundStyle(Color.accentColor)
             .background(Palette.onAccent, in: .capsule)
+            .contentShape(.capsule)
+            .opacity(configuration.isPressed ? Opacity.pressed : 1)
+    }
+}
+
+private struct FocusCardSmallButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(Typography.sectionTitle)
+            .padding(.horizontal, Spacing.large)
+            .frame(minWidth: TouchTarget.comfortable, minHeight: TouchTarget.minimum)
+            .background(.foreground.opacity(Opacity.controlOnFocus), in: .capsule)
             .contentShape(.capsule)
             .opacity(configuration.isPressed ? Opacity.pressed : 1)
     }

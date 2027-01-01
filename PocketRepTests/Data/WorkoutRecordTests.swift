@@ -84,7 +84,7 @@ struct WorkoutRecordTests {
         await workout.findSwapOptions()
         let old = try #require(workout.current?.id), new = try #require(workout.swapOptions.first { !$0.needsConfirmation })
         let day = workout.day.id
-        await workout.swap(to: new)
+        await workout.swap(to: new, staysInPlan: true)
         #expect(await workout.discard())
         let kinds = try await repository.events().map(\.kind)
         #expect(

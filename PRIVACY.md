@@ -6,7 +6,7 @@ PocketRep is an iPhone app that builds a strength program. It has no accounts, n
 
 ## What stays on your iPhone
 
-Your profile (age, sex, height, weight, goal, experience and protected areas), your plan, your workouts and your answers are saved on your iPhone. The app never sends them. If you back up your iPhone, the backup made by Apple can contain them.
+Your profile (age, sex, height, weight, goal, experience and protected areas), your plan, your workouts, your training days and your answers are saved on your iPhone. The app never sends them. If you back up your iPhone, the backup made by Apple can contain them.
 
 ## What the Lock Screen shows
 
@@ -34,7 +34,7 @@ The diagnostics are used only to find and fix problems and to see which parts of
 
 ## How to take the consent back
 
-Open Plan, then Privacy, and turn the switch off. From then on nothing new is sent. Reports that were already sent are deleted when the storage time at Sentry ends. They carry no name, and the developer has no way to tell which reports are yours.
+On Today, tap the gear, then Privacy, and turn the switch off. From then on nothing new is sent. Reports that were already sent are deleted when the storage time at Sentry ends. They carry no name, and the developer has no way to tell which reports are yours.
 
 ## Age
 

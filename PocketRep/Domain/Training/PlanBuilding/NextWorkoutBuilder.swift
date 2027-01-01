@@ -202,6 +202,7 @@ struct NextWorkoutBuilder: Sendable {
         } else {
             target.mode = harder?.mode ?? usual.mode
         }
+        target.weightKg = target.weightKg.map(situation.steps.marked)
         target.sets = sets(of: situation, target)
         // The sets have the last word on the repetitions.
         let deciding = target.sets.first { target.mode == .easier ? $0.kind == .working : $0.role == .middle }

@@ -11,6 +11,18 @@ extension ElementID {
     static let languageMenu = ElementID("language", "menu")
 }
 
+// MARK: Settings
+
+extension ElementID {
+    static let settings = ElementID("settings", "open")
+    static let closeSettings = ElementID("settings", "close")
+    static let yourData = ElementID("settings", "yourData")
+    static let reminderSwitch = ElementID("settings", "reminder")
+    static func languageChoice(_ language: String) -> ElementID { ElementID("settings", "language", language) }
+    static func unitChoice(_ unit: String) -> ElementID { ElementID("settings", "unit", unit) }
+    static func weekday(_ number: Int) -> ElementID { ElementID("settings", "weekday", number) }
+}
+
 // MARK: New block
 
 extension ElementID {
@@ -66,6 +78,14 @@ extension ElementID {
     static let begin = ElementID("onboarding", "begin")
     static let nextStep = ElementID("onboarding", "next")
     static let createPlan = ElementID("onboarding", "create")
+    static let toFirstWorkout = ElementID("onboarding", "toFirstWorkout")
+    static let ageRow = ElementID("onboarding", "age")
+    static let heightRow = ElementID("onboarding", "height")
+    static let weightRow = ElementID("onboarding", "weight")
+    static let pickerDone = ElementID("picker", "done")
+    static func sexChoice(_ sex: String) -> ElementID { ElementID("onboarding", "sex", sex) }
+    static func goalChoice(_ goal: String) -> ElementID { ElementID("onboarding", "goal", goal) }
+    static func experienceChoice(_ experience: Int) -> ElementID { ElementID("onboarding", "experience", experience) }
 }
 
 // MARK: Adjust
@@ -102,14 +122,23 @@ extension ElementID {
     static let pauseWorkout = ElementID("workout", "pause")
     static let setDone = ElementID("workout", "setDone")
     static func set(_ number: Int) -> ElementID { ElementID("workout", "set", number) }
+    static func mark(_ number: Int) -> ElementID { ElementID("workout", "mark", number) }
+    static let bringBackMark = ElementID("workout", "bringBackMark")
+    static let weightField = ElementID("workout", "weight")
+    static let repsField = ElementID("workout", "reps")
+    static let numberEntry = ElementID("workout", "number")
+    static let saveNumber = ElementID("workout", "saveNumber")
+    static let workoutMenu = ElementID("workout", "menu")
     static let nextExercise = ElementID("workout", "next")
     static let skipRest = ElementID("rest", "skip")
+    static let howItWorks = ElementID("plan", "howItWorks")
+    static let summaryDetails = ElementID("summary", "details")
     static let finishWorkout = ElementID("workout", "finish")
-    static let finishEarly = ElementID("workout", "finishEarly")
     static let confirmFinishEarly = ElementID("workout", "confirmFinishEarly")
     static let closeSummary = ElementID("workout", "closeSummary")
 
     static let openSwap = ElementID("swap", "open")
+    static func swapScope(staysInPlan: Bool) -> ElementID { ElementID("swap", "scope", staysInPlan) }
     static let closeSwap = ElementID("swap", "close")
     static let confirmSwap = ElementID("swap", "yes")
     static let declineSwap = ElementID("swap", "no")

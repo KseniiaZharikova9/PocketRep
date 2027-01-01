@@ -8,6 +8,9 @@ enum ResourceNames {
     static let walkRules = "WalkRules"
     static let progressRules = "ProgressRules"
 
+    static let restIsOverSound = "RestIsOver"
+    static let soundExtension = "wav"
+
     static let trainingDataExtension = "json"
     static let exerciseDemoExtension = "mp4"
 

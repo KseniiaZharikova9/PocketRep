@@ -5,6 +5,10 @@ struct WheelRow<Value: Hashable>: View {
     let title: LocalizedStringResource
     let values: [Value]
     @Binding var selection: Value
+    /// False while the value is only where the wheel starts.
+    var isChosen = true
+    /// Called when the wheel closes.
+    var onChosen: () -> Void = {}
     let format: (Value) -> String
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var isPicking = false
@@ -19,7 +23,11 @@ struct WheelRow<Value: Hashable>: View {
             layout {
                 Text(title).foregroundStyle(Color.accentColor).frame(maxWidth: .infinity, alignment: .leading)
                 HStack(spacing: Spacing.small) {
-                    Text(format(selection)).font(Typography.value).foregroundStyle(Color.accentColor)
+                    if isChosen {
+                        Text(format(selection)).font(Typography.value).foregroundStyle(Color.accentColor)
+                    } else {
+                        Text(.onboardingChoose).font(Typography.rowTitle).captionColor()
+                    }
                     Image(systemName: Icon.opensPicker).font(Typography.caption).guideColor()
                 }
             }
@@ -29,10 +37,10 @@ struct WheelRow<Value: Hashable>: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(title))
-        .accessibilityValue(Text(format(selection)))
+        .accessibilityValue(isChosen ? Text(format(selection)) : Text(.onboardingChoose))
         .accessibilityAddTraits(.isButton)
         .accessibilityAction { isPicking = true }
-        .sheet(isPresented: $isPicking) {
+        .sheet(isPresented: $isPicking, onDismiss: onChosen) {
             WheelSheet(title: title, values: values, selection: $selection, format: format)
         }
     }
@@ -55,7 +63,7 @@ struct WheelSheet<Value: Hashable>: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(.pickerDone, role: .confirm) { dismiss() }
+                    Button(.pickerDone, role: .confirm) { dismiss() }.elementID(.pickerDone)
                 }
             }
         }

@@ -3,7 +3,7 @@ import XCTest
 /// A running workout with its walks.
 @MainActor
 struct WorkoutScreen {
-    private static let mostTaps = 80
+    private static let mostTaps = 120
     private static let usualAnswer = "twoToThree"
     static let firstSetAnswers = ["zeroToOne", "twoToThree", "fourToFive", "sixOrMore"].map(ElementID.firstSetAnswer)
 
@@ -12,22 +12,36 @@ struct WorkoutScreen {
     /// The warm-up and the first working set of the first exercise. Then the rest runs, and the question is open.
     func doFirstSets() {
         PlanScreens(app: app).openDay(week: 1, day: 1)
-        for step in [ElementID.startWorkout, .walkDone, .setDone, .skipRest] { app.tap(step) }
-        app.tapLow(.setDone)
+        for step in [ElementID.startWorkout, .walkDone] { app.tap(step) }
+        doSet()
+        app.tapInFront(.setDone)
         app.wait(for: Self.firstSetAnswers[0])
+    }
+
+    /// The next set is asked for only after the rest.
+    func doSet() {
+        app.tapInFront(.setDone)
+        app.tapInFront(.skipRest)
+    }
+
+    /// The rest can be over by itself by now.
+    func doSetAfterRest() {
+        if app.exists(.skipRest) { app.tapInFront(.skipRest) }
+        app.tapInFront(.setDone)
     }
 
     /// Does every set as shown, until the walk after the exercises.
     func doAllSets() {
-        let steps: [ElementID] = [.firstSetAnswer(Self.usualAnswer), .setDone, .nextExercise]
+        let steps: [ElementID] = [.firstSetAnswer(Self.usualAnswer), .setDone, .nextExercise, .skipRest]
         for _ in 0..<Self.mostTaps where !app.exists(.skipWalk) {
-            app.tap(steps.first(where: app.exists) ?? .nextExercise)
+            if let step = steps.first(where: app.exists) { app.tapInFront(step) }
         }
         app.wait(for: .skipWalk)
     }
 
-    func askToSwap(to exercise: String) {
-        app.tap(.openSwap)
+    func askToSwap(to exercise: String) throws {
+        app.tapInFront(.workoutMenu)
+        try app.tapMenuRow(.swapOpen)
         app.tap(.swapChoice(exercise))
     }
 }

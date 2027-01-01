@@ -22,11 +22,14 @@ final class RisingSetTapTests: XCTestCase {
         app.photo("2-planned")
 
         // The warm-up, the first and the middle set.
-        for _ in 0...Self.middleSet { app.tap(.setDone) }
-        app.tap(.repsInReserve(Self.repsLeft))
+        let workout = WorkoutScreen(app: app)
+        for _ in 0..<Self.middleSet { workout.doSet() }
+        app.tapInFront(.setDone)
+        app.tapInFront(.repsInReserve(Self.repsLeft))
         app.photo("3-answered")
         XCTAssertEqual(app.numbers(in: .set(Self.lastSet)), last)
-        app.tap(.setDone)
+        app.tapInFront(.skipRest)
+        app.tapInFront(.setDone)
         app.wait(for: .nextExercise)
         app.photo("4-done")
     }

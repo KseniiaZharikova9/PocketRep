@@ -27,20 +27,25 @@ struct LoadText {
     /// The number the user sets, such as the plates on one side.
     func value(_ weightKg: Double?) -> String {
         guard let weightKg else { return LocalizedStringResource.workoutWeightEmpty.string(in: locale) }
-        return Units.kilograms(load.rules.entry == .perSide ? weightKg / LoadRules.numberOfLoadedSides : weightKg, locale: locale)
+        return Units.weight(load.rules.entry == .perSide ? weightKg / LoadRules.numberOfLoadedSides : weightKg, locale: locale)
     }
+
+    /// The weight to save for a number the user typed.
+    func weightKg(typed number: Double) -> Double { locale.weightUnit.inKilograms(number * numberOfSides) }
+
+    private var numberOfSides: Double { load.rules.entry == .perSide ? LoadRules.numberOfLoadedSides : 1 }
 
     /// What the number adds up to, where that is not obvious.
     func detail(_ weightKg: Double) -> LocalizedStringResource? {
-        let total = Units.kilograms(weightKg, locale: locale)
+        let total = Units.weight(weightKg, locale: locale)
         switch load {
         case .plates: return .workoutPlatesTotal(weight: total)
         case .smith: return .workoutSmithTotal(weight: total)
         case .barbell:
-            guard let bar = load.rules.emptyBarKg, weightKg > bar else { return nil }
+            guard let bar = load.rules(in: locale.weightUnit).emptyBarKg, weightKg > bar else { return nil }
             return .workoutBarAndPlates(
-                bar: Units.kilograms(bar, locale: locale),
-                plates: Units.kilograms((weightKg - bar) / LoadRules.numberOfLoadedSides, locale: locale))
+                bar: Units.weight(bar, locale: locale),
+                plates: Units.weight((weightKg - bar) / LoadRules.numberOfLoadedSides, locale: locale))
         case .bodyweight, .dumbbells, .singleDumbbell, .stack, .cable, .assistance: return nil
         }
     }
@@ -72,9 +77,16 @@ struct LoadText {
         }
     }
 
+    /// A standard bar in the gym of the user.
+    static func emptyBar(_ locale: Locale) -> String {
+        Units.weight(LoadType.barbell.rules(in: locale.weightUnit).emptyBarKg ?? 0, locale: locale)
+    }
+
     /// What the number leaves out. The total under the buttons already says it for plates.
     func note(_ exercise: Exercise, weightKg: Double) -> LocalizedStringResource? {
-        if let bar = load.rules.emptyBarKg, weightKg < bar { return .loadNoteLightBar(bar: Units.kilograms(bar, locale: locale)) }
+        if let bar = load.rules(in: locale.weightUnit).emptyBarKg, weightKg < bar {
+            return .loadNoteLightBar(bar: Units.weight(bar, locale: locale))
+        }
         return exercise.loadNote?.text ?? (load == .barbell ? .loadNoteBarIncluded : nil)
     }
 }
@@ -102,7 +114,7 @@ extension WeightSuggestion {
         guard reason == .firstTime, let weightKg else { return reason.text }
         let text = LoadText(load: exercise.load, locale: locale)
         // There is nothing lighter to take.
-        let isLowest = !(steps ?? WeightSteps(exercise)).canGetEasier(from: weightKg) && weightKg > 0
+        let isLowest = !(steps ?? WeightSteps(exercise, unit: locale.weightUnit)).canGetEasier(from: weightKg) && weightKg > 0
         return isLowest ? .progressionStartLowest(weight: text.value(weightKg)) : text.start(weightKg)
     }
 

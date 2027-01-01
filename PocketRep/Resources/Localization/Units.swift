@@ -5,8 +5,17 @@ enum Units {
     private static let maximumFractionDigits = 2
 
     static func number(_ value: Int, locale: Locale) -> String { value.formatted(.number.locale(locale)) }
-    static func kilograms(_ value: Double, locale: Locale, isSpoken: Bool = false) -> String {
-        format(value, UnitMass.kilograms, locale, isSpoken: isSpoken)
+    private static let maximumFractionDigitsOfPounds = 1
+
+    /// - Parameter kilograms: what is saved. The text has the unit the user chose.
+    static func weight(_ kilograms: Double, locale: Locale, isSpoken: Bool = false) -> String {
+        switch locale.weightUnit {
+        case .kilograms: format(kilograms, UnitMass.kilograms, locale, isSpoken: isSpoken)
+        case .pounds:
+            format(
+                WeightUnit.pounds.value(ofKilograms: kilograms), UnitMass.pounds, locale, isSpoken: isSpoken,
+                fractionDigits: maximumFractionDigitsOfPounds)
+        }
     }
     static func centimeters(_ value: Double, locale: Locale) -> String {
         format(value, UnitLength.centimeters, locale)
@@ -27,11 +36,26 @@ enum Units {
                 ).locale(locale))
     }
 
-    private static func format<U: Dimension>(_ value: Double, _ unit: U, _ locale: Locale, isSpoken: Bool = false) -> String {
+    private static func format<U: Dimension>(
+        _ value: Double, _ unit: U, _ locale: Locale, isSpoken: Bool = false, fractionDigits: Int = maximumFractionDigits
+    ) -> String {
         let style = Measurement<U>.FormatStyle(
             width: isSpoken ? .wide : .abbreviated, locale: locale, usage: .asProvided,
-            numberFormatStyle: .number.precision(.fractionLength(0...maximumFractionDigits)).locale(locale)
+            numberFormatStyle: .number.precision(.fractionLength(0...fractionDigits)).locale(locale)
         )
         return Measurement(value: value, unit: unit).formatted(style)
+    }
+}
+
+extension Locale {
+    /// Every text with a weight already gets the locale of the app, so the unit travels with it.
+    /// Only an explicit choice counts: the region alone would turn English into pounds.
+    var weightUnit: WeightUnit { Components(locale: self).measurementSystem == .us ? .pounds : .kilograms }
+
+    func with(_ unit: WeightUnit) -> Locale {
+        guard unit != weightUnit else { return self }
+        var components = Components(locale: self)
+        components.measurementSystem = unit == .pounds ? .us : .metric
+        return Locale(components: components)
     }
 }

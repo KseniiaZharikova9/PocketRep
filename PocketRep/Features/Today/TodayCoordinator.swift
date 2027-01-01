@@ -5,13 +5,14 @@ import Observation
 @Observable
 final class TodayCoordinator {
     enum Sheet: Identifiable, Equatable {
-        case adjustment, planSettings, logForgottenWorkout, emptyBarQuestions
+        case adjustment, planSettings, settings, logForgottenWorkout, emptyBarQuestions
         case newBlock(NewBlockOffer)
 
         var id: String {
             switch self {
             case .adjustment: "adjustment"
             case .planSettings: "planSettings"
+            case .settings: "settings"
             case .logForgottenWorkout: "logForgottenWorkout"
             case .emptyBarQuestions: "emptyBarQuestions"
             case .newBlock: "newBlock"

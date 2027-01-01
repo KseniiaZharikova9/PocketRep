@@ -10,10 +10,10 @@ struct OnboardingViewModelTests {
         return (model, completed)
     }
 
-    @Test func aPlanIsHandedOver() async throws {
+    @Test func aPlanIsShownFirst() async throws {
         let schedule = try TrainingPlan.sample().schedule
         let (model, completed) = await run(.success(schedule))
-        #expect(completed.map(\.schedule) == [schedule])
+        #expect(completed.isEmpty && model.plan?.schedule == schedule)
         #expect(model.error == nil)
         #expect(!model.isGenerating)
     }
@@ -47,7 +47,25 @@ struct OnboardingViewModelTests {
         #expect(coordinator.path == [.aboutYou, .training, .setup])
         #expect(completed.isEmpty)
         await coordinator.finish(.setup, onLastStep: model.createPlan)
-        #expect(completed.count == 1)
+        // The plan is shown first, and opened with a tap.
+        #expect(completed.isEmpty && model.plan != nil)
+        await model.openPlan()
+        #expect(completed == [model.plan])
+        model.changeAnswers()
+        #expect(model.plan == nil)
+    }
+
+    @Test func nothingIsAnsweredForTheUser() {
+        let model = OnboardingViewModel(generator: FakeGenerator(result: .failure(FakeError())), logger: .test) { _ in }
+        #expect(model.sex == nil && model.goal == nil && model.experience == nil)
+        #expect(!model.isComplete(.aboutYou) && !model.isComplete(.training) && model.isComplete(.setup))
+        model.choose(.female)
+        for question in [OnboardingViewModel.Question.age, .height] { model.confirm(question) }
+        #expect(!model.isComplete(.aboutYou))
+        model.confirm(.weight)
+        model.choose(.muscle)
+        model.choose(.beginner)
+        #expect(OnboardingStep.allCases.allSatisfy(model.isComplete) && model.sex == .female)
     }
 
     @Test func aDoubleTapOpensOneStep() async {

@@ -83,7 +83,7 @@ extension PlanChange {
                     exercise: name(id), weight: catalog[id].map { SetText($0, locale: locale).weight(weight) } ?? "")
             case .age(let years): .changeAge(age: Units.number(years, locale: locale))
             case .birthYear: .changeAgeCorrected
-            case .bodyWeight(let weight): .changeBodyWeight(weight: Units.kilograms(weight, locale: locale))
+            case .bodyWeight(let weight): .changeBodyWeight(weight: Units.weight(weight, locale: locale))
             case .adjust(let kind):
                 switch kind {
                 case .mildCold: .adjustMildCold

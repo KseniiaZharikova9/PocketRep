@@ -11,30 +11,24 @@ final class PreviousPlanTapTests: XCTestCase {
         plan.expectNextDay(week: 2, day: 2)
 
         // Straight back from the first screen.
-        startOver(app)
+        app.startOver()
         app.wait(for: .begin)
         app.photo("welcome")
         app.tap(.bringBack)
         plan.expectNextDay(week: 2, day: 2)
 
         // Back from the new plan, and forth again.
-        startOver(app)
+        app.startOver()
         app.tap(.begin)
         try app.expect(.onboardingAge)
         app.photo("about-you")
-        for step in [ElementID.nextStep, .nextStep, .createPlan] { app.tap(step) }
+        Questions(app: app).answerAll()
         plan.expectNextDay(week: 1, day: 1)
         bringBack(app)
         plan.expectNextDay(week: 2, day: 2)
         app.photo("back")
         bringBack(app)
         plan.expectNextDay(week: 1, day: 1)
-    }
-
-    private func startOver(_ app: SampleApp) {
-        app.open(.plan)
-        app.tapInFront(.startOver)
-        app.tapInFront(.confirmStartOver)
     }
 
     private func bringBack(_ app: SampleApp) {

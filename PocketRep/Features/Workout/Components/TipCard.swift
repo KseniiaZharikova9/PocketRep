@@ -13,16 +13,9 @@ struct TipText: View {
     }
 }
 
-/// One new thing per workout.
+/// One new thing per workout. It needs no answer: after this workout it is under the technique.
 struct TipCard: View {
     let tip: Tip
-    let onClose: () -> Void
 
-    var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.medium) {
-            TipText(tip: tip)
-            Button(.todayGymPlanClose, action: onClose).secondaryActionStyle()
-        }
-        .card()
-    }
+    var body: some View { TipText(tip: tip).card() }
 }

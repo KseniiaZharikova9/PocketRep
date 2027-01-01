@@ -46,7 +46,7 @@ final class LanguageTapTests: XCTestCase {
         PlanScreens(app: app).openDay(week: 1, day: 1)
         app.tap(.startWorkout)
         app.tap(.skipWalk)
-        app.tap(.setDone)
+        app.tapInFront(.setDone)
         app.leaveWorkoutOpen()
         app.back()
 
@@ -61,9 +61,7 @@ final class LanguageTapTests: XCTestCase {
     func testTheFirstScreensFollow() throws {
         let app = SampleApp(self, language: .english, days: 3, finishedWorkouts: 4)
         continueAfterFailure = true
-        app.open(.plan)
-        app.tapInFront(.startOver)
-        app.tapInFront(.confirmStartOver)
+        app.startOver()
         app.wait(for: .begin)
         try app.change(to: .russian)
         try app.expectNoForeignText("welcome-screen")

@@ -75,7 +75,7 @@ struct LanguageTests {
     @Test(arguments: AppLanguage.allCases)
     func numbersAndUnitsFollowTheLanguage(language: AppLanguage) {
         let text = CatalogText.app(language), weight = 22.5, count = 8
-        let shown = Units.kilograms(weight, locale: text.locale)
+        let shown = Units.weight(weight, locale: text.locale)
         #expect(shown.contains(weight.formatted(.number.locale(text.locale))) && shown.contains(text.symbol(UnitMass.kilograms)))
         let set = SetText(load: .barbell, isTimed: false, locale: text.locale)
         #expect(set.line(count: count, weightKg: weight).hasPrefix(shown) && set.line(count: count, weightKg: weight).contains("\(count)"))
@@ -84,7 +84,7 @@ struct LanguageTests {
 
     @Test func theUnitsDifferBetweenTheLanguages() {
         let units: [(Locale) -> String] = [
-            { Units.kilograms(1, locale: $0) }, { Units.minutes(1, locale: $0) }, { Units.seconds(1, locale: $0) },
+            { Units.weight(1, locale: $0) }, { Units.minutes(1, locale: $0) }, { Units.seconds(1, locale: $0) },
             { Units.centimeters(1, locale: $0) }, { Units.speed(1, locale: $0) },
         ]
         for unit in units { #expect(unit(AppLanguage.english.locale) != unit(AppLanguage.russian.locale)) }

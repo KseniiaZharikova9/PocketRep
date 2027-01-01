@@ -54,7 +54,7 @@ struct SetText {
                 }
             return words.string(in: locale)
         }
-        let kilograms = Units.kilograms(
+        let kilograms = Units.weight(
             entry == .perSide ? weightKg / LoadRules.numberOfLoadedSides : weightKg, locale: locale, isSpoken: isSpoken)
         return switch entry {
         case .perHand: LocalizedStringResource.setWeightPerHand(weight: kilograms).string(in: locale)

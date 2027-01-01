@@ -5,12 +5,13 @@ struct EmptyBarQuestionsView: View {
     let onSave: ([Exercise.ID: Bool]) async -> Void
     /// Whatever is not chosen counts as a no, which is the safe answer.
     @State private var confirmed: Set<Exercise.ID> = []
+    @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             CardScreen {
-                Text(.barCheckQuestion).font(Typography.cardTitle)
+                Text(.barCheckQuestion(bar: LoadText.emptyBar(locale))).font(Typography.cardTitle)
                 Note(text: .barCheckHelp)
                 ForEach(checks) { check in
                     Toggle(isOn: isConfirmed(check.id)) { Text(check.exercise.name).font(Typography.rowTitle) }

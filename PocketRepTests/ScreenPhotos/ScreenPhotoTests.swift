@@ -86,6 +86,13 @@ struct ScreenPhotoTests {
             try await save(await onboarding(path, language), as: "2-step\(step.number)" + suffix, text: text, language)
         }
         try await save(
+            PlanReadyView(plan: plan, isSaving: false, onBack: {}) {}, as: "2-plan-ready" + suffix, text: text, language)
+        try await save(
+            SettingsView(store: store, catalog: workoutBuilder.catalog, language: language, now: { .now }) {}
+                .environment(
+                    ReminderService(store: ForgettingReminderStore(), alerts: ReminderAlerts(logger: .test), language: language)),
+            as: "3-settings" + suffix, text: text, language)
+        try await save(
             await onboarding(steps, language, error: .generationFailed), as: "2-step3-error" + suffix, text: text, language, scroll: true)
         try await save(
             TodayView(

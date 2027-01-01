@@ -8,6 +8,14 @@ enum SetLimits {
             to: steps.lightest...WorkoutConstants.heaviestWeightThatCanBeEnteredInKg)
     }
 
+    /// A typed weight. Any number the equipment could have is fine, also between two steps.
+    static func entered(_ weight: Double, steps: WeightSteps) -> Double {
+        let most = WorkoutConstants.heaviestWeightThatCanBeEnteredInKg
+        return weight.clamped(to: min(steps.lightest, most)...most)
+    }
+
+    static func entered(_ count: Int) -> Int { count.clamped(to: WorkoutConstants.allowedRepsOrSecondsPerSet) }
+
     static func count(_ count: Int, up: Bool, isTimed: Bool) -> Int {
         let step = isTimed ? WorkoutConstants.secondsChangedPerTap : 1
         return (count + (up ? step : -step)).clamped(to: WorkoutConstants.allowedRepsOrSecondsPerSet)

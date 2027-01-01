@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Shown during the first rest of a new exercise, in place of the next set.
-struct FirstSetCard: View {
+struct FirstSetQuestion: View {
     let onAnswer: (FirstSetAnswer) -> Void
 
     var body: some View {
@@ -16,21 +16,22 @@ struct FirstSetCard: View {
                 }
             }
         }
-        .card(.focus)
     }
 }
 
 /// One tap, or none: going on without an answer is fine.
-struct RepsInReserveRow: View {
-    let answer: RepsInReserveAnswer?
+struct RepsInReserveQuestion: View {
     let onAnswer: (RepsInReserveAnswer) -> Void
 
     var body: some View {
-        CardSection(title: .spareQuestion) {
-            ChipGroup(
-                options: RepsInReserveAnswer.allCases, title: \.title, isSelected: { $0 == answer },
-                elementID: { .repsInReserve($0.rawValue) }, onTap: onAnswer)
-            Text(.spareHelp).font(Typography.caption).captionColor()
+        VStack(alignment: .leading, spacing: Spacing.medium) {
+            Text(.spareQuestion).font(Typography.cardTitle).accessibilityAddTraits(.isHeader)
+            Text(.spareHelp).font(Typography.rowDetail).captionColor()
+            FlowLayout(spacing: Spacing.small) {
+                ForEach(RepsInReserveAnswer.allCases, id: \.self) { answer in
+                    Button(answer.title) { onAnswer(answer) }.focusCardSmallActionStyle().elementID(.repsInReserve(answer.rawValue))
+                }
+            }
         }
     }
 }

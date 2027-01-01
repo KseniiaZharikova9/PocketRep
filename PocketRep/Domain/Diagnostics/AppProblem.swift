@@ -10,7 +10,7 @@ enum AppProblem: Hashable, Sendable {
     case planNotCreated, planNotSaved, planNotSetAside, planNotBroughtBack, updatedPlanNotSaved
     case workoutsUnreadable, workoutNotSaved, workoutNotDeleted
     case eventNotSaved
-    case notificationsNotAsked, restAlertNotScheduled, workoutNotOnLockScreen
+    case notificationsNotAsked, restAlertNotScheduled, reminderNotScheduled, workoutNotOnLockScreen
     case movementModelUnavailable, planOfModelNotUsed
 
     /// Fixed, because the reports are grouped by it.
@@ -32,6 +32,7 @@ enum AppProblem: Hashable, Sendable {
         case .eventNotSaved: "event.not_saved"
         case .notificationsNotAsked: "notifications.not_asked"
         case .restAlertNotScheduled: "rest_alert.not_scheduled"
+        case .reminderNotScheduled: "reminder.not_scheduled"
         case .workoutNotOnLockScreen: "workout.not_on_lock_screen"
         case .movementModelUnavailable: "movement_model.unavailable"
         case .planOfModelNotUsed: "plan.model_not_used"

@@ -7,6 +7,8 @@ struct MainTabView: View {
     @State private var todayCoordinator = TodayCoordinator()
     @State private var planCoordinator = PlanCoordinator()
     @State private var historyCoordinator = HistoryCoordinator()
+    /// Asked once, when the first workout is over and its screen is closed.
+    @State private var asksAboutDiagnostics = false
     private let dependencies: AppDependencies
     private let onStartOver: () async -> Void
     private let onBringBack: () async -> Void
@@ -29,7 +31,7 @@ struct MainTabView: View {
                 TodayView(
                     coordinator: todayCoordinator, store: store, workoutCoordinator: workoutCoordinator,
                     workoutBuilder: dependencies.workoutBuilder, language: dependencies.language, editor: dependencies.editor,
-                    advisor: dependencies.advisor
+                    advisor: dependencies.advisor, onStartOver: onStartOver
                 )
                 .logsScreen(.today)
             }
@@ -37,7 +39,7 @@ struct MainTabView: View {
                 PlanView(
                     coordinator: planCoordinator, store: store, workoutCoordinator: workoutCoordinator,
                     workoutBuilder: dependencies.workoutBuilder, editor: dependencies.editor,
-                    onStartOver: onStartOver, onBringBack: onBringBack
+                    onBringBack: onBringBack
                 )
                 .logsScreen(.plan)
             }
@@ -48,16 +50,37 @@ struct MainTabView: View {
         }
         .task {
             await store.load()
+            await store.setWeightUnit(dependencies.language.weightUnit)
             workoutCoordinator.removeLeftoverActivity()
+            askAboutDiagnostics()
         }
         // The days since the last workout count too.
         .onChange(of: scenePhase) { if scenePhase == .active, store.isLoaded { store.refreshPredictions() } }
         .onChange(of: dependencies.language.current) { workoutCoordinator.languageChanged() }
-        .fullScreenCover(item: $workoutCoordinator.active) {
+        .onChange(of: dependencies.language.weightUnit) {
+            workoutCoordinator.languageChanged()
+            Task { await store.setWeightUnit(dependencies.language.weightUnit) }
+        }
+        .sheet(isPresented: $asksAboutDiagnostics, onDismiss: declineWithoutAnswer) {
+            DiagnosticsQuestionView {
+                dependencies.diagnostics.answer($0)
+                asksAboutDiagnostics = false
+            }
+        }
+        .fullScreenCover(item: $workoutCoordinator.active, onDismiss: askAboutDiagnostics) {
             WorkoutView(model: $0, coordinator: workoutCoordinator).logsScreen(.workout).storeErrorAlert(store)
         }
         .storeErrorAlert(store, isActive: workoutCoordinator.active == nil)
     }
+
+    /// The user knows the app by then, and can tell what the question is about.
+    private func askAboutDiagnostics() {
+        asksAboutDiagnostics =
+            dependencies.diagnostics.needsAnswer && !store.workouts.isEmpty && workoutCoordinator.active == nil && store.error == nil
+    }
+
+    /// Closing the question without an answer is a no.
+    private func declineWithoutAnswer() { if dependencies.diagnostics.needsAnswer { dependencies.diagnostics.answer(false) } }
 }
 
 private extension View {

@@ -5,6 +5,8 @@ struct RestTimerView: View {
     let end: Date
     let pausedAt: Date?
     let onExtend: () -> Void
+    let onSkip: () -> Void
+    /// The time is over.
     let onEnd: () -> Void
     @State private var start = Date.now
     @State private var ended = false
@@ -18,17 +20,13 @@ struct RestTimerView: View {
             }
             VStack(spacing: Spacing.small) {
                 time
-                HStack(spacing: Spacing.small) { buttons.buttonSizing(.flexible) }
+                HStack(spacing: Spacing.small) { buttons }
             }
             VStack(spacing: Spacing.small) {
                 time
-                buttons.buttonSizing(.flexible)
+                buttons
             }
         }
-        .padding(.leading, Spacing.card)
-        .padding(.trailing, Spacing.small)
-        .padding(.vertical, Spacing.small)
-        .background(Palette.control, in: .rect(cornerRadius: CornerRadius.card))
         .task(id: [end, pausedAt]) {
             start = pausedAt ?? .now
             guard pausedAt == nil else { return }
@@ -54,10 +52,9 @@ struct RestTimerView: View {
     private var buttons: some View {
         Group {
             Button(.workoutExtendRest(seconds: WorkoutConstants.restExtensionInSeconds), action: onExtend)
-            Button(.workoutSkipRest, action: onEnd).elementID(.skipRest)
+            Button(.workoutSkipRest, action: onSkip).elementID(.skipRest)
         }
         .lineLimit(1)
-        .buttonStyle(.glass)
-        .controlSize(.large)
+        .focusCardSmallActionStyle()
     }
 }

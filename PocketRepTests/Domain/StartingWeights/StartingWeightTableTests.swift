@@ -154,7 +154,7 @@ struct StartingWeightTableTests {
         }
         let press = try #require(catalog["machine-chest-press"]), man = try TrainingPlan.sample(UserProfile(weightKg: 80, sex: .male))
         let text = CatalogText.app(.english), first = suggest(press, man)
-        let weight = Units.kilograms(try #require(first.weightKg), locale: text.locale)
+        let weight = Units.weight(try #require(first.weightKg), locale: text.locale)
         #expect(try text(first.text(for: press, locale: text.locale)) == text(.progressionStartStack(weight: weight)))
     }
 

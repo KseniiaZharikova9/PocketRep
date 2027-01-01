@@ -111,7 +111,7 @@ struct ExerciseHistoryView: View {
     private func text(_ set: SetLog) -> String { SetText(history.exercise, locale: locale).line(set) }
 
     private func axis(_ value: Double) -> String {
-        if showsWeight { return Units.kilograms(value, locale: locale) }
+        if showsWeight { return Units.weight(value, locale: locale) }
         return history.exercise.isTimed ? Units.seconds(Int(value), locale: locale) : Units.number(Int(value), locale: locale)
     }
 }

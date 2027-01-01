@@ -98,7 +98,7 @@ struct WorkoutViewModelTests {
         for _ in 0..<2 { workout.completeSet() }
         await workout.findSwapOptions()
         let option = try #require(workout.swapOptions.first { !$0.needsConfirmation })
-        await workout.swap(to: option)
+        await workout.swap(to: option, staysInPlan: true)
         #expect(workout.current?.id == option.id && workout.current?.working.count == old.working.count - 1)
         #expect(workout.entries.first?.id == old.id && workout.entries.first?.isDone == true)
         await workout.findSwapOptions()
@@ -308,6 +308,83 @@ struct WorkoutViewModelTests {
         #expect(workout.currentSet?.id == 1 && !workout.hasProgress && workout.restEndsAt == nil)
         for _ in 0..<50 { workout.changeWeight(up: false); workout.changeCount(up: false) }
         #expect(workout.currentSet?.weightKg == 0 && workout.currentSet?.count == 1)
+    }
+
+    @Test func aMarkTakenOffByMistakeComesBack() async throws {
+        let user = try await TrainingScenario(repository: try SwiftDataTrainingRepository.inMemory())
+        let workout = try user.openDumbbells()
+        for _ in 0..<2 { workout.completeSet() }
+        workout.answer(.twoToThree)
+        let before = workout.current?.sets, rest = workout.restEndsAt
+        #expect(!workout.canBringBackMark)
+        workout.toggleSet(1)
+        #expect(workout.current?.sets[1].isDone == false && workout.restEndsAt == nil && workout.canBringBackMark)
+        workout.bringBackMark()
+        #expect(workout.current?.sets == before && workout.restEndsAt == rest && !workout.canBringBackMark)
+        // Going on is an answer too.
+        workout.toggleSet(1)
+        workout.toggleSet(1)
+        #expect(workout.current?.sets[1].isDone == true && !workout.canBringBackMark)
+    }
+
+    @Test func aDoneSetCanBeCorrectedAndStaysDone() async throws {
+        let user = try await TrainingScenario(repository: try SwiftDataTrainingRepository.inMemory())
+        let workout = try user.openDumbbells()
+        for _ in 0..<2 { workout.completeSet() }
+        workout.answer(.twoToThree)
+        let before = try #require(workout.current).sets, next = workout.currentSet?.id
+        workout.open(1)
+        #expect(workout.correctsDoneSet && workout.panel == .set && workout.setToDo?.id == next)
+        workout.changeWeight(up: true)
+        workout.changeCount(up: true)
+        let after = try #require(workout.current).sets
+        #expect(after[1].isDone && after[1].count == before[1].count + 1 && after[1].weightKg != before[1].weightKg)
+        #expect(Array(after[2...]) == Array(before[2...]))
+        workout.completeSet()
+        #expect(!workout.correctsDoneSet && workout.currentSet?.id == next && workout.current?.doneCount == 1)
+    }
+
+    /// One thing at a time: a set, a question or the way on.
+    @Test func thePanelAsksForOneThing() async throws {
+        let user = try await TrainingScenario(repository: try SwiftDataTrainingRepository.inMemory())
+        let workout = try user.openDumbbells()
+        #expect(workout.panel == .set)
+        workout.completeSet()
+        #expect(workout.panel == .nothing && workout.restEndsAt != nil)
+        workout.endRest()
+        #expect(workout.panel == .set)
+        workout.completeSet()
+        #expect(workout.panel == .firstSetQuestion)
+        workout.answer(.twoToThree)
+        #expect(workout.panel == .nothing)
+        workout.completeSet()
+        #expect(workout.panel == .repsInReserveQuestion)
+        // Going on without an answer is fine.
+        workout.endRest()
+        #expect(workout.panel == .set)
+        workout.completeSet()
+        #expect(workout.panel == .next)
+    }
+
+    @Test func aTypedWeightMovesTheSetsToCome() async throws {
+        let user = try await TrainingScenario(repository: try SwiftDataTrainingRepository.inMemory())
+        let workout = try user.openDumbbells()
+        workout.completeSet()
+        workout.enterWeight(20)
+        workout.enterCount(9)
+        #expect(workout.currentSet?.weightKg == 20 && workout.currentSet?.count == 9)
+        #expect(workout.current?.working.dropFirst().allSatisfy { ($0.weightKg ?? 0) >= 20 } == true)
+        workout.enterWeight(1_000_000)
+        #expect(workout.currentSet?.weightKg == WorkoutConstants.heaviestWeightThatCanBeEnteredInKg)
+    }
+
+    @Test func aSwapForTodayLeavesThePlan() async throws {
+        let user = try await TrainingScenario(repository: try SwiftDataTrainingRepository.inMemory())
+        let workout = try user.open(), plan = user.store.plan
+        await workout.findSwapOptions()
+        let option = try #require(workout.swapOptions.first { !$0.needsConfirmation })
+        await workout.swap(to: option, staysInPlan: false)
+        #expect(workout.current?.id == option.id && user.store.plan == plan)
     }
 
     @Test func aFailedSaveKeepsTheWorkoutOpen() async throws {

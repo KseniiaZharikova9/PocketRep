@@ -1,19 +1,19 @@
 import XCTest
 
-/// The question about diagnostics and the switch in Plan. Nothing is sent from here.
+/// The question about diagnostics after the first workout, and the switch in the settings. Nothing is sent from here.
 @MainActor
 final class DiagnosticsTapTests: XCTestCase {
     func testAYesCanBeTakenBack() throws { try answer(.allowDiagnostics, isOn: true, .english) }
     func testANoCanBeChanged() throws { try answer(.declineDiagnostics, isOn: false, .russian) }
 
     private func answer(_ answer: ElementID, isOn: Bool, _ language: AppLanguage) throws {
-        let app = SampleApp(self, language: language, days: 3, finishedWorkouts: 0, asksAboutDiagnostics: true)
+        let app = SampleApp(self, language: language, days: 3, finishedWorkouts: 1, asksAboutDiagnostics: true)
         try app.expectTitle(.diagnosticsTitle)
         try app.expectNoForeignText("question")
         app.photo("diagnostics-question")
         app.tapInFront(answer)
         app.waitUntilGone(answer)
-        app.open(.plan)
+        app.openSettings()
         app.tap(.privacy)
         try app.expectTitle(.privacyTitle)
         try app.expectNoForeignText("privacy")
@@ -23,10 +23,15 @@ final class DiagnosticsTapTests: XCTestCase {
         XCTAssertEqual(app.isOn(.diagnosticsSwitch), !isOn)
     }
 
-    func testABuildWithoutAnAddressDoesNotAsk() throws {
-        let app = SampleApp(self, language: .english, days: 3, finishedWorkouts: 0)
+    func testNobodyIsAskedBeforeTheFirstWorkout() {
+        let app = SampleApp(self, language: .english, days: 3, finishedWorkouts: 0, asksAboutDiagnostics: true)
         XCTAssertFalse(app.appears(.allowDiagnostics))
-        app.open(.plan)
+    }
+
+    func testABuildWithoutAnAddressDoesNotAsk() throws {
+        let app = SampleApp(self, language: .english, days: 3, finishedWorkouts: 1)
+        XCTAssertFalse(app.appears(.allowDiagnostics))
+        app.openSettings()
         app.tap(.privacy)
         try app.expect(.privacyNothingSent)
         XCTAssertFalse(app.element(.diagnosticsSwitch).exists)
