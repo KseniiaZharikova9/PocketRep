@@ -1,63 +1,65 @@
 import RealityKit
 import SwiftUI
 
-/// The barbell as decoration. It turns into place once and then stays still, which also spares the battery.
+/// The barbell as decoration. It turns into place once. After that it is a still picture, which costs nothing while the screen scrolls.
 struct BarbellView: View {
-    private enum Pose {
-        static let firstAngleInDegrees: Float = -58
-        static let finalAngleInDegrees: Float = -32
-        static let turnInSeconds: TimeInterval = 1.8
-        static let fieldOfViewInDegrees: Float = 30
-        static let cameraPosition = SIMD3<Float>(0, 0.08, 1.25)
-    }
-
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var failed = false
+    @Environment(\.displayScale) private var displayScale
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var stage: BarbellStage
+    @State private var size = CGSize.zero
+
+    init(stage: BarbellStage = BarbellStage()) { _stage = State(initialValue: stage) }
+
+    /// In pixels. Nil while no picture is needed, and in the background, where nothing can be drawn.
+    private var pictureSize: CGSize? {
+        let pixels = CGSize(width: (size.width * displayScale).rounded(), height: (size.height * displayScale).rounded())
+        let canDraw = pixels.width > 0 && pixels.height > 0 && scenePhase != .background
+        return canDraw && stage.needsPicture ? pixels : nil
+    }
 
     var body: some View {
-        Group {
-            if failed {
-                Image(systemName: Icon.barbell)
-                    .resizable()
-                    .scaledToFit()
-                    .padding(Spacing.section)
-                    .foregroundStyle(LinearGradient(colors: [Color.accentColor, Palette.control], startPoint: .top, endPoint: .bottom))
-            } else {
-                scene
+        // One view around all stages, so that going from one to the next is not taken for leaving the screen.
+        ZStack { content }
+            .onGeometryChange(for: CGSize.self) {
+                $0.size
+            } action: {
+                size = $0
             }
-        }
-        .accessibilityHidden(true)
-        .allowsHitTesting(false)
+            .onChange(of: reduceMotion, initial: true) { if reduceMotion { stage.skipTurn() } }
+            .onDisappear { stage.skipTurn() }
+            .task(id: pictureSize) { if let pictureSize { await stage.drawPicture(size: pictureSize) } }
+            .accessibilityHidden(true)
+            .allowsHitTesting(false)
     }
 
-    private var scene: some View {
+    @ViewBuilder private var content: some View {
+        switch stage.content {
+        case .turningScene:
+            if reduceMotion { Color.clear } else { turningScene }
+        case .picture(let picture): Image(decorative: picture, scale: displayScale).resizable()
+        case .nothingYet: Color.clear
+        case .symbol:
+            Image(systemName: Icon.barbell)
+                .resizable()
+                .scaledToFit()
+                .padding(Spacing.section)
+                .foregroundStyle(LinearGradient(colors: [Color.accentColor, Palette.control], startPoint: .top, endPoint: .bottom))
+        }
+    }
+
+    private var turningScene: some View {
         RealityView { content in
             content.camera = .virtual
             do {
-                let light = Entity()
-                light.components.set(try await StudioLight.component())
-                let barbell = try BarbellModel.make()
-                for part in barbell.children {
-                    part.components.set(ImageBasedLightReceiverComponent(imageBasedLight: light))
-                }
-                let camera = PerspectiveCamera()
-                camera.camera.fieldOfViewInDegrees = Pose.fieldOfViewInDegrees
-                camera.look(at: .zero, from: Pose.cameraPosition, relativeTo: nil)
-
-                barbell.orientation = Self.turn(reduceMotion ? Pose.finalAngleInDegrees : Pose.firstAngleInDegrees)
-                [light, barbell, camera].forEach(content.add)
-                if !reduceMotion {
-                    barbell.move(
-                        to: Transform(rotation: Self.turn(Pose.finalAngleInDegrees)), relativeTo: nil,
-                        duration: Pose.turnInSeconds, timingFunction: .easeOut)
+                let scene = try await BarbellScene(pose: .first)
+                scene.entities.forEach(content.add)
+                stage.turn(scene) { onEnd in
+                    content.subscribe(to: AnimationEvents.PlaybackCompleted.self, on: scene.barbell) { _ in onEnd() }
                 }
             } catch {
-                failed = true
+                stage.sceneFailed()
             }
         }
-    }
-
-    private static func turn(_ degrees: Float) -> simd_quatf {
-        simd_quatf(angle: Float(Angle(degrees: Double(degrees)).radians), axis: [0, 1, 0])
     }
 }

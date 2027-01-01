@@ -12,6 +12,15 @@ enum SampleKey: String {
     case restInSeconds = "SAMPLE_REST"
     /// Any value starts with the question about diagnostics. Nothing is sent.
     case asksAboutDiagnostics = "SAMPLE_ASKS_DIAGNOSTICS"
+    /// Shows the live barbell or its still picture instead of the app. The value is a `BarbellPage`.
+    case comparesBarbells = "SAMPLE_BARBELLS"
+}
+
+/// What is compared. Two barbells of the full size on Welcome do not fit on one screen, so each has a page.
+enum BarbellPage: String {
+    case sceneAbovePicture
+    case largeScene
+    case largePicture
 }
 
 /// How the training of the made-up user went.

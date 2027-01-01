@@ -23,6 +23,13 @@ extension ElementID {
     static func weekday(_ number: Int) -> ElementID { ElementID("settings", "weekday", number) }
 }
 
+// MARK: Barbell
+
+extension ElementID {
+    static func barbellScene(at place: String) -> ElementID { ElementID("barbell", "scene", place) }
+    static func barbellPicture(at place: String) -> ElementID { ElementID("barbell", "picture", place) }
+}
+
 // MARK: New block
 
 extension ElementID {
