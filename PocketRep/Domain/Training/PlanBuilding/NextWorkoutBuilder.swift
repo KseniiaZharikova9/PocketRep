@@ -201,7 +201,9 @@ struct NextWorkoutBuilder: Sendable {
             target.mode = harder?.mode ?? usual.mode
         }
         target.sets = sets(of: situation, target)
-        if let first = target.sets.first(where: { $0.kind == .working }), target.mode == .easier { target.count = first.count }
+        // The sets have the last word on the repetitions.
+        let deciding = target.sets.first { target.mode == .easier ? $0.kind == .working : $0.role == .middle }
+        if let deciding { target.count = deciding.count }
         return target
     }
 

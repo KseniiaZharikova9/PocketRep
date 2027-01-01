@@ -159,6 +159,55 @@ struct SetSchemeTests {
         }
     }
 
+    /// Outside easier workouts, for everybody and on every real weight.
+    @Test(arguments: [30, 65, 80], Goal.allCases)
+    func noSetIsLikeTheOneBefore(age: Int, goal: Goal) {
+        for exercise in rules.catalog.exercises where exercise.usesWeight {
+            for bodyWeight in [60.0, 120] {
+                let steps = WeightSteps(exercise, bodyWeightKg: bodyWeight)
+                for weight in stride(from: steps.lowestToLift, through: 100, by: 0.5) {
+                    for mode in [SetMode.hold, .rising] {
+                        for extraReps in [-2, 0, 5] {
+                            let working = rules.scheme.sets(
+                                of: exercise.id, weightKg: weight, mode: mode, count: rules.scheme.workingSets, extraReps: extraReps,
+                                person: .init(age: age, goal: goal), steps: steps
+                            ).filter { $0.kind == .working }
+                            let isOlder = age >= rules.scheme.older.fromAge
+                            // The one exception: fewer repetitions on purpose, where nobody this old goes below the floor.
+                            let mayBeEqual = isOlder && extraReps < 0
+                            #expect(
+                                zip(working, working.dropFirst()).allSatisfy { mayBeEqual ? $0.count >= $1.count : $0.count > $1.count },
+                                "\(exercise.id) \(weight) \(mode) \(extraReps)")
+                            if isOlder {
+                                #expect(working.allSatisfy { $0.count >= rules.scheme.older.lastSetReps })
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /// At the lowest weight nothing is lighter. The first set is then only a little longer.
+    @Test(arguments: [("goblet-squat", Goal.muscle, [11, 10, 8]), ("dumbbell-lateral-raise", .muscle, [13, 12, 10])])
+    func withoutALighterStepTheFirstSetIsOneLonger(id: Exercise.ID, goal: Goal, counts: [Int]) throws {
+        #expect(try holdSetsAtTheLowestWeight(of: id, goal) == counts)
+    }
+
+    @Test func aBarbellForStrengthStartsWithNineThere() throws {
+        #expect(try holdSetsAtTheLowestWeight(of: "back-squat", .strength) == [9, 8, 6])
+    }
+
+    private func holdSetsAtTheLowestWeight(of id: Exercise.ID, _ goal: Goal) throws -> [Int] {
+        let steps = WeightSteps(try #require(rules.catalog[id]))
+        let sets = rules.scheme.sets(
+            of: id, weightKg: steps.lowestToLift, mode: .hold, count: rules.scheme.workingSets, person: .init(age: 30, goal: goal),
+            steps: steps
+        ).filter { $0.kind == .working }
+        #expect(Set(sets.map(\.weightKg)) == [steps.lowestToLift])
+        return sets.map(\.count)
+    }
+
     @Test func heavyDumbbellsComeInStepsOfTwo() {
         let steps = WeightSteps(.dumbbells)
         #expect([8.0, 9, 10, 12, 14].map { steps.harder($0) } == [9, 10, 12, 14, 16])

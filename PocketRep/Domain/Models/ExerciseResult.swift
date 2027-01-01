@@ -10,6 +10,10 @@ struct ExerciseResult: Sendable {
     /// How many repetitions the last set fell short. Nil when it was not done.
     let missedInLast: Int?
     let lastWeightKg: Double?
+    /// At the same weight, with fewer repetitions than the middle one.
+    let lastAskedForLess: Bool
+    /// The last set, with what was left, shows at least what the middle one asked for. Always so where it was not planned easier.
+    let isProvenByLast: Bool
     let effort: Effort?
 
     /// Nil when the exercise was not done, or stopped before the set that decides.
@@ -23,6 +27,9 @@ struct ExerciseResult: Sendable {
             reachedLast = missed.map { $0 <= 0 } ?? false
             missedInLast = missed
             lastWeightKg = last?.weightKg
+            let asked = middle.plannedCount ?? 0
+            lastAskedForLess = last.map { $0.weightKg == middle.weightKg && ($0.plannedCount ?? asked) < asked } ?? false
+            isProvenByLast = !lastAskedForLess || (last?.count ?? 0) + (Self.left(middle.repsInReserveAnswer, effort) ?? 0) >= asked
             return
         }
         // The same weight in every set. The weakest one counts, so the last weight is what the middle set is now.
@@ -36,13 +43,18 @@ struct ExerciseResult: Sendable {
         reachedLast = true
         missedInLast = 0
         lastWeightKg = last.weightKg
+        lastAskedForLess = false
+        isProvenByLast = true
     }
 
     var isReached: Bool { planned.map { count >= $0 } ?? true }
     var missed: Int { max((planned ?? count) - count, 0) }
 
     /// How many repetitions were left after the set: said, or felt in the whole workout. Nil when nobody said.
-    var saidLeft: Int? { repsInReserveAnswer?.rawValue ?? (effort == .easy ? Self.repsInReserveAfterEasyWorkout : nil) }
+    var saidLeft: Int? { Self.left(repsInReserveAnswer, effort) }
+    private static func left(_ answer: RepsInReserveAnswer?, _ effort: Effort?) -> Int? {
+        answer?.rawValue ?? (effort == .easy ? repsInReserveAfterEasyWorkout : nil)
+    }
     /// How many more repetitions than asked were possible: done or left.
     func left(above target: Int) -> Int { count - max(planned ?? target, target) + (saidLeft ?? 0) }
     private static let repsInReserveAfterEasyWorkout = 2

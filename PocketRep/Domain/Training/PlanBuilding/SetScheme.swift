@@ -13,6 +13,12 @@ struct SetScheme: Decodable, Sendable {
         let hold: [Int]
         /// Nil for the usual ones.
         var exercises: Set<Exercise.ID>?
+
+        /// The same rows with a last set that is not shorter than this. The sets before it stay longer than it.
+        func lastSet(atLeast fewest: Int) -> Reps {
+            func raised(_ row: [Int]) -> [Int] { row.enumerated().map { max($1, fewest + row.count - 1 - $0) } }
+            return Reps(rising: raised(rising), hold: raised(hold), exercises: exercises)
+        }
     }
 
     struct RepsByKind: Decodable, Sendable {
@@ -46,6 +52,8 @@ struct SetScheme: Decodable, Sendable {
     struct Progression: Decodable, Sendable {
         let fewestRepsInReserve: Int
         let workouts: Int
+        /// When the last set asked for less than the middle one, and nobody said that more was possible.
+        let moreWorkoutsWithoutProof: Int
         let missedReps: Int
         let missedWorkouts: Int
         let addedReps: Int
@@ -54,7 +62,8 @@ struct SetScheme: Decodable, Sendable {
         let firstRisingWeekOfBeginners: Int
 
         private enum CodingKeys: String, CodingKey {
-            case workouts, missedReps, missedWorkouts, addedReps, mostReps, mostRepsOfSmallMuscles, firstRisingWeekOfBeginners
+            case workouts, moreWorkoutsWithoutProof, missedReps, missedWorkouts, addedReps, mostReps, mostRepsOfSmallMuscles
+            case firstRisingWeekOfBeginners
             case fewestRepsInReserve = "repsLeft"
         }
     }
@@ -83,15 +92,15 @@ struct SetScheme: Decodable, Sendable {
 extension SetScheme {
     /// Used when the file cannot be read: the same weight in every set, and nothing gets heavier by itself.
     static let careful: SetScheme = {
-        let same = Reps(rising: [10, 10, 10], hold: [10, 10, 10])
+        let same = Reps(rising: [12, 10, 8], hold: [12, 10, 8])
         return SetScheme(
             workingSets: 3, reps: RepsByKind(compound: same, strengthGoalBarbell: same, smallMuscle: same), easierReps: [10, 10, 10],
-            older: Older(fromAge: 65, lastSetReps: 10),
+            older: Older(fromAge: 65, lastSetReps: 8),
             warmUp: WarmUp(share: 0, reps: 10, repsWithHelp: 8, stepsOfMoreHelp: 2, shareWithoutWeight: 0.6),
             steps: Steps(aim: 0.1, largestUp: 0, largestDown: 0.35),
             progression: Progression(
-                fewestRepsInReserve: 2, workouts: 2, missedReps: 2, missedWorkouts: 2, addedReps: 1, mostReps: 15,
-                mostRepsOfSmallMuscles: 20, firstRisingWeekOfBeginners: 3),
+                fewestRepsInReserve: 2, workouts: 2, moreWorkoutsWithoutProof: 2, missedReps: 2, missedWorkouts: 2, addedReps: 1,
+                mostReps: 15, mostRepsOfSmallMuscles: 20, firstRisingWeekOfBeginners: 3),
             timeLimits: [], mostExercisesOfBeginners: 5, sources: nil)
     }()
 
@@ -116,7 +125,8 @@ extension SetScheme {
             .dataCorruptedError(forKey: key, in: values, debugDescription: text)
         }
         let rows = reps.all.flatMap { [$0.rising, $0.hold] }
-        guard rows.allSatisfy({ $0.count == Self.numberOfSetRoles && $0.allSatisfy { $0 > 0 } && $0 == $0.sorted(by: >) }) else {
+        guard rows.allSatisfy({ $0.count == Self.numberOfSetRoles && $0.allSatisfy { $0 > 0 } && zip($0, $0.dropFirst()).allSatisfy(>) })
+        else {
             throw refuse(.reps, "Three falling numbers are needed")
         }
         guard !easierReps.isEmpty, easierReps.allSatisfy({ $0 > 0 }) else { throw refuse(.easierReps, "No set left") }
@@ -127,7 +137,9 @@ extension SetScheme {
         guard 0 < steps.aim, steps.aim <= steps.largestUp, steps.largestUp <= Self.largestStepUpAccepted, 0 < steps.largestDown,
             steps.largestDown < 1
         else { throw refuse(.steps, "Step out of range") }
-        guard progression.workouts >= 1, progression.missedWorkouts >= 1, progression.addedReps >= 1 else {
+        guard progression.workouts >= 1, progression.moreWorkoutsWithoutProof >= 0, progression.missedWorkouts >= 1,
+            progression.addedReps >= 1
+        else {
             throw refuse(.progression, "Too fast")
         }
         guard timeLimits.allSatisfy({ $0.exercises > 0 }), mostExercisesOfBeginners > 0 else {
@@ -165,11 +177,7 @@ extension SetScheme {
     func heavierLastSet(of id: Exercise.ID, after weightKg: Double, person: Person, steps: WeightSteps) -> HeavierLastSet? {
         guard let heavier = heavier(weightKg, steps), let share = steps.share(from: weightKg, to: heavier) else { return nil }
         return HeavierLastSet(
-            scheme: self, stepShare: share, reps: lastReps(reps(of: id, for: person).rising, person), isHelp: steps.isHelp)
-    }
-
-    private func lastReps(_ reps: [Int], _ person: Person) -> Int {
-        person.age >= older.fromAge ? max(reps.last ?? 1, older.lastSetReps) : reps.last ?? 1
+            scheme: self, stepShare: share, reps: reps(of: id, for: person).rising.last ?? 1, isHelp: steps.isHelp)
     }
 
     /// Epley: the one repetition maximum is the weight times 1 + repetitions / 30.
@@ -181,6 +189,11 @@ extension SetScheme {
     func isSmall(_ id: Exercise.ID) -> Bool { reps.smallMuscle.exercises?.contains(id) == true }
 
     private func reps(of id: Exercise.ID, for person: Person) -> Reps {
+        let usual = usualRows(of: id, for: person)
+        return person.age >= older.fromAge ? usual.lastSet(atLeast: older.lastSetReps) : usual
+    }
+
+    private func usualRows(of id: Exercise.ID, for person: Person) -> Reps {
         if isSmall(id) { return reps.smallMuscle }
         return person.goal == .strength && reps.strengthGoalBarbell.exercises?.contains(id) == true
             ? reps.strengthGoalBarbell : reps.compound
@@ -227,13 +240,16 @@ extension SetScheme {
         } else {
             let heavier = mode == .rising ? heavier(weightKg, steps) : nil, lighter = lighter(weightKg, steps)
             let reps = heavier == nil ? reps(of: id, for: person).hold : reps(of: id, for: person).rising
-            let middle = PlannedSet(kind: .working, role: .middle, count: max(reps[1] + extraReps, 1), weightKg: weightKg)
-            let first = PlannedSet(
-                kind: .working, role: .first, count: max((lighter == weightKg ? reps[1] : reps[0]) + extraReps, 1), weightKg: lighter)
+            let fewest = person.age >= older.fromAge ? older.lastSetReps : 1
+            func set(_ role: SetRole, _ count: Int, _ weightKg: Double) -> PlannedSet {
+                PlannedSet(kind: .working, role: role, count: max(count, fewest), weightKg: weightKg)
+            }
+            let middle = set(.middle, reps[1] + extraReps, weightKg)
+            // At the same weight a much longer set would come close to the limit at once.
+            let first = set(.first, (lighter == weightKg ? reps[1] + Self.moreRepsInFirstSetAtSameWeight : reps[0]) + extraReps, lighter)
             // More repetitions are for the usual weight only.
             let extraOfLast = heavier == nil ? extraReps : min(extraReps, 0)
-            let last = PlannedSet(
-                kind: .working, role: .last, count: max(lastReps(reps, person) + extraOfLast, 1), weightKg: heavier ?? weightKg)
+            let last = set(.last, reps[Self.numberOfSetRoles - 1] + extraOfLast, heavier ?? weightKg)
             // Fewer are left when some were done with another exercise.
             working =
                 switch count {
@@ -253,6 +269,7 @@ extension SetScheme {
     }
 
     private static let secondsAreMultiplesOf = 5
+    private static let moreRepsInFirstSetAtSameWeight = 1
 
     private func warmUpSet(before weightKg: Double, _ steps: WeightSteps) -> PlannedSet {
         if steps.isHelp {

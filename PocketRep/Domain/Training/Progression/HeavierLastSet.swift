@@ -13,7 +13,7 @@ struct HeavierLastSet: Sendable {
         guard let latest = results.first, latest.weightKg == nextWeightKg, wentWell(latest) else { return false }
         if latest.saidLeft != nil || wasHeavier(latest) || wasHeavierBeforeTheRaise(results) { return true }
         // Nobody said how much was left, so once is not enough.
-        return results.prefix { $0.weightKg == nextWeightKg && wentWell($0) }.count >= scheme.progression.workouts
+        return scheme.progression.areEnough(Array(results.prefix { $0.weightKg == nextWeightKg && wentWell($0) }))
     }
 
     /// It was heavier at the weight before, and has not been tried at this one yet.
@@ -27,9 +27,9 @@ struct HeavierLastSet: Sendable {
 
     /// An answer has to leave enough by itself. Without one only the repetitions done count.
     private func wentWell(_ result: ExerciseResult) -> Bool {
-        guard result.isReached, result.effort != .hard, let missed = result.missedInLast, missed < scheme.progression.missedReps else {
-            return false
-        }
+        guard result.isReached, result.effort != .hard, let missed = result.missedInLast else { return false }
+        // A last set that asked for less has to be done completely.
+        guard missed <= 0 || (!result.lastAskedForLess && missed < scheme.progression.missedReps) else { return false }
         if let left = result.saidLeft, left < scheme.progression.fewestRepsInReserve { return false }
         return result.count + (result.saidLeft ?? 0) >= scheme.repsNeeded(for: reps, stepShare: stepShare)
     }
@@ -37,5 +37,12 @@ struct HeavierLastSet: Sendable {
     private func wasHeavier(_ result: ExerciseResult) -> Bool {
         guard let middle = result.weightKg, let last = result.lastWeightKg else { return false }
         return isHelp ? last < middle : last > middle
+    }
+}
+
+extension SetScheme.Progression {
+    /// - Parameter results: good ones in a row at one weight, newest first.
+    func areEnough(_ results: [ExerciseResult]) -> Bool {
+        results.count >= workouts + (results.prefix(workouts).allSatisfy(\.isProvenByLast) ? 0 : moreWorkoutsWithoutProof)
     }
 }

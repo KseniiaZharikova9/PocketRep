@@ -114,7 +114,30 @@ struct HeavierLastSetTests {
         #expect(try last(suggestion, goal: .strength).count == scheme.reps.strengthGoalBarbell.rising.last)
         var same = suggestion
         same.mode = .hold
-        #expect(try last(same).count == scheme.usualReps(of: Self.id, for: .init(age: 30, goal: .muscle)) + 2)
+        #expect(try last(same).count == (scheme.reps.compound.hold.last ?? 0) + 2)
+    }
+
+    /// Fewer repetitions in the last set prove less, so nothing gets heavier sooner than when it asked for as many as the middle one.
+    @Test func anEasierLastSetNeedsAnAnswerOrMoreWorkouts() throws {
+        func easier(
+            _ done: Int = 10, answer: RepsInReserveAnswer? = nil, lastShort: Int = 0, effort: Effort? = nil
+        ) -> WorkoutLog {
+            log(
+                kg: 50, planned: done, done: done, repsInReserveAnswer: answer, lastPlanned: done - 2, lastShort: lastShort, effort: effort)
+        }
+        let silent = easier(), answered = easier(answer: .two)
+        func row(_ workout: WorkoutLog, _ times: Int) -> [WorkoutLog] { Array(repeating: workout, count: times) }
+        #expect(try next(after: row(silent, 3)).mode == .hold && next(after: row(silent, 4)).mode == .rising)
+        #expect(try next(after: [answered]).mode == .rising && next(after: [easier(effort: .easy)]).mode == .rising)
+        // One short was allowed when it was one of ten.
+        #expect(try next(after: [easier(answer: .two, lastShort: 1)]).mode == .hold)
+        // The next weight.
+        let ready = easier(12)
+        #expect(try next(after: row(ready, 3)).weightKg == 50 && next(after: row(ready, 4)).reason == .addWeight)
+        #expect(try next(after: [answered, answered]).reason == .addWeight)
+        // Ten done where eight were asked for are as good as before.
+        let more = easier(lastShort: -2)
+        #expect(try next(after: [more, more]).mode == .rising)
     }
 
     @Test func twoRepetitionsShortTakesTheWeightBackOnce() throws {

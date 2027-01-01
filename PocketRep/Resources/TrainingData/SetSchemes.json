@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "reps": {
     "compound": {
       "rising": [
@@ -10,7 +10,7 @@
       "hold": [
         12,
         10,
-        10
+        8
       ]
     },
     "strengthGoalBarbell": {
@@ -22,7 +22,7 @@
       "hold": [
         10,
         8,
-        8
+        6
       ],
       "exercises": [
         "back-squat",
@@ -45,7 +45,7 @@
       "hold": [
         15,
         12,
-        12
+        10
       ],
       "exercises": [
         "ab-crunch-machine",
@@ -97,6 +97,7 @@
   "progression": {
     "repsLeft": 2,
     "workouts": 2,
+    "moreWorkoutsWithoutProof": 2,
     "missedReps": 2,
     "missedWorkouts": 2,
     "addedReps": 1,

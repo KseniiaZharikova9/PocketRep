@@ -95,8 +95,10 @@ struct ProgressionRules: Sendable {
 
         guard wentWell(latest) else { return keep(.onceMore) }
         if canRise {
-            let readyWorkouts = building.prefix { $0.weightKg == weight && wentWell($0) && isReady($0) }.count
-            if readyWorkouts >= scheme.progression.workouts { return target(steps.harder(weight), now.isHelp ? .lessHelp : .addWeight) }
+            let readyWorkouts = building.prefix { $0.weightKg == weight && wentWell($0) && isReady($0) }
+            if scheme.progression.areEnough(Array(readyWorkouts)) {
+                return target(steps.harder(weight), now.isHelp ? .lessHelp : .addWeight)
+            }
             if isReady(latest) { return keep(.onceMore) }
         }
         // First more repetitions, one workout after the other, then the weight.
