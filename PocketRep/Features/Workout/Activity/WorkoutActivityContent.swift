@@ -61,7 +61,7 @@ struct WorkoutActivityContent {
 
     private var setStep: Step {
         Step(
-            id: id("set"), picture: picture, caption: progress, title: exerciseName, detail: nextSet, short: setCount,
+            id: id("set"), picture: picture, caption: progress, title: exerciseName, detail: nextSet, short: setNumber,
             mainButton: button(.completeSet, .workoutSetDone),
             otherButtons: workout.nextIndex == nil ? [] : [button(.nextExercise, .workoutSkipExercise)])
     }
@@ -71,7 +71,7 @@ struct WorkoutActivityContent {
         let isExerciseDone = workout.current?.isDone == true && workout.nextIndex != nil
         return Step(
             id: id("rest"), picture: picture, caption: text(.workoutRest), title: exerciseName,
-            detail: isExerciseDone ? nextExercise : nextSet, short: setCount,
+            detail: isExerciseDone ? nextExercise : nextSet, short: setNumber,
             mainButton: isExerciseDone ? button(.nextExercise, .workoutNext) : button(.skipRest, .activityNextSet),
             otherButtons: [button(.extendRest, .workoutExtendRest(seconds: WorkoutConstants.restExtensionInSeconds))])
     }
@@ -81,7 +81,7 @@ struct WorkoutActivityContent {
         let isLast = workout.nextIndex == nil
         return Step(
             id: id("done"), picture: picture, caption: progress, title: exerciseName,
-            detail: isLast ? text(.activityAllDone) : nextExercise, short: setCount,
+            detail: isLast ? text(.activityAllDone) : nextExercise, short: setNumber,
             mainButton: isLast ? button(.finishWorkout, .workoutFinish) : button(.nextExercise, .workoutNext))
     }
 
@@ -95,7 +95,7 @@ struct WorkoutActivityContent {
             return nil
         }
         return Step(
-            id: id("question"), picture: picture, caption: exerciseName, title: text(.repsLeftQuestion), detail: nil, short: setCount,
+            id: id("question"), picture: picture, caption: exerciseName, title: text(.repsLeftQuestion), detail: nil, short: setNumber,
             answers: answers)
     }
 
@@ -104,8 +104,11 @@ struct WorkoutActivityContent {
     private var picture: Step.Picture { workout.current.map { .exercise($0.id) } ?? .walk }
     private var exerciseName: String { workout.current.map { text($0.exercise.name) } ?? "" }
     private var progress: String { text(.workoutProgress(exercise: workout.index + 1, total: workout.entries.count)) }
-    private var setCount: String {
-        workout.current.map { text(.activitySetCount(done: $0.doneCount, total: $0.working.count)) } ?? ""
+    /// The set to do now, numbered as in the app, so the first one is 1.
+    private var setNumber: String {
+        guard let total = workout.current?.working.count else { return "" }
+        guard let set = workout.currentSet else { return text(.activitySetNumber(number: total, total: total)) }
+        return text(set.isWarmUp ? .activityWarmUp : .activitySetNumber(number: set.id, total: total))
     }
 
     private var nextSet: String? {
