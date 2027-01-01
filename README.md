@@ -89,6 +89,7 @@ Open `PocketRep.xcodeproj` in Xcode 27 or later, choose the scheme `PocketRep` a
 
 - **⌘R** runs the app. For a real iPhone, create `Signing.local.xcconfig` beside the project with `DEVELOPMENT_TEAM = <your team ID>`, and use a bundle identifier of your own.
 - **⌘U** runs the unit tests and the tap tests. The tap tests are slow: they go through whole workouts in both languages.
+- **On GitHub** every push to any branch runs all tests (`.github/workflows/tests.yml`). `gh run download <run> -p 'screens-*'` gets pictures of the screens, and `results-*` has the result bundles for Xcode.
 - The video tests and the two big case reports are in the suite `OneAtATime`, so they run one after the other. The reports keep the main thread of the test process busy for minutes, and a video cannot start on a busy main thread.
 - **Years of training.** `LongTermTests` lets invented people from `Fixtures/long-term-people.json` train with the real rules. The normal run has five months of each. Run the full five years after every change of the rules, and compare the reports before and after:
 

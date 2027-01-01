@@ -1,0 +1,185 @@
+name: Tests
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to a branch stops the older run. On main a run that has started is finished, and only the newest waiting push runs after it.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  # The newest Xcode whose iOS simulator is also on the runner.
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+  SIMULATOR: iPhone 18 Pro
+  RUNTIME: com.apple.CoreSimulator.SimRuntime.iOS-27-2
+
+jobs:
+  build:
+    name: Build
+    # Branches of this repository already run on push.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build the app and its tests
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -project PocketRep.xcodeproj -scheme PocketRep \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath DerivedData \
+            ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO \
+            | tee build.log | xcbeautify --renderer github-actions
+
+      - name: Pack the build
+        run: tar -czf build.tar.gz -C DerivedData/Build Products
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: build
+          path: build.tar.gz
+          retention-days: 1
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: build-log
+          path: build.log
+          retention-days: 14
+
+  test:
+    name: ${{ matrix.name }}
+    needs: build
+    runs-on: xcode-27
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Unit tests
+            id: unit
+            tests: -only-testing:PocketRepTests
+          - name: Tap tests 1
+            id: taps-1
+            tests: -only-testing:PocketRepUITests/NavigationTapTests
+          - name: Tap tests 2
+            id: taps-2
+            tests: -only-testing:PocketRepUITests/NewBlockTapTests
+          - name: Tap tests 3
+            id: taps-3
+            tests: -only-testing:PocketRepUITests/AdjustTapTests
+          # Everything that is not in 1 to 3, so that a new test class always runs.
+          - name: Tap tests 4
+            id: taps-4
+            tests: >-
+              -only-testing:PocketRepUITests -skip-testing:PocketRepUITests/NavigationTapTests
+              -skip-testing:PocketRepUITests/NewBlockTapTests -skip-testing:PocketRepUITests/AdjustTapTests
+    steps:
+      # Some unit tests read the sources.
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: build
+
+      - name: Unpack the build
+        run: tar -xzf build.tar.gz
+
+      # A simulator that has just started keeps the small runner so busy that the tap tests cannot begin.
+      - name: Start the simulator and let it settle
+        timeout-minutes: 30
+        run: |
+          id=$(xcrun simctl list devices available -j | jq -r '.devices[env.RUNTIME][] | select(.name == env.SIMULATOR) | .udid' | head -1)
+          echo "SIMULATOR_ID=$id" >> "$GITHUB_ENV"
+          xcrun simctl boot "$id"
+          xcrun simctl bootstatus "$id"
+          for _ in $(seq 45); do
+            load=$(sysctl -n vm.loadavg | awk '{ print int($2) }')
+            echo "$(date +%T) load $load"
+            [ "$load" -lt 10 ] && break
+            sleep 20
+          done
+
+      - name: Run the tests
+        timeout-minutes: 150
+        env:
+          TESTS: ${{ matrix.tests }}
+        run: |
+          set -o pipefail
+          # Again only if not a single test started. A test that failed is never repeated.
+          for attempt in 1 2 3; do
+            rm -rf Result.xcresult
+            # Without quotes, because TESTS is a list of options.
+            xcodebuild test-without-building \
+              -xctestrun Products/*.xctestrun -destination "id=$SIMULATOR_ID" -destination-timeout 900 \
+              -parallel-testing-enabled NO -resultBundlePath Result.xcresult $TESTS \
+              | tee test.log | xcbeautify --renderer github-actions && exit 0
+            grep -qE "Test Case .* started|◇ Test .* started" test.log && exit 1
+            echo "No test started, attempt $attempt"
+          done
+          exit 1
+
+      - name: Photograph every screen
+        if: ${{ !cancelled() && matrix.id == 'unit' }}
+        timeout-minutes: 30
+        env:
+          TEST_RUNNER_DESIGN_DIR: ${{ github.workspace }}/screens
+        run: |
+          set -o pipefail
+          mkdir -p screens
+          xcodebuild test-without-building \
+            -xctestrun Products/*.xctestrun -destination "id=$SIMULATOR_ID" -destination-timeout 900 \
+            -parallel-testing-enabled NO -resultBundlePath Screens.xcresult -only-testing:PocketRepTests/ScreenPhotoTests \
+            | tee screens.log | xcbeautify --renderer github-actions
+
+      - name: Collect the pictures of the tap tests
+        if: ${{ !cancelled() && matrix.id != 'unit' }}
+        run: |
+          [ -d Result.xcresult ] || exit 0
+          mkdir -p screens
+          xcrun xcresulttool export attachments --path Result.xcresult --output-path attachments > /dev/null
+          jq -r '.[] | (.testIdentifier | gsub("[^A-Za-z0-9]+"; "-")) as $test | .attachments[]
+            | select(.exportedFileName | test("\\.(png|jpe?g|heic)$"))
+            | [.exportedFileName, $test + "_" + (.suggestedHumanReadableName | gsub("[^A-Za-z0-9._-]+"; "-"))] | @tsv' attachments/manifest.json |
+            while IFS=$'\t' read -r file name; do cp "attachments/$file" "screens/$name"; done
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: screens-${{ matrix.id }}
+          path: screens
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Summary
+        if: always()
+        run: |
+          uptime
+          [ -d Result.xcresult ] || exit 0
+          xcrun xcresulttool get test-results summary --path Result.xcresult > summary.json
+          jq -r '"### \(.result): \(.passedTests) passed, \(.failedTests) failed, \(.skippedTests) skipped\n",
+            (.testFailures[]? | "- **\(.testName)**: \(.failureText | gsub("\n"; " "))")' summary.json | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results-${{ matrix.id }}
+          path: |
+            Result.xcresult
+            test.log
+            summary.json
+            Screens.xcresult
+            screens.log
+          retention-days: 14
