@@ -9,6 +9,7 @@
         let repsInReserveAnswer: RepsInReserveAnswer?
         let language: AppLanguage
         let story: SampleStory
+        let restInSeconds: Int?
         let asksAboutDiagnostics: Bool
 
         /// Nil in a normal start.
@@ -20,6 +21,7 @@
                 RepsInReserveAnswer.init(rawValue:))
             language = environment[SampleKey.language.rawValue].flatMap(AppLanguage.init(identifier:)) ?? .english
             story = environment[SampleKey.story.rawValue].flatMap(SampleStory.init(rawValue:)) ?? .asPlanned
+            restInSeconds = environment[SampleKey.restInSeconds.rawValue].flatMap(Int.init)
             asksAboutDiagnostics = environment[SampleKey.asksAboutDiagnostics.rawValue] != nil
         }
 
@@ -40,7 +42,8 @@
             ) { repository }
             let profile = UserProfile(experience: story.experience, daysPerWeek: daysPerWeek)
             let schedule = try await tools.generator.generateSchedule(for: profile)
-            let plan = story.plan(TrainingPlan(profile: profile, schedule: schedule), editor: tools.editor, catalog: tools.catalog)
+            var plan = story.plan(TrainingPlan(profile: profile, schedule: schedule), editor: tools.editor, catalog: tools.catalog)
+            if let restInSeconds { plan.schedule = plan.schedule.resting(restInSeconds) }
             try await repository.save(plan)
             let store = tools.makeStore(plan, repository: repository)
             await store.load()
@@ -57,6 +60,20 @@
             }
             for workout in story.told(try await repository.workouts(), catalog: tools.catalog) { try await repository.update(workout) }
             return repository
+        }
+    }
+
+    extension WeekSchedule {
+        fileprivate func resting(_ seconds: Int) -> WeekSchedule {
+            WeekSchedule(
+                days: days.map { day in
+                    day.with(
+                        day.exercises.map { exercise in
+                            var exercise = exercise
+                            exercise.restSeconds = seconds
+                            return exercise
+                        })
+                })
         }
     }
 

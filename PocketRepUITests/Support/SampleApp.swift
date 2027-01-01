@@ -30,7 +30,8 @@ final class SampleApp {
 
     init(
         _ test: XCTestCase, language: AppLanguage, days: Int, finishedWorkouts: Int, repsInReserve: Int? = nil,
-        story: SampleStory = .asPlanned, textSize: UIContentSizeCategory? = nil, asksAboutDiagnostics: Bool = false
+        story: SampleStory = .asPlanned, restInSeconds: Int? = nil, textSize: UIContentSizeCategory? = nil,
+        asksAboutDiagnostics: Bool = false
     ) {
         self.test = test
         self.language = language
@@ -41,6 +42,7 @@ final class SampleApp {
             SampleKey.language.rawValue: language.rawValue, SampleKey.story.rawValue: story.rawValue,
         ]
         app.launchEnvironment[SampleKey.repsInReserve.rawValue] = repsInReserve.map(String.init)
+        app.launchEnvironment[SampleKey.restInSeconds.rawValue] = restInSeconds.map(String.init)
         if let textSize { app.launchArguments = [Self.textSizeKey, textSize.rawValue] }
         if asksAboutDiagnostics { app.launchEnvironment[SampleKey.asksAboutDiagnostics.rawValue] = "1" }
         app.launch()

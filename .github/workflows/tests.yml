@@ -41,6 +41,17 @@ jobs:
             ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO \
             | tee build.log | xcbeautify --renderer github-actions
 
+      # A video of every tap test takes much of the small runner's time. Pictures are enough to understand a failure.
+      - name: Record pictures instead of videos
+        run: |
+          cd DerivedData/Build/Products
+          for file in *.xctestrun; do
+            plutil -convert json -o run.json "$file"
+            jq '.TestConfigurations[].TestTargets[].PreferredScreenCaptureFormat = "screenshots"' run.json > new.json
+            plutil -convert xml1 -o "$file" new.json
+            rm run.json new.json
+          done
+
       - name: Pack the build
         run: tar -czf build.tar.gz -C DerivedData/Build Products
 
@@ -74,7 +85,7 @@ jobs:
             tests: -only-testing:PocketRepUITests/NavigationTapTests
           - name: Tap tests 2
             id: taps-2
-            tests: -only-testing:PocketRepUITests/NewBlockTapTests
+            tests: -only-testing:PocketRepUITests/FirstWorkoutTapTests
           - name: Tap tests 3
             id: taps-3
             tests: -only-testing:PocketRepUITests/AdjustTapTests
@@ -83,7 +94,7 @@ jobs:
             id: taps-4
             tests: >-
               -only-testing:PocketRepUITests -skip-testing:PocketRepUITests/NavigationTapTests
-              -skip-testing:PocketRepUITests/NewBlockTapTests -skip-testing:PocketRepUITests/AdjustTapTests
+              -skip-testing:PocketRepUITests/FirstWorkoutTapTests -skip-testing:PocketRepUITests/AdjustTapTests
     steps:
       # Some unit tests read the sources.
       - uses: actions/checkout@v7
@@ -154,6 +165,14 @@ jobs:
             | select(.exportedFileName | test("\\.(png|jpe?g|heic)$"))
             | [.exportedFileName, $test + "_" + (.suggestedHumanReadableName | gsub("[^A-Za-z0-9._-]+"; "-"))] | @tsv' attachments/manifest.json |
             while IFS=$'\t' read -r file name; do cp "attachments/$file" "screens/$name"; done
+
+      # The pictures have wide colours and would take 600 MB.
+      - name: Make the pictures small
+        if: ${{ !cancelled() }}
+        run: |
+          [ -d screens ] || exit 0
+          find screens -type f -not -name '*.jpg' -exec sh -c '
+            sips -s format jpeg -s formatOptions 80 "$1" --out "${1%.*}.jpg" > /dev/null && rm "$1"' _ {} \;
 
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}

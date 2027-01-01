@@ -5,13 +5,15 @@ import XCTest
 final class RestTapTests: XCTestCase {
     /// Enough to pull the bright card behind the rest.
     private static let partOfTheCard: CGFloat = 110
+    /// The longest rest of the app, so that it is not over before a slow computer has looked at everything.
+    private static let restInSeconds = 300
 
     func testTheAnswersAreFreeInEnglish() { answersAreFree(.english) }
     func testTheAnswersAreFreeInRussian() { answersAreFree(.russian) }
     func testLargeAnswersAreFree() { answersAreFree(.russian, textSize: .extraExtraExtraLarge) }
 
     private func answersAreFree(_ language: AppLanguage, textSize: UIContentSizeCategory? = nil) {
-        let app = SampleApp(self, language: language, days: 3, finishedWorkouts: 0, textSize: textSize)
+        let app = SampleApp(self, language: language, days: 3, finishedWorkouts: 0, restInSeconds: Self.restInSeconds, textSize: textSize)
         WorkoutScreen(app: app).doFirstSets()
         app.waitUntilStill(.skipRest)
         app.photo("rest-\(textSize?.rawValue ?? "usual")")

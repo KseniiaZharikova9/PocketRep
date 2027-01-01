@@ -6,6 +6,8 @@ enum SampleKey: String {
     case repsInReserve = "SAMPLE_SPARE"
     case language = "SAMPLE_LANGUAGE"
     case story = "SAMPLE_STORY"
+    /// The rest after every working set. Without it the plan decides.
+    case restInSeconds = "SAMPLE_REST"
     /// Any value starts with the question about diagnostics. Nothing is sent.
     case asksAboutDiagnostics = "SAMPLE_ASKS_DIAGNOSTICS"
 }
