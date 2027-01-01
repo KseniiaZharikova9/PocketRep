@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The one light card: the set to do now.
-struct CurrentSetCard: View {
+/// The set to do now, or a done one whose numbers the user corrects.
+struct CurrentSetPanel: View {
     let model: WorkoutViewModel
     let entry: WorkoutEntry
     let set: WorkoutDraft.Row
@@ -9,7 +9,15 @@ struct CurrentSetCard: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.large) {
+        VStack(alignment: .leading, spacing: Spacing.medium) {
+            VStack(alignment: .leading, spacing: Spacing.xSmall) {
+                Text(SetText.name(number: set.id, isWarmUp: set.isWarmUp)).font(Typography.sectionTitle).accessibilityAddTraits(.isHeader)
+                if let last = model.lastResult {
+                    Text(.workoutLastTime(result: SetText(entry.exercise, locale: locale).list([last])))
+                        .font(Typography.rowDetail.monospacedDigit())
+                        .guideColor()
+                }
+            }
             if dynamicTypeSize.isAccessibilitySize || !entry.exercise.usesWeight {
                 fields(isColumn: dynamicTypeSize.isAccessibilitySize)
             } else {
@@ -30,12 +38,11 @@ struct CurrentSetCard: View {
             Button {
                 model.completeSet()
             } label: {
-                Label(.workoutSetDone, systemImage: Icon.selected)
+                if model.correctsDoneSet { Text(.workoutCorrected) } else { Label(.workoutSetDone, systemImage: Icon.selected) }
             }
             .elementID(.setDone)
             .focusCardActionStyle()
         }
-        .card(.focus)
     }
 
     @ViewBuilder private func fields(isColumn: Bool) -> some View {
@@ -43,11 +50,15 @@ struct CurrentSetCard: View {
             let text = LoadText(load: entry.exercise.load, locale: locale)
             StepperField(
                 title: text.title, value: text.value(set.weightKg), isColumn: isColumn, isEmpty: set.weightKg == nil,
-                onChange: model.changeWeight)
+                typing: .decimal { model.enterWeight(text.weightKg(typed: $0)) }, onChange: model.changeWeight
+            )
+            .elementID(.weightField)
         }
         StepperField(
             title: entry.exercise.isTimed ? .workoutTime : .workoutReps,
             value: entry.exercise.isTimed ? Units.seconds(set.count, locale: locale) : Units.number(set.count, locale: locale),
-            isColumn: isColumn, onChange: model.changeCount)
+            isColumn: isColumn, typing: .whole(model.enterCount), onChange: model.changeCount
+        )
+        .elementID(.repsField)
     }
 }

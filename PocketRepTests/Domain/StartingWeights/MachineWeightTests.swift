@@ -77,7 +77,7 @@ struct MachineWeightTests {
     @Test func platesAreShownPerSide() throws {
         let shown = CatalogText.app(.english), text = LoadText(load: .plates, locale: shown.locale),
             bar = LoadText(load: .barbell, locale: shown.locale)
-        func kg(_ value: Double) -> String { Units.kilograms(value, locale: shown.locale) }
+        func kg(_ value: Double) -> String { Units.weight(value, locale: shown.locale) }
         #expect(text.value(40) == kg(20) && text.value(2.5) == kg(1.25))
         #expect(try shown(#require(text.detail(40))) == shown(.workoutPlatesTotal(weight: kg(40))))
         #expect(try shown(#require(bar.detail(40))) == shown(.workoutBarAndPlates(bar: kg(20), plates: kg(10))))

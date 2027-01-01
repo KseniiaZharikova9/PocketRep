@@ -36,7 +36,7 @@ struct LayoutTests {
         }
         let row = size(
             WheelRow(title: .onboardingWeight, values: [250.0], selection: .constant(250)) {
-                Units.kilograms($0, locale: Locale(identifier: "en_US"))
+                Units.weight($0, locale: Locale(identifier: "en_US"))
             },
             width: content, text: text)
         let chips = size(

@@ -7,29 +7,12 @@ struct PlanView: View {
     let workoutCoordinator: WorkoutCoordinator
     let workoutBuilder: NextWorkoutBuilder
     let editor: any TrainingPlanEditing
-    let onStartOver: () async -> Void
     var onBringBack: () async -> Void = {}
-    @State private var confirmsReset = false
-    @Environment(\.locale) private var locale
 
     var body: some View {
         NavigationStack(path: $coordinator.path) {
             CardScreen {
                 Text(store.plan.profile.goal.title).font(Typography.cardTitle).captionColor()
-                CardSection(title: .planHowItWorks) {
-                    ValuePair {
-                        ValueWithCaption(
-                            value: Units.number(PlanConstants.weeksInTrainingBlock, locale: locale), caption: .planFactWeeks,
-                            font: Typography.mainValue)
-                    } second: {
-                        ValueWithCaption(
-                            value: Units.number(store.plan.schedule.days.count, locale: locale), caption: .planFactDays,
-                            font: Typography.mainValue)
-                    }
-                    Note(text: .planProgression)
-                    Note(text: .personalAbout)
-                    Note(text: store.predictions.status.text(needed: workoutBuilder.personal.checksNeeded))
-                }
                 if let week = store.progress.currentWeek {
                     WeekCard(
                         block: store.progress.block, week: week, workouts: store.progress.workouts(week: week), onOpen: coordinator.open
@@ -39,23 +22,14 @@ struct PlanView: View {
                 AdjustButton(isBlocked: store.draft != nil) { coordinator.present(.adjustment) }
                 if store.canBringBackPreviousPlan { PreviousPlanCard(text: .earlierPlanSwitch, onBringBack: onBringBack) }
                 PlanChangeList(store: store)
-                Note(text: .programAdvice)
                 WeeklySetsCard(volumes: weeklyVolume)
-                Button(.sourcesTitle) { coordinator.open(.sources) }.secondaryActionStyle().elementID(.sources)
-                Button(.privacyTitle) { coordinator.open(.privacy) }.secondaryActionStyle().elementID(.privacy)
+                HowItWorksCard(store: store, checksNeeded: workoutBuilder.personal.checksNeeded)
             }
             .screenTitle(.tabPlan)
             .sheet(item: $coordinator.sheet, content: sheet)
             .planDestinations(
                 store: store, workoutBuilder: workoutBuilder, workoutCoordinator: workoutCoordinator, onOpen: coordinator.open
             )
-            .toolbar {
-                Button(.programStartOver, systemImage: Icon.startOver) { confirmsReset = true }
-                    .elementID(.startOver)
-                    .confirmationDialog(Text(.programStartOverQuestion), isPresented: $confirmsReset, titleVisibility: .visible) {
-                        Button(.programStartOverConfirm, role: .destructive) { Task { await onStartOver() } }.elementID(.confirmStartOver)
-                    }
-            }
         }
     }
 
@@ -76,5 +50,32 @@ struct PlanView: View {
         MuscleGroup.allCases
             .map { MuscleVolume(muscle: $0, sets: store.plan.schedule.weeklySets(for: $0, in: workoutBuilder.catalog)) }
             .filter { $0.sets > 0 }
+    }
+}
+
+/// For those who want to know. The week itself comes first.
+private struct HowItWorksCard: View {
+    let store: TrainingStore
+    let checksNeeded: Int
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        ExpandableCard(title: .planHowItWorks, elementID: .howItWorks) {
+            VStack(alignment: .leading, spacing: Spacing.medium) {
+                ValuePair {
+                    ValueWithCaption(
+                        value: Units.number(PlanConstants.weeksInTrainingBlock, locale: locale), caption: .planFactWeeks,
+                        font: Typography.mainValue)
+                } second: {
+                    ValueWithCaption(
+                        value: Units.number(store.plan.schedule.days.count, locale: locale), caption: .planFactDays,
+                        font: Typography.mainValue)
+                }
+                Note(text: .planProgression)
+                Note(text: .programAdvice)
+                Note(text: .personalAbout)
+                Note(text: store.predictions.status.text(needed: checksNeeded))
+            }
+        }
     }
 }

@@ -23,10 +23,7 @@ struct NewBlockView: View {
                         }
                     }
                 }
-                WheelRow(title: .newBlockBodyWeight, values: UserProfile.weightChoices, selection: $model.bodyWeightKg) {
-                    Units.kilograms($0, locale: locale)
-                }
-                .card()
+                WeightRow(title: .newBlockBodyWeight, kilograms: $model.bodyWeightKg).card()
                 Note(text: .newBlockHelp)
             }
             .bottomAction {

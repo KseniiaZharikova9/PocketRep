@@ -119,7 +119,8 @@ struct NewBlockAdvisor: NewBlockAdvising {
     private func steps(_ exercise: Exercise, _ plan: TrainingPlan) -> WeightSteps {
         let machine = plan.machine(for: exercise.id)
         return WeightSteps(
-            exercise, step: machine.stepKg, heaviest: machine.heaviest(of: machine.current), bodyWeightKg: plan.profile.weightKg)
+            exercise, step: machine.stepKg, heaviest: machine.heaviest(of: machine.current), bodyWeightKg: plan.profile.weightKg,
+            unit: plan.profile.weightUnit)
     }
 
     private func lighterWeight(_ exercise: Exercise, _ stint: ExerciseStint, _ progress: ProgressRules, _ plan: TrainingPlan) -> Double? {

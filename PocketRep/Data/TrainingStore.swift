@@ -226,6 +226,14 @@ final class TrainingStore {
         await change(to: editor.selectingMachine(number, for: id, in: plan))
     }
 
+    /// The plates of the gym are in another unit. Finished workouts stay as they were.
+    func setWeightUnit(_ unit: WeightUnit) async {
+        guard unit != plan.profile.weightUnit else { return }
+        var next = plan
+        next.profile.gymUnit = unit
+        await change(to: next)
+    }
+
     var extras: [Exercise] { editor.extras(for: plan) }
     func prescribed(_ exercise: Exercise) -> PlannedExercise { editor.prescribed(exercise, in: plan) }
 

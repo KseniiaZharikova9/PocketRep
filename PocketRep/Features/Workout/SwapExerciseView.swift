@@ -5,6 +5,8 @@ struct SwapExerciseView: View {
     let model: WorkoutViewModel
     @State private var question: SwapOption?
     @State private var search = ""
+    /// Today only is the smaller step. The plan changes when the user says so.
+    @State private var staysInPlan = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
@@ -17,7 +19,10 @@ struct SwapExerciseView: View {
     var body: some View {
         NavigationStack {
             CardScreen {
-                Note(text: .swapHelp)
+                ChipGroup(
+                    options: [false, true], title: { $0 ? .swapInPlan : .swapOnlyToday }, isSelected: { $0 == staysInPlan },
+                    elementID: ElementID.swapScope, onTap: { staysInPlan = $0 })
+                Note(text: staysInPlan ? .swapHelpInPlan : .swapHelpOnlyToday)
                 ForEach(groups) { group in
                     Text(group.equipment.title).font(Typography.sectionTitle).accessibilityAddTraits(.isHeader).padding(.top, Spacing.small)
                     ForEach(group.options) { option in
@@ -62,11 +67,12 @@ struct SwapExerciseView: View {
     }
 
     private var questionText: LocalizedStringResource {
-        guard let exercise = question?.exercise else { return .swapBarQuestion }
+        let bar = LoadText.emptyBar(locale)
+        guard let exercise = question?.exercise else { return .swapBarQuestion(bar: bar) }
         if exercise.isChoice(for: model.protectedAreas) {
             return .swapKneeQuestion(weight: LoadText(load: exercise.load, locale: locale).value(model.firstWeight(exercise)))
         }
-        return exercise.load == .bodyweight ? .swapPullUpQuestion : .swapBarQuestion
+        return exercise.load == .bodyweight ? .swapPullUpQuestion : .swapBarQuestion(bar: bar)
     }
 
     private var asks: Binding<Bool> {
@@ -83,7 +89,7 @@ struct SwapExerciseView: View {
 
     private func swap(to option: SwapOption) {
         Task {
-            await model.swap(to: option)
+            await model.swap(to: option, staysInPlan: staysInPlan)
             dismiss()
         }
     }

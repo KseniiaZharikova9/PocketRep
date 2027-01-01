@@ -15,6 +15,8 @@ struct AppDependencies {
     let startingWeights: StartingWeightTable?
     let restAlerts: any RestNotifying
     let workoutActivity: any WorkoutActivityPresenting
+    let restSound: any RestSoundPlaying
+    let reminders: ReminderService
     let language: LanguageService
     let logger: any AppLogger
     let diagnostics: DiagnosticsService
@@ -23,12 +25,14 @@ struct AppDependencies {
         // First, so that a crash in everything below is reported too.
         let diagnostics = DiagnosticsService(connection: SentryConnection(), store: DiagnosticsConsentStore())
         return make(
-            language: LanguageService(store: SystemLanguageStore()), diagnostics: diagnostics,
+            language: LanguageService(store: SystemLanguageStore(), units: WeightUnitStore()), reminderStore: ReminderStore(),
+            diagnostics: diagnostics,
             logger: CombinedLogger(loggers: [ConsoleLogger(), SentryReporter()]), openStore: SwiftDataTrainingRepository.open)
     }
 
     static func make(
-        language: LanguageService, diagnostics: DiagnosticsService, logger: any AppLogger, openStore: @escaping AppCoordinator.StoreFactory
+        language: LanguageService, reminderStore: (any ReminderStoring)? = nil, diagnostics: DiagnosticsService, logger: any AppLogger,
+        openStore: @escaping AppCoordinator.StoreFactory
     ) -> AppDependencies {
         let catalog = exerciseCatalog(logger)
         let book = ruleBook(logger)
@@ -50,6 +54,9 @@ struct AppDependencies {
             startingWeights: weights,
             restAlerts: RestNotificationService(language: language, logger: logger),
             workoutActivity: WorkoutActivityService(language: language, logger: logger),
+            restSound: RestSoundService(),
+            reminders: ReminderService(
+                store: reminderStore ?? ForgettingReminderStore(), alerts: ReminderAlerts(logger: logger), language: language),
             language: language,
             logger: logger,
             diagnostics: diagnostics
@@ -153,12 +160,12 @@ struct AppDependencies {
             return TrainingSession(
                 store: store,
                 workoutCoordinator: WorkoutCoordinator(
-                    store: store, workoutBuilder: workoutBuilder, alerts: restAlerts, activity: workoutActivity))
+                    store: store, workoutBuilder: workoutBuilder, alerts: restAlerts, sound: restSound, activity: workoutActivity))
         }
     }
 
     func makeOnboarding(onComplete: @escaping (TrainingPlan) async -> Void) -> OnboardingViewModel {
-        OnboardingViewModel(generator: generator, logger: logger, onComplete: onComplete)
+        OnboardingViewModel(generator: generator, logger: logger, weightUnit: { language.weightUnit }, onComplete: onComplete)
     }
 
     func makeStore(_ plan: TrainingPlan, repository: any TrainingRepository) -> TrainingStore {

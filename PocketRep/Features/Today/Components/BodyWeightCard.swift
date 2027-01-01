@@ -10,7 +10,7 @@ struct BodyWeightCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.medium) {
-            Text(.bodyWeightQuestion(weight: Units.kilograms(store.plan.profile.weightKg, locale: locale))).font(Typography.rowTitle)
+            Text(.bodyWeightQuestion(weight: Units.weight(store.plan.profile.weightKg, locale: locale))).font(Typography.rowTitle)
             ValuePair {
                 Button(.bodyWeightSame) { Task { await store.confirmBodyWeight(on: now) } }
                     .secondaryActionStyle()
@@ -26,8 +26,11 @@ struct BodyWeightCard: View {
         }
         .card()
         .sheet(isPresented: $isPicking, onDismiss: save) {
-            WheelSheet(title: .newBlockBodyWeight, values: UserProfile.weightChoices, selection: $weightKg) {
-                Units.kilograms($0, locale: locale)
+            WheelSheet(
+                title: .newBlockBodyWeight, values: UserProfile.weightChoices(in: locale.weightUnit),
+                selection: $weightKg.onWheel(in: locale.weightUnit)
+            ) {
+                Units.weight($0, locale: locale)
             }
         }
     }

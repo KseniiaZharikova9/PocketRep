@@ -60,6 +60,10 @@ struct UserProfile: Codable, Hashable, Sendable {
     private(set) var birthYear: Int?
     /// When the body weight was last entered or confirmed. Nil when that was before the first workout.
     var weightCheckedAt: Date?
+    /// Of the plates and dumbbells in the user's gym. Nil in older profiles, which means kilograms.
+    var gymUnit: WeightUnit?
+
+    var weightUnit: WeightUnit { gymUnit ?? .kilograms }
 }
 
 extension UserProfile {
@@ -68,6 +72,14 @@ extension UserProfile {
     static let ageChoices = Array(PersonalDataLimits.ageInYears)
     static let weightChoices = Array(
         stride(from: PersonalDataLimits.weightInKg.lowerBound, through: PersonalDataLimits.weightInKg.upperBound, by: 1))
+    static func weightChoices(in unit: WeightUnit) -> [Double] {
+        guard unit == .pounds else { return weightChoices }
+        let limits = PersonalDataLimits.weightInKg
+        return stride(
+            from: unit.value(ofKilograms: limits.lowerBound).rounded(.up), through: unit.value(ofKilograms: limits.upperBound), by: 1
+        ).map(unit.inKilograms)
+    }
+
     static let heightChoices = Array(
         stride(from: PersonalDataLimits.heightInCm.lowerBound, through: PersonalDataLimits.heightInCm.upperBound, by: 1))
 

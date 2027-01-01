@@ -23,16 +23,18 @@ final class WorkoutCoordinator {
     private let store: TrainingStore
     private let workoutBuilder: NextWorkoutBuilder
     private let alerts: any RestNotifying
+    private let sound: (any RestSoundPlaying)?
     private let activity: (any WorkoutActivityPresenting)?
     let now: () -> Date
 
     init(
-        store: TrainingStore, workoutBuilder: NextWorkoutBuilder, alerts: any RestNotifying,
+        store: TrainingStore, workoutBuilder: NextWorkoutBuilder, alerts: any RestNotifying, sound: (any RestSoundPlaying)? = nil,
         activity: (any WorkoutActivityPresenting)? = nil, now: @escaping () -> Date = { .now }
     ) {
         self.store = store
         self.workoutBuilder = workoutBuilder
         self.alerts = alerts
+        self.sound = sound
         self.activity = activity
         self.now = now
     }
@@ -108,6 +110,6 @@ final class WorkoutCoordinator {
     private func show(_ draft: WorkoutDraft) {
         active = WorkoutViewModel(
             draft: draft, day: draft.day(in: store.plan.schedule), store: store, workoutBuilder: workoutBuilder, alerts: alerts,
-            activity: activity, now: now)
+            sound: sound, activity: activity, now: now)
     }
 }

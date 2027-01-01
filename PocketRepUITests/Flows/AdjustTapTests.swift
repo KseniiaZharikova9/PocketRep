@@ -113,21 +113,21 @@ final class AdjustTapTests: XCTestCase {
     /// During a workout the leg press is offered with a question first. "No" keeps the wall sit.
     func testTheKneeQuestionDuringAWorkout() throws {
         let app = SampleApp(self, language: .english, days: 3, finishedWorkouts: 0), workout = WorkoutScreen(app: app)
-        let limit = Units.kilograms(Self.kneeLimitKg, locale: app.language.locale)
+        let limit = Units.weight(Self.kneeLimitKg, locale: app.language.locale)
         protectTheKnee(AdjustSheet(app: app))
         PlanScreens(app: app).openDay(week: 1, day: 1)
         app.tap(.startWorkout)
         app.tap(.skipWalk)
         try app.expect(.Exercises.wallSitName)
 
-        workout.askToSwap(to: ID.legPress)
+        try workout.askToSwap(to: ID.legPress)
         try app.expect(.swapKneeQuestion(weight: limit))
         app.photo("knee-question")
         app.tapInFront(.declineSwap)
         app.tapInFront(.closeSwap)
         try app.expect(.Exercises.wallSitName)
 
-        workout.askToSwap(to: ID.legPress)
+        try workout.askToSwap(to: ID.legPress)
         app.tapInFront(.confirmSwap)
         try app.expect(.Technique.legPressCare)
         app.photo("knee-swapped")

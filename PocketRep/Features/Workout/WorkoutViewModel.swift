@@ -22,17 +22,20 @@ final class WorkoutViewModel: Identifiable {
     }
     /// The set the user opened by hand. Without one, the first set that is not done is current.
     private var openedSet: WorkoutDraft.Row.ID?
+    /// The exercise as it was before its last mark was taken off, until something else happens.
+    private var unmarked: Unmarked?
     private var foundSwaps: FoundSwaps?
     private let store: TrainingStore
     private let workoutBuilder: NextWorkoutBuilder
     private let alerts: any RestNotifying
+    private let sound: (any RestSoundPlaying)?
     /// The workout on the Lock Screen. Nil where there is none.
     private let activity: (any WorkoutActivityPresenting)?
     private let now: () -> Date
 
     init(
         draft: WorkoutDraft, day: TrainingDay, store: TrainingStore, workoutBuilder: NextWorkoutBuilder, alerts: any RestNotifying,
-        activity: (any WorkoutActivityPresenting)? = nil, now: @escaping () -> Date
+        sound: (any RestSoundPlaying)? = nil, activity: (any WorkoutActivityPresenting)? = nil, now: @escaping () -> Date
     ) {
         self.day = day
         self.draft = draft
@@ -40,6 +43,7 @@ final class WorkoutViewModel: Identifiable {
         self.now = now
         self.workoutBuilder = workoutBuilder
         self.alerts = alerts
+        self.sound = sound
         self.activity = activity
         store.record(draft)
         activity?.begin(self)
@@ -67,7 +71,45 @@ final class WorkoutViewModel: Identifiable {
     var currentSet: WorkoutDraft.Row? {
         guard let current else { return nil }
         // Once a working set is done, a warm-up that was left out is not asked for again.
-        return current.sets.first { $0.id == openedSet } ?? (current.doneCount > 0 ? current.working : current.sets).first { !$0.isDone }
+        return current.sets.first { $0.id == openedSet } ?? nextSet(of: current)
+    }
+
+    private func nextSet(of entry: WorkoutEntry) -> WorkoutDraft.Row? {
+        (entry.doneCount > 0 ? entry.working : entry.sets).first { !$0.isDone }
+    }
+
+    /// True while a set that is already done is open to correct its numbers.
+    var correctsDoneSet: Bool { currentSet?.isDone == true }
+
+    /// For the Lock Screen, where nothing can be corrected.
+    var setToDo: WorkoutDraft.Row? { correctsDoneSet ? current.flatMap(nextSet) : currentSet }
+
+    /// The same set of the last workout with this exercise. Nil for the warm-up, which is not kept.
+    var lastResult: SetLog? {
+        guard let current, let set = currentSet, let place = current.working.firstIndex(where: { $0.id == set.id }),
+            let sets = current.last?.sets, sets.indices.contains(place)
+        else { return nil }
+        return sets[place]
+    }
+
+    /// The one thing the panel at the bottom asks for.
+    enum PanelContent: Equatable { case nothing, set, firstSetQuestion, repsInReserveQuestion, next, finish }
+
+    var panel: PanelContent {
+        guard walk == nil, let current else { return .nothing }
+        if openedSet != nil { return .set }
+        if asksFirstSetAnswer { return .firstSetQuestion }
+        if asksRepsInReserveNow { return .repsInReserveQuestion }
+        if current.isDone { return nextIndex == nil ? .finish : .next }
+        // During the rest the clock is enough. The next set is in the list above.
+        return restEndsAt == nil ? .set : .nothing
+    }
+
+    /// Only right after the set it is about, as long as nobody answered.
+    private var asksRepsInReserveNow: Bool {
+        guard asksRepsInReserve, repsInReserveAnswer == nil, let current, current.isDone || restEndsAt != nil else { return false }
+        let asked = current.middle ?? current.working.last
+        return current.working.last(where: \.isDone)?.id == asked?.id
     }
 
     /// The next exercise with sets to do. Skipped ones come back at the end.
@@ -78,9 +120,46 @@ final class WorkoutViewModel: Identifiable {
 
     // MARK: Sets
 
+    /// Opens a set to change its numbers. A set that is done stays done.
     func open(_ id: WorkoutDraft.Row.ID) {
         openedSet = id
+        unmarked = nil
         activity?.update(self)
+    }
+
+    /// The numbers are already saved.
+    func closeSet() {
+        openedSet = nil
+        activity?.update(self)
+    }
+
+    /// The circle of a set: marks it, or takes the mark off.
+    func toggleSet(_ id: WorkoutDraft.Row.ID) {
+        guard let row = current?.sets.first(where: { $0.id == id }) else { return }
+        guard row.isDone else { return complete(row) }
+        let before = Unmarked(index: index, entry: draft.entries[index], restEndsAt: draft.restEndsAt)
+        undoSet(id)
+        openedSet = nil
+        unmarked = before
+    }
+
+    private struct Unmarked {
+        let index: Int
+        let entry: WorkoutDraft.Entry
+        let restEndsAt: Date?
+    }
+
+    var canBringBackMark: Bool { unmarked?.index == index }
+
+    /// For a mark that was taken off by mistake.
+    func bringBackMark() {
+        guard let unmarked, unmarked.index == index else { return }
+        var draft = draft
+        draft.entries[index] = unmarked.entry
+        draft.restEndsAt = unmarked.restEndsAt
+        self.unmarked = nil
+        openedSet = nil
+        self.draft = draft
     }
 
     /// The working sets that are still to come move along, so their weights keep rising. Finished sets and the warm-up stay.
@@ -88,12 +167,13 @@ final class WorkoutViewModel: Identifiable {
         guard let set = currentSet, let current, current.exercise.usesWeight,
             let new = SetLimits.weight(set.weightKg, up: up, steps: current.steps)
         else { return }
+        unmarked = nil
         update {
             $0.id == set.id
         } change: {
             $0.weightKg = new
         }
-        guard !set.isWarmUp, new != set.weightKg else { return }
+        guard !set.isWarmUp, !set.isDone, new != set.weightKg else { return }
         update {
             $0.id > set.id && !$0.isDone
         } change: {
@@ -101,9 +181,33 @@ final class WorkoutViewModel: Identifiable {
         }
     }
 
+    /// A weight the user typed. The working sets that are still to come move by the same amount, on real steps.
+    func enterWeight(_ weight: Double) {
+        guard let set = currentSet, let current, current.exercise.usesWeight else { return }
+        let new = SetLimits.entered(weight, steps: current.steps), change = new - (set.weightKg ?? new)
+        unmarked = nil
+        update {
+            $0.id == set.id
+        } change: {
+            $0.weightKg = new
+        }
+        guard !set.isWarmUp, !set.isDone, change != 0 else { return }
+        update {
+            $0.id > set.id && !$0.isDone
+        } change: {
+            $0.weightKg = SetLimits.entered(current.steps.nearest(($0.weightKg ?? new) + change), steps: current.steps)
+        }
+    }
+
     func changeCount(up: Bool) {
         guard let set = currentSet, let exercise = current?.exercise else { return }
-        let new = SetLimits.count(set.count, up: up, isTimed: exercise.isTimed)
+        enterCount(SetLimits.count(set.count, up: up, isTimed: exercise.isTimed))
+    }
+
+    func enterCount(_ count: Int) {
+        guard let set = currentSet else { return }
+        let new = SetLimits.entered(count)
+        unmarked = nil
         update {
             $0.id == set.id
         } change: {
@@ -111,9 +215,15 @@ final class WorkoutViewModel: Identifiable {
         }
     }
 
-    /// Marks the current set as done and starts the rest, unless nothing is left to rest for.
     func completeSet() {
-        guard let set = currentSet, let current else { return }
+        guard let set = currentSet else { return }
+        if set.isDone { closeSet() } else { complete(set) }
+    }
+
+    /// Marks a set as done and starts the rest, unless nothing is left to rest for.
+    private func complete(_ set: WorkoutDraft.Row) {
+        guard let current else { return }
+        unmarked = nil
         let rest = set.isWarmUp ? WorkoutConstants.restAfterWarmUpInSeconds : current.planned.restSeconds
         var draft = draft
         draft.resume(at: now())
@@ -224,7 +334,7 @@ final class WorkoutViewModel: Identifiable {
         switch exercise.load {
         case .assistance: return weight == 0 ? .noHelp : nil
         case .dumbbells, .singleDumbbell: return weight == 0 ? .noWeight : nil
-        case .barbell: return weight < exercise.load.rules.emptyBarKg ?? 0 ? .lighterBar : nil
+        case .barbell: return weight < exercise.load.rules(in: store.plan.profile.weightUnit).emptyBarKg ?? 0 ? .lighterBar : nil
         case .bodyweight, .smith, .plates, .stack, .cable: return nil
         }
     }
@@ -296,6 +406,12 @@ final class WorkoutViewModel: Identifiable {
         Task { if await alerts.shouldAsk() { asksAboutAlerts = true } }
     }
 
+    /// The time is over, not skipped. Says so aloud, unless the app slept through that moment.
+    func restIsOver() {
+        if let end = draft.restEndsAt, now().timeIntervalSince(end) < WorkoutConstants.secondsInWhichTheRestSoundIsUseful { sound?.play() }
+        endRest()
+    }
+
     func endRest() { if draft.restEndsAt != nil { draft.restEndsAt = nil } }
 
     func extendRest() {
@@ -308,6 +424,7 @@ final class WorkoutViewModel: Identifiable {
     func show(_ index: Int) {
         guard draft.entries.indices.contains(index) else { return }
         openedSet = nil
+        unmarked = nil
         draft.index = index
     }
 
@@ -360,8 +477,11 @@ final class WorkoutViewModel: Identifiable {
     }
 
     /// Finished sets stay with the old exercise. The new one takes over the sets that are left.
-    func swap(to option: SwapOption) async {
-        guard let old = current, let item = await store.swap(old.id, for: option, onDay: draft.position.day) else { return }
+    /// - Parameter staysInPlan: false when only this workout gets the new exercise.
+    func swap(to option: SwapOption, staysInPlan: Bool) async {
+        guard let old = current else { return }
+        let item = staysInPlan ? await store.swap(old.id, for: option, onDay: draft.position.day) : store.prescribed(option.exercise)
+        guard let item else { return }
         let planned = workoutBuilder.workout(item, loadReduction: draft.loadReduction)
         let done = old.working.filter(\.isDone)
         let entry = entryBuilder.draftEntry(for: planned, option.exercise, sets: planned.sets - done.count)
@@ -374,6 +494,7 @@ final class WorkoutViewModel: Identifiable {
             draft.index = index + 1
         }
         openedSet = nil
+        unmarked = nil
         self.draft = draft
     }
 
@@ -384,6 +505,9 @@ final class WorkoutViewModel: Identifiable {
         guard let current, current.exercise.load.rules.isMachine else { return nil }
         return store.plan.machine(for: current.id)
     }
+
+    /// The one the − and + buttons use.
+    var stepKg: Double { current?.steps.step ?? 0 }
 
     /// Before the first set only, so the sets of one exercise belong to one machine.
     var canChangeMachine: Bool { machine != nil && current?.isBegun == false }

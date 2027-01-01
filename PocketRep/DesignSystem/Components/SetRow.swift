@@ -43,5 +43,7 @@ struct SetRow<Mark: View>: View {
 }
 
 extension SetRow where Mark == EmptyView {
-    init(name: LocalizedStringResource, text: String, spoken: String) { self.init(name: name, text: text, spoken: spoken) { EmptyView() } }
+    init(name: LocalizedStringResource, text: String, spoken: String, isCurrent: Bool = false) {
+        self.init(name: name, text: text, spoken: spoken, isCurrent: isCurrent) { EmptyView() }
+    }
 }

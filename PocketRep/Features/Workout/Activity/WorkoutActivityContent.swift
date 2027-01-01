@@ -44,7 +44,7 @@ struct WorkoutActivityContent {
         if let walk = workout.walk { return walkStep(walk) }
         // The answer changes the weight of the next set, so it has to come first. The other question can be left out.
         if workout.asksFirstSetAnswer, let question { return question }
-        return workout.currentSet == nil ? doneStep : setStep
+        return workout.setToDo == nil ? doneStep : setStep
     }
 
     // MARK: Steps
@@ -106,7 +106,7 @@ struct WorkoutActivityContent {
     private var progress: String { text(.workoutProgress(exercise: workout.index + 1, total: workout.entries.count)) }
 
     private var nextSet: String? {
-        guard let set = workout.currentSet, let exercise = workout.current?.exercise else { return nil }
+        guard let set = workout.setToDo, let exercise = workout.current?.exercise else { return nil }
         return text(
             .activitySet(
                 name: text(SetText.name(number: set.id, isWarmUp: set.isWarmUp)),
@@ -123,7 +123,7 @@ struct WorkoutActivityContent {
 
     /// The same place in the workout always has the same name.
     private func id(_ kind: String) -> String {
-        [kind, "\(workout.index)", workout.currentSet.map { "\($0.id)" } ?? "-"].joined(separator: ".")
+        [kind, "\(workout.index)", workout.setToDo.map { "\($0.id)" } ?? "-"].joined(separator: ".")
     }
 
     private func button(_ command: WorkoutCommand, _ title: LocalizedStringResource) -> Button {

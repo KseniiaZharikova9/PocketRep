@@ -37,7 +37,9 @@ struct ProgressionRules: Sendable {
         /// A beginner in the first weeks.
         var isTooEarlyToRise = false
 
-        var steps: WeightSteps { WeightSteps(exercise, step: stepKg, heaviest: heaviestKg, bodyWeightKg: profile.weightKg) }
+        var steps: WeightSteps {
+            WeightSteps(exercise, step: stepKg, heaviest: heaviestKg, bodyWeightKg: profile.weightKg, unit: profile.weightUnit)
+        }
         var isHelp: Bool { exercise.load == .assistance }
         var person: SetScheme.Person { .init(age: profile.age, goal: profile.goal) }
         /// Newest first, back to the first one with another weight. No rule looks further, and a log of years is long.

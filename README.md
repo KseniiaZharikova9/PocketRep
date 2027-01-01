@@ -13,7 +13,7 @@ Anyone who starts at the gym has the same three questions: what should I do, how
 ## What it does
 
 - **Builds your program.** From your age, weight, height, sex, goal and experience it makes a plan for an ordinary gym, with two to five days a week.
-- **Gives you a weight from day one.** Every exercise with weights starts with a careful estimate. One question after the first working set corrects it.
+- **Gives you a weight from day one.** Every exercise with weights starts with a careful estimate, in kilograms or pounds. One question after the first working set corrects it.
 - **Leads the workout.** You see each set with its weight, a moving picture of the exercise, a short technique tip and a rest timer. An easy treadmill walk opens and closes every session.
 - **Works from the Lock Screen.** Finish a set, pause or add rest without opening the app.
 - **Moves you forward.** The next weights come from what you really lifted. Every sixth week is lighter.
@@ -66,12 +66,12 @@ App       AppDependencies connects all of them
 | Folder | What is inside |
 |---|---|
 | `PocketRep/App` | The start: `PocketRepApp`, `RootView`, `AppCoordinator` (which screen the app opens with) and `AppDependencies`, the only place that creates concrete services. `UITestSupport` has the made-up user for UI tests; it is in Debug builds only, apart from the names of buttons. |
-| `PocketRep/Features` | One folder for each part of the app: `Onboarding`, `Today`, `Plan`, `Workout`, `Adjust`, `History`, `ExerciseDemo`, `Privacy`. Inside: `…View`, `…ViewModel`, `…Coordinator` where screens lead to other screens, and `Components` with the small views of that part. |
+| `PocketRep/Features` | One folder for each part of the app: `Onboarding`, `Today`, `Plan`, `Workout`, `Adjust`, `History`, `ExerciseDemo`, `Settings`, `Privacy`. Inside: `…View`, `…ViewModel`, `…Coordinator` where screens lead to other screens, and `Components` with the small views of that part. |
 | `PocketRep/Domain/Models` | Plain values: `TrainingPlan`, `TrainingDay`, `WorkoutDraft`, `WorkoutLog`, `Exercise`, `UserProfile`. |
 | `PocketRep/Domain/Diagnostics` | What the app may log: closed lists of events, problems and timed work. |
 | `PocketRep/Domain/Training` | The rules: `PlanBuilding`, `StartingWeights`, `Progression`, `NewBlock`, `Breaks`, `Adjustments`, `Validation`. No SwiftUI and no SwiftData. |
 | `PocketRep/Data` | `TrainingStore`, saving with SwiftData in `Persistence`, reading the JSON files in `Catalog`. |
-| `PocketRep/Services` | Notifications, language, video, diagnostics, and the adapters between the app and the models of the package. |
+| `PocketRep/Services` | Notifications, reminders, language and units, video, diagnostics, and the adapters between the app and the models of the package. |
 | `PocketRep/DesignSystem` | Tokens (spacing, colours, type, icons), shared components and styles. |
 | `PocketRep/Constants` | Named values by topic. |
 | `PocketRep/Resources` | `Localization` (all texts), `TrainingData` (numbers of the rules with their sources), `ExerciseDemos`, `Assets`. |
@@ -167,7 +167,7 @@ Every workout keeps what was planned and what was done: each set with its weight
 Crashes, errors, log lines and metrics go to [Sentry](https://sentry.io), if the user agrees and the build has an address.
 
 - **Code.** Everything logs through the protocol `AppLogger`. It takes only `AppEvent`, `AppProblem` and `AppWork`, never free text, so body data and results cannot get in by accident. `ConsoleLogger` writes to the log of the phone, `SentryReporter` sends. Only `SentryReporter` and `SentryConnection` know Sentry.
-- **Consent.** `DiagnosticsService` starts Sentry only after a yes. The switch is in Plan > Privacy. [PRIVACY.md](PRIVACY.md) says what is sent. Change it together with the lists.
+- **Consent.** `DiagnosticsService` starts Sentry only after a yes. The app asks after the first workout. The switch is in Settings > Privacy. [PRIVACY.md](PRIVACY.md) says what is sent. Change it together with the lists.
 - **Address.** Create `Sentry.local.xcconfig` beside the project with `SENTRY_DSN = <key>@<host>/<project>`, without `https://`. Git ignores the file. Without it the app sends nothing and does not ask.
 - **Settings of the Sentry project.** Security & Privacy: prevent storing of IP addresses, data scrubber on, and an advanced rule that removes anything from `$user.geo.**`. Without the rule Sentry adds the city and the country it works out from the connection.
 - **Readable crashes.** Sentry needs the debug symbols of every released build. After archiving, with the [Sentry CLI](https://cli.sentry.dev/getting-started/) and its token in `SENTRY_AUTH_TOKEN`:

@@ -244,6 +244,8 @@ struct TrainingPlanEditor: TrainingPlanEditing {
         )
         if let answers = before.blockAnswers { next.blockAnswers = answers }
         if let answers = before.emptyBarAnswers { next.emptyBarAnswers = answers }
+        // The gym did not change back.
+        next.profile.gymUnit = plan.profile.gymUnit
         next.changes.removeFirst()
         return next
     }
@@ -259,7 +261,7 @@ struct TrainingPlanEditor: TrainingPlanEditing {
     }
 
     func settingStep(_ step: Double, for id: Exercise.ID, in plan: TrainingPlan) -> TrainingPlan {
-        guard rules.catalog[id]?.load.rules.stepChoicesKg.contains(step) == true else { return plan }
+        guard rules.catalog[id]?.load.rules(in: plan.profile.weightUnit).stepChoicesKg.contains(step) == true else { return plan }
         var plan = plan
         plan.machines[id, default: MachineSettings()].setStep(step)
         return plan

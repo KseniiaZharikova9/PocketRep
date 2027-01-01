@@ -38,6 +38,20 @@ struct LoadRules: Sendable {
 }
 
 extension LoadType {
+    /// A gym with pounds has other plates, not the same ones with another label.
+    private enum GymInPounds {
+        static let emptyBar = 45.0
+        static let lightestBar = 15.0
+        static let barbellStep = 5.0
+        static let dumbbellStep = 5.0
+        static let stackStep = 10.0
+        static let stackStepChoices = [5.0, 10, 15, 20]
+        static let cableStep = 5.0
+        static let plateStep = 10.0
+        static let plateStepChoices = [5.0, 10, 20, 50]
+        static let assistanceStep = 10.0
+    }
+
     /// Ordinary gym equipment, in kilograms.
     private enum Gym {
         static let emptyBar = 20.0
@@ -54,6 +68,27 @@ extension LoadType {
         static let plateStepChoices = [2.5, 5, 10, 20]
         static let assistanceStep = 5.0
         static let stepWithoutWeight = 1.0
+    }
+
+    /// The same in the steps of the user's gym. All numbers are kilograms.
+    func rules(in unit: WeightUnit) -> LoadRules { unit == .kilograms ? rules : rulesInPounds }
+
+    private var rulesInPounds: LoadRules {
+        func rules(_ step: Double, choices: [Double] = [], lightest: Double? = 0, bar: Double? = nil, toLift: Double? = nil) -> LoadRules {
+            let pounds = WeightUnit.pounds.inKilograms
+            return LoadRules(
+                equipment: self.rules.equipment, entry: self.rules.entry, stepKg: pounds(step), stepChoicesKg: choices.map(pounds),
+                lightestKg: lightest.map(pounds), emptyBarKg: bar.map(pounds), lowestToLiftKg: toLift.map(pounds))
+        }
+        return switch self {
+        case .bodyweight: self.rules
+        case .dumbbells, .singleDumbbell: rules(GymInPounds.dumbbellStep, toLift: GymInPounds.dumbbellStep)
+        case .barbell: rules(GymInPounds.barbellStep, lightest: GymInPounds.lightestBar, bar: GymInPounds.emptyBar)
+        case .smith, .plates: rules(GymInPounds.plateStep, choices: GymInPounds.plateStepChoices)
+        case .stack: rules(GymInPounds.stackStep, choices: GymInPounds.stackStepChoices, lightest: nil)
+        case .cable: rules(GymInPounds.cableStep, choices: GymInPounds.stackStepChoices, lightest: nil)
+        case .assistance: rules(GymInPounds.assistanceStep, choices: GymInPounds.stackStepChoices)
+        }
     }
 
     var rules: LoadRules {

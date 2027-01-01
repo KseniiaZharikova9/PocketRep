@@ -36,9 +36,11 @@ final class FirstWorkoutTapTests: XCTestCase {
         XCTAssertFalse(app.exists(.finishWorkout))
         app.photo("6-after")
         app.tap(.skipWalk)
-        app.tap(.finishWorkout)
+        app.tapInFront(.finishWorkout)
+        app.photo("7-summary")
+        app.tap(.summaryDetails)
         try app.expect(.walkAfterSkipped)
         try app.expect(walk)
-        app.photo("7-summary")
+        app.photo("8-all-sets")
     }
 }

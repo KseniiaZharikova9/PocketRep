@@ -29,13 +29,18 @@ struct WalkCard: View {
             } else {
                 Button(.walkStart, systemImage: Icon.play, action: onStart).focusCardActionStyle().elementID(.startWalk)
             }
-            VStack(spacing: Spacing.small) {
+            // One main button at a time: first the start, then the end.
+            if state.startedAt != nil {
                 Button {
                     onEnd(.done)
                 } label: {
                     Label(.walkDone, systemImage: Icon.selected)
-                }.focusCardActionStyle().elementID(.walkDone)
-                Button(.walkSkip) { onEnd(.skipped) }.focusCardActionStyle().elementID(.skipWalk)
+                }
+                .focusCardActionStyle().elementID(.walkDone)
+            }
+            FlowLayout(spacing: Spacing.small) {
+                if state.startedAt == nil { Button(.walkDone) { onEnd(.done) }.focusCardSmallActionStyle().elementID(.walkDone) }
+                Button(.walkSkip) { onEnd(.skipped) }.focusCardSmallActionStyle().elementID(.skipWalk)
             }
         }
         .card(.focus)

@@ -5,6 +5,8 @@ struct TechniqueView: View {
     let exercise: Exercise
     /// Lessons the user has already seen.
     let tips: [Tip]
+    /// Once the cue is no longer under the clip.
+    var showsCue = false
     @Environment(\.locale) private var locale
     @Environment(\.protectedAreas) private var protectedAreas
     @State var isExpanded = false
@@ -12,6 +14,7 @@ struct TechniqueView: View {
     var body: some View {
         DisclosureGroup(isExpanded: $isExpanded) {
             VStack(alignment: .leading, spacing: Spacing.medium) {
+                if showsCue, let cue = exercise.cue(for: protectedAreas) { Text(cue).fontWeight(.semibold) }
                 if let technique = exercise.technique { guide(technique) }
                 Text(.guideSafety).captionColor()
                 ForEach(tips, id: \.self) { TipText(tip: $0) }

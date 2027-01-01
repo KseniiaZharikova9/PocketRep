@@ -19,6 +19,18 @@ struct OnboardingView: View {
     }
 
     var body: some View {
+        Group {
+            if let plan = model.plan {
+                PlanReadyView(plan: plan, isSaving: model.isOpening, onBack: model.changeAnswers) { Task { await model.openPlan() } }
+            } else {
+                questions
+            }
+        }
+        .sensoryFeedback(.success, trigger: model.plan != nil) { _, isReady in isReady }
+        .sensoryFeedback(trigger: model.error) { _, error in error == nil ? nil : .error }
+    }
+
+    private var questions: some View {
         NavigationStack(path: $coordinator.path) {
             WelcomeView(onBringBack: onBringBack) { coordinator.start() }
                 .toolbar { LanguageMenu(settings: language) }
@@ -30,6 +42,5 @@ struct OnboardingView: View {
                 }
         }
         .sensoryFeedback(.impact(weight: .light), trigger: coordinator.path.count) { $1 > $0 }
-        .sensoryFeedback(trigger: model.error) { _, error in error == nil ? nil : .error }
     }
 }

@@ -37,9 +37,7 @@ struct PlanSettingsView: View {
                         Units.number($0, locale: locale)
                     }
                     Divider()
-                    WheelRow(title: .onboardingWeight, values: UserProfile.weightChoices, selection: $model.profile.weightKg) {
-                        Units.kilograms($0, locale: locale)
-                    }
+                    WeightRow(title: .onboardingWeight, kilograms: $model.profile.weightKg)
                 }
                 .card()
                 if let preview = model.preview {

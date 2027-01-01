@@ -8,22 +8,55 @@ final class OnboardingViewModel {
         didSet { if profile != oldValue { error = nil } }
     }
     private(set) var isGenerating = false
+    /// What the user has answered. The values before that are only where a wheel starts.
+    private(set) var answered: Set<Question> = []
+    /// Made, but not opened yet.
+    private(set) var plan: TrainingPlan?
+    private(set) var isOpening = false
     private(set) var error: PlanError?
 
     private let generator: any PlanGenerating
     private let logger: any AppLogger
     private let now: () -> Date
+    private let weightUnit: () -> WeightUnit
     private let onComplete: (TrainingPlan) async -> Void
 
     init(
         generator: any PlanGenerating, logger: any AppLogger, now: @escaping () -> Date = { .now },
+        weightUnit: @escaping () -> WeightUnit = { .kilograms },
         onComplete: @escaping (TrainingPlan) async -> Void
     ) {
         self.generator = generator
         self.logger = logger
         self.now = now
+        self.weightUnit = weightUnit
         self.onComplete = onComplete
     }
+
+    enum Question: CaseIterable { case sex, age, height, weight, goal, experience }
+
+    var sex: Sex? { answered.contains(.sex) ? profile.sex : nil }
+    var goal: Goal? { answered.contains(.goal) ? profile.goal : nil }
+    var experience: Experience? { answered.contains(.experience) ? profile.experience : nil }
+
+    func choose(_ sex: Sex) {
+        profile.sex = sex
+        answered.insert(.sex)
+    }
+
+    func choose(_ goal: Goal) {
+        profile.goal = goal
+        answered.insert(.goal)
+    }
+
+    func choose(_ experience: Experience) {
+        profile.experience = experience
+        answered.insert(.experience)
+    }
+
+    func confirm(_ question: Question) { answered.insert(question) }
+
+    func isComplete(_ step: OnboardingStep) -> Bool { answered.isSuperset(of: step.questions) }
 
     func toggle(_ limitation: Limitation) {
         profile.limitations.formSymmetricDifference([limitation])
@@ -38,15 +71,38 @@ final class OnboardingViewModel {
         defer { isGenerating = false }
         profile.setAge(profile.age, on: now())
         profile.weightCheckedAt = now()
+        profile.gymUnit = weightUnit()
         let profile = profile
         do {
             let schedule = try await logger.measuring(.creatingPlan) { try await generator.generateSchedule(for: profile) }
-            await onComplete(TrainingPlan(profile: profile, schedule: schedule))
+            plan = TrainingPlan(profile: profile, schedule: schedule)
         } catch is CancellationError {
             return
         } catch {
             logger.report(.planNotCreated, cause: error)
             self.error = error as? PlanError ?? .generationFailed
+        }
+    }
+
+    /// Saves the plan and opens it.
+    func openPlan() async {
+        guard let plan, !isOpening else { return }
+        isOpening = true
+        defer { isOpening = false }
+        await onComplete(plan)
+    }
+
+    /// Back to the answers.
+    func changeAnswers() { plan = nil }
+}
+
+extension OnboardingStep {
+    /// What has to be answered before going on. The rest has a sensible start or can be left out.
+    var questions: Set<OnboardingViewModel.Question> {
+        switch self {
+        case .aboutYou: [.sex, .age, .height, .weight]
+        case .training: [.goal, .experience]
+        case .setup: []
         }
     }
 }

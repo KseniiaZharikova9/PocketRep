@@ -6,6 +6,8 @@ enum WorkoutConstants {
 
     static let restExtensionInSeconds = 30
     static let restAfterWarmUpInSeconds = 45
+    /// Later the user is back in the app anyway, and a sound would only surprise.
+    static let secondsInWhichTheRestSoundIsUseful: TimeInterval = 2
     static let estimatedSecondsPerSet = 40
     static let estimatedSecondsToChangeExercise = 60
     /// A workout resumed much later has no meaningful length.

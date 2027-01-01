@@ -1348,13 +1348,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Can you lift an empty 20 kg bar with good form?"
+            "value" : "Can you lift an empty %(bar)@ bar with good form?"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Поднимете пустой гриф 20 кг с хорошей техникой?"
+            "value" : "Поднимете пустой гриф %(bar)@ с хорошей техникой?"
           }
         }
       }
@@ -2340,13 +2340,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "An empty 20 kg bar may be too heavy to start with, so some exercises use dumbbells or machines."
+            "value" : "An empty %(bar)@ bar may be too heavy to start with, so some exercises use dumbbells or machines."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пустой гриф 20 кг может быть слишком тяжёлым для начала, поэтому часть упражнений с гантелями или на тренажёрах."
+            "value" : "Пустой гриф %(bar)@ может быть слишком тяжёлым для начала, поэтому часть упражнений с гантелями или на тренажёрах."
           }
         }
       }
@@ -2859,13 +2859,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You can change this at any time: Plan, then Privacy."
+            "value" : "You can change this at any time: the gear on Today, then Privacy."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Это можно изменить в любой момент: «План», затем «Приватность»."
+            "value" : "Это можно изменить в любой момент: шестерёнка на экране «Сегодня», затем «Приватность»."
           }
         }
       }
@@ -4621,13 +4621,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The sled is not included. It is often 30–50 kg, so try it empty first."
+            "value" : "The sled is not included. It is often heavy, so try it empty first."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вес платформы не входит. Часто это 30–50 кг, поэтому сначала попробуйте её пустой."
+            "value" : "Вес платформы не входит. Часто она тяжёлая, поэтому сначала попробуйте её пустой."
           }
         }
       }
@@ -5562,6 +5562,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вес"
+          }
+        }
+      }
+    },
+    "onboarding.choose" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать"
+          }
+        }
+      }
+    },
+    "onboarding.creating" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creating your program"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Составляем программу"
           }
         }
       }
@@ -7863,6 +7897,23 @@
         }
       }
     },
+    "summary.details" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All sets"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все подходы"
+          }
+        }
+      }
+    },
     "swap.barNo" : {
       "comment" : "Keeps the current exercise.",
       "extractionState" : "manual",
@@ -7888,13 +7939,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Can you lift an empty 20 kg bar in this exercise with good form?"
+            "value" : "Can you lift an empty %(bar)@ bar in this exercise with good form?"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Поднимете пустой гриф 20 кг в этом упражнении с хорошей техникой?"
+            "value" : "Поднимете пустой гриф %(bar)@ в этом упражнении с хорошей техникой?"
           }
         }
       }
@@ -7913,24 +7964,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Да"
-          }
-        }
-      }
-    },
-    "swap.help" : {
-      "comment" : "What a swap changes.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Same muscles, most similar first, and suited to the areas you protect. Your plan uses the new exercise on this day from now on. Earlier results stay."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Те же мышцы, сначала самые похожие, с учётом того, что вы бережёте. Новое упражнение останется в плане этого дня. Прежние результаты сохранятся."
           }
         }
       }
@@ -8037,6 +8070,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Замена упражнения"
+          }
+        }
+      }
+    },
+    "swap.onlyToday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only today"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Только сегодня"
+          }
+        }
+      }
+    },
+    "swap.inPlan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In my plan"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В моём плане"
+          }
+        }
+      }
+    },
+    "swap.helpOnlyToday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Same muscles, most similar first, and suited to the areas you protect. Your plan stays as it is."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Те же мышцы, сначала самые похожие, с учётом того, что вы бережёте. План не изменится."
+          }
+        }
+      }
+    },
+    "swap.helpInPlan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Same muscles, most similar first, and suited to the areas you protect. Your plan uses the new exercise on this day from now on. Earlier results stay."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Те же мышцы, сначала самые похожие, с учётом того, что вы бережёте. Новое упражнение останется в плане этого дня. Прежние результаты сохранятся."
           }
         }
       }
@@ -8361,6 +8462,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Неделя %1$(finished)lld завершена. Неделя %2$(week)lld начнётся, когда вы будете готовы."
+          }
+        }
+      }
+    },
+    "today.trainingDay" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planned for %(day)@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запланирована на %(day)@"
           }
         }
       }
@@ -8975,24 +9093,6 @@
         }
       }
     },
-    "workout.finishShort" : {
-      "comment" : "Short toolbar button that ends the workout.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Finish"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Завершить"
-          }
-        }
-      }
-    },
     "workout.hintOpen" : {
       "comment" : "VoiceOver hint.",
       "extractionState" : "manual",
@@ -9108,13 +9208,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This needs a 10 or 15 kg bar. If you have none, skip this exercise."
+            "value" : "This needs a bar lighter than the usual %(bar)@. If you have none, skip this exercise."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Для этого веса нужен гриф 10 или 15 кг. Если его нет, пропустите упражнение."
+            "value" : "Для этого веса нужен гриф легче обычного, который весит %(bar)@. Если его нет, пропустите упражнение."
           }
         }
       }
@@ -9605,6 +9705,74 @@
         }
       }
     },
+    "workout.markRemoved" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mark removed"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отметка снята"
+          }
+        }
+      }
+    },
+    "workout.markBringBack" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bring back"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вернуть"
+          }
+        }
+      }
+    },
+    "workout.corrected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save changes"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить изменения"
+          }
+        }
+      }
+    },
+    "workout.menu" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More actions"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Другие действия"
+          }
+        }
+      }
+    },
     "day.leftOutForTime" : {
       "comment" : "Used in the app as: day.leftOutForTime",
       "extractionState" : "manual",
@@ -9637,6 +9805,499 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Модель: пока точнее прошлого результата. Она только записывает и ничего не меняет."
+          }
+        }
+      }
+    },
+    "number.save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить"
+          }
+        }
+      }
+    },
+    "number.cancel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отмена"
+          }
+        }
+      }
+    },
+    "planReady.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your plan is ready"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "План готов"
+          }
+        }
+      }
+    },
+    "planReady.days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(days)lld workouts a week: %(split)@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тренировок в неделю: %(days)lld. %(split)@"
+          }
+        }
+      }
+    },
+    "planReady.equipmentBeginner" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostly machines and dumbbells, because you are starting out"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В основном тренажёры и гантели, потому что вы только начинаете"
+          }
+        }
+      }
+    },
+    "planReady.equipment" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exercises and weights for your level"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Упражнения и веса под ваш уровень"
+          }
+        }
+      }
+    },
+    "planReady.protected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chosen to protect: %(areas)@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Упражнения подобраны так, чтобы беречь: %(areas)@"
+          }
+        }
+      }
+    },
+    "planReady.nothingProtected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No areas to protect. If something hurts, tap Adjust"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Беречь ничего не нужно. Если что-то заболит, нажмите «Скорректировать»"
+          }
+        }
+      }
+    },
+    "planReady.start" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To the first workout"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "К первой тренировке"
+          }
+        }
+      }
+    },
+    "settings.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки"
+          }
+        }
+      }
+    },
+    "settings.units" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weight units"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Единицы веса"
+          }
+        }
+      }
+    },
+    "settings.unitsHelp" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose what is written on the weights in your gym."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите то, что написано на весах в вашем зале."
+          }
+        }
+      }
+    },
+    "settings.yourData" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your data and plan"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваши данные и план"
+          }
+        }
+      }
+    },
+    "unit.kilograms" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kilograms"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Килограммы"
+          }
+        }
+      }
+    },
+    "unit.pounds" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pounds"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фунты"
+          }
+        }
+      }
+    },
+    "weekday.monday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mon"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пн"
+          }
+        }
+      }
+    },
+    "weekday.tuesday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tue"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вт"
+          }
+        }
+      }
+    },
+    "weekday.wednesday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wed"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ср"
+          }
+        }
+      }
+    },
+    "weekday.thursday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thu"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чт"
+          }
+        }
+      }
+    },
+    "weekday.friday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fri"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пт"
+          }
+        }
+      }
+    },
+    "weekday.saturday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sat"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сб"
+          }
+        }
+      }
+    },
+    "weekday.sunday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sun"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вс"
+          }
+        }
+      }
+    },
+    "reminder.days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Training days"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дни тренировок"
+          }
+        }
+      }
+    },
+    "reminder.daysHelp" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional. A missed day changes nothing, the next workout simply waits for you."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Можно не выбирать. Пропущенный день ничего не меняет, следующая тренировка просто подождёт."
+          }
+        }
+      }
+    },
+    "reminder.switch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remind me"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напоминать"
+          }
+        }
+      }
+    },
+    "reminder.time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Время"
+          }
+        }
+      }
+    },
+    "reminder.refused" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications are off for PocketRep. You can allow them in the Settings app."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уведомления для PocketRep выключены. Их можно разрешить в приложении «Настройки»."
+          }
+        }
+      }
+    },
+    "reminder.alertTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Training day"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "День тренировки"
+          }
+        }
+      }
+    },
+    "reminder.alertBody" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your next workout is ready."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следующая тренировка готова."
           }
         }
       }

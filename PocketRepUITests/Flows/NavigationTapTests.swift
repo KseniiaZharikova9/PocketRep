@@ -81,11 +81,12 @@ final class NavigationTapTests: XCTestCase {
             app.back()
             try app.expectTitle(.tabToday)
         }
-        app.open(.plan)
+        app.openSettings()
+        app.photo("settings")
         app.tap(.sources)
         try app.expectTitle(.sourcesTitle)
         app.back()
-        try app.expectTitle(.tabPlan)
+        try app.expectTitle(.settingsTitle)
     }
 
     /// Every question has a way back, and the last one leads to the plan settings.

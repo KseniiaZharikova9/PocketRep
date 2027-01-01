@@ -67,6 +67,7 @@
 			membershipExceptions = (
 				App/UITestSupport/ElementID.swift,
 				App/UITestSupport/SampleKey.swift,
+				Domain/Models/WeightUnit.swift,
 				Features/Adjust/AdjustTopic.swift,
 				Resources/Localization/AppLanguage.swift,
 				Resources/Localization/Units.swift,

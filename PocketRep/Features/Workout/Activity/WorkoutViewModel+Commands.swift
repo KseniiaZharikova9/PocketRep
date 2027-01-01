@@ -17,7 +17,9 @@ extension WorkoutViewModel {
         case .startWalk: startWalk()
         case .finishWalk: endWalk(.done)
         case .skipWalk: endWalk(.skipped)
-        case .completeSet: completeSet()
+        case .completeSet:
+            if correctsDoneSet { closeSet() }
+            completeSet()
         case .nextExercise: goToNext()
         case .extendRest: extendRest()
         case .skipRest: endRest()

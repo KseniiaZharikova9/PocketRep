@@ -11,15 +11,12 @@ final class SampleApp {
     private static let briefPatience: TimeInterval = 3
     private static let briefPause: TimeInterval = 0.5
     private static let mostSwipes = 12
-    private static let briefSwipes = 2
-    private static let shortDrag: CGFloat = 60
     private static let mostPages = 30
     /// From above the fixed buttons to below the top bar. Shorter than what is in sight, so no card is passed unseen.
     private static let pageDragStart = CGVector(dx: 0.5, dy: 0.75)
     private static let pageDragEnd = CGVector(dx: 0.5, dy: 0.25)
     /// Buttons fixed to the bottom cover what is below this part of the screen.
     private static let clearShare = 0.85
-    private static let sightShare = 0.96
     private static let backButton = "BackButton"
     private static let homeScreen = "com.apple.springboard"
     private static let textSizeKey = "-UIPreferredContentSizeCategoryName"
@@ -61,15 +58,38 @@ final class SampleApp {
         CatalogText(language: language.rawValue, locale: language.locale, bundle: Bundle(for: SampleApp.self))
     }
 
-    /// Uses the menu of the app. From here on, texts are expected in the new language.
+    /// In the settings on Today, or in the menu of the first screen. From here on, texts are expected in the new language.
     func change(to language: AppLanguage) throws {
-        tapInFront(.languageMenu)
-        // The system does not pass identifiers on to the rows of a menu.
-        let choice = app.buttons[try text(language == .english ? .languageEnglish : .languageRussian)].firstMatch
-        wait(for: choice)
-        choice.tap()
+        if exists(.languageMenu) {
+            tapInFront(.languageMenu)
+            try tapMenuRow(language == .english ? .languageEnglish : .languageRussian)
+        } else {
+            tapInFront(.settings)
+            tap(.languageChoice(language.rawValue))
+            tapInFront(.closeSettings)
+            waitUntilGone(.closeSettings)
+        }
         self.language = language
         text = Self.text(language)
+    }
+
+    /// The system does not pass identifiers on to the rows of a menu.
+    func tapMenuRow(_ title: LocalizedStringResource) throws {
+        let row = app.buttons[try text(title)].firstMatch
+        wait(for: row)
+        row.tap()
+    }
+
+    func openSettings() {
+        open(.today)
+        tapInFront(.settings)
+        wait(for: .closeSettings)
+    }
+
+    func startOver() {
+        openSettings()
+        tap(.startOver)
+        tapInFront(.confirmStartOver)
     }
 
     // MARK: Find
@@ -154,22 +174,14 @@ final class SampleApp {
         element.tap()
     }
 
-    /// Scrolls from the top, and only until the button is in sight at the bottom.
-    func tapLow(_ id: ElementID) {
-        let element = button(id)
-        for _ in 0..<Self.briefSwipes { app.swipeDown(velocity: .fast) }
-        for _ in 0..<Self.mostSwipes where !(element.isHittable && element.frame.maxY < app.frame.maxY * Self.sightShare) {
-            drag(by: -Self.shortDrag)
+    /// Until the page does not move any more. The button is a part of it.
+    func scrollToTheEnd(_ id: ElementID) {
+        var before = CGRect.null
+        for _ in 0..<Self.mostSwipes where before != button(id).frame {
+            before = button(id).frame
+            app.swipeUp(velocity: .fast)
         }
-        element.tap()
-    }
-
-    /// Moves the page with the finger and leaves it there.
-    func drag(by distance: CGFloat) {
-        let middle = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-        middle.press(
-            forDuration: 0, thenDragTo: middle.withOffset(CGVector(dx: 0, dy: distance)), withVelocity: .slow,
-            thenHoldForDuration: Self.briefPause)
+        waitUntilStill(id)
     }
 
     /// For alerts, dialogs and bars, which do not scroll.
@@ -243,7 +255,9 @@ final class SampleApp {
 
     func wait(for id: ElementID) { wait(for: element(id)) }
 
-    func waitUntilGone(_ id: ElementID) { XCTAssert(button(id).waitForNonExistence(timeout: Self.patience), id.name) }
+    func waitUntilGone(_ id: ElementID, timeout: TimeInterval = SampleApp.patience) {
+        XCTAssert(button(id).waitForNonExistence(timeout: timeout), id.name)
+    }
 
     /// Until nothing moves it any more.
     func waitUntilStill(_ id: ElementID) {
