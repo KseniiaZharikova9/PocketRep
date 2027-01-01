@@ -5548,24 +5548,6 @@
         }
       }
     },
-    "onboarding.step.setup" : {
-      "comment" : "Title of the step with equipment, limits and health.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your setup"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Условия"
-          }
-        }
-      }
-    },
     "onboarding.step.training" : {
       "comment" : "Title of the step with goal, experience and days.",
       "extractionState" : "manual",
@@ -5632,6 +5614,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Составляем программу"
+          }
+        }
+      }
+    },
+    "onboarding.areasToProtect.help" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose only if something hurts or was injured."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите, только если что-то болит или была травма."
           }
         }
       }
@@ -9556,7 +9555,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дальше"
+            "value" : "Пропустить"
           }
         }
       }

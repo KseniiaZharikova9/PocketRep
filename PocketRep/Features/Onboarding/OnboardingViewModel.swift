@@ -102,7 +102,6 @@ extension OnboardingStep {
         switch self {
         case .aboutYou: [.sex, .age, .height, .weight]
         case .training: [.goal, .experience]
-        case .setup: []
         }
     }
 }

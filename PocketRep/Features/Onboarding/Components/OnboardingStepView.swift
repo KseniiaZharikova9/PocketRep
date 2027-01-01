@@ -13,7 +13,6 @@ struct OnboardingStepView: View {
             switch step {
             case .aboutYou: AboutYouQuestions(model: model)
             case .training: TrainingQuestions(model: model)
-            case .setup: SetupQuestions(model: model)
             }
             // At accessibility sizes a pinned bar would cover half the screen, so the action ends the page instead.
             if dynamicTypeSize.isAccessibilitySize { action }
@@ -105,17 +104,11 @@ private struct TrainingQuestions: View {
                 options: UserProfile.daysChoices, title: { .onboardingDayCount(days: $0) },
                 isSelected: { model.profile.daysPerWeek == $0 }, onTap: { model.profile.daysPerWeek = $0 })
         }
-    }
-}
-
-private struct SetupQuestions: View {
-    @Bindable var model: OnboardingViewModel
-
-    var body: some View {
         CardSection(title: .onboardingAreasToProtect) {
             ChipGroup(
                 options: Limitation.allCases, title: \.title,
                 isSelected: model.profile.limitations.contains, onTap: { model.toggle($0) })
+            Note(text: .onboardingAreasToProtectHelp)
         }
         Note(text: .safetyAskDoctor)
     }

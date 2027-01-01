@@ -93,7 +93,7 @@ struct ScreenPhotoTests {
                     ReminderService(store: ForgettingReminderStore(), alerts: ReminderAlerts(logger: .test), language: language)),
             as: "3-settings" + suffix, text: text, language)
         try await save(
-            await onboarding(steps, language, error: .generationFailed), as: "2-step3-error" + suffix, text: text, language, scroll: true)
+            await onboarding(steps, language, error: .generationFailed), as: "2-step2-error" + suffix, text: text, language, scroll: true)
         try await save(
             TodayView(
                 coordinator: TodayCoordinator(), store: store, workoutCoordinator: workoutCoordinator, workoutBuilder: workoutBuilder,

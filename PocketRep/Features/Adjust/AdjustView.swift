@@ -26,7 +26,10 @@ struct AdjustView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { closeButton }
             .navigationDestination(for: AdjustRoute.self) { route in
-                destination(route).toolbar { closeButton }
+                destination(route).toolbar {
+                    // The answer has its own button to close, which also remembers what was decided.
+                    if !route.isResult { closeButton }
+                }
             }
         }
     }

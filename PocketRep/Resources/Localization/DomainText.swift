@@ -84,7 +84,6 @@ extension OnboardingStep {
         switch self {
         case .aboutYou: .onboardingStepAboutYou
         case .training: .onboardingStepTraining
-        case .setup: .onboardingStepSetup
         }
     }
 }

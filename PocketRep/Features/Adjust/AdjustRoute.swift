@@ -4,4 +4,8 @@ enum AdjustRoute: Hashable {
     case exercises(hurts: Bool)
     case alternatives(Exercise.ID, hurts: Bool)
     case result(AdjustOption, hurts: Bool)
+
+    var isResult: Bool {
+        if case .result = self { true } else { false }
+    }
 }

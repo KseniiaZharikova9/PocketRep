@@ -86,7 +86,8 @@ struct ExerciseHistoryView: View {
         }
         .chartYScale(domain: .automatic(includesZero: false))
         .chartYAxis {
-            AxisMarks { mark in
+            // Repetitions and seconds are whole, so a line between two of them would repeat a number.
+            AxisMarks(values: showsWeight ? .automatic : .automatic(minimumStride: 1)) { mark in
                 AxisGridLine().foregroundStyle(Palette.control)
                 AxisValueLabel { if let value = mark.as(Double.self) { Text(axis(value)).captionColor() } }
             }
