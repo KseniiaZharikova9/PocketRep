@@ -15,7 +15,7 @@ struct EmptyBarQuestionsView: View {
                 Note(text: .barCheckHelp)
                 ForEach(checks) { check in
                     Toggle(isOn: isConfirmed(check.id)) { Text(check.exercise.name).font(Typography.rowTitle) }
-                        .tint(.green)
+                        .tint(Palette.switchOn)
                         .card()
                 }
             }

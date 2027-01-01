@@ -9,6 +9,7 @@ struct PrivacyView: View {
             Text(.privacyOnDevice).font(Typography.rowTitle).card()
             if diagnostics.isAvailable {
                 Toggle(isOn: isAllowed) { Text(.diagnosticsAllow).font(Typography.rowTitle) }
+                    .tint(Palette.switchOn)
                     .elementID(.diagnosticsSwitch)
                     .card()
                 Note(text: .diagnosticsMessage)

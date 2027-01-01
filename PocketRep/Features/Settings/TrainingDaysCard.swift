@@ -12,7 +12,7 @@ struct TrainingDaysCard: View {
                 elementID: { .weekday($0.rawValue) }, onTap: reminders.toggle)
             Note(text: .reminderDaysHelp)
             if !reminders.settings.days.isEmpty {
-                Toggle(isOn: isOn) { Text(.reminderSwitch).font(Typography.rowTitle) }.tint(.green).elementID(.reminderSwitch)
+                Toggle(isOn: isOn) { Text(.reminderSwitch).font(Typography.rowTitle) }.tint(Palette.switchOn).elementID(.reminderSwitch)
                 if reminders.settings.isOn {
                     DatePicker(selection: time, displayedComponents: .hourAndMinute) { Text(.reminderTime).font(Typography.rowTitle) }
                 }

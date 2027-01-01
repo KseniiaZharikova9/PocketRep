@@ -15,5 +15,7 @@ enum Palette {
     static let guide = Color(.guide)
     /// The guide on the light card.
     static let onAccentGuide = Color(.onAccentGuide)
+    /// A switch that is on. Grey enough for its white knob to stand out.
+    static let switchOn = Color(.switchOn)
     static let error = Color.red
 }

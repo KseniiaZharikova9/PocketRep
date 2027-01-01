@@ -28,4 +28,13 @@ struct PaletteTests {
             #expect((values[1] + 0.05) / (values[0] + 0.05) >= Self.leastContrast, "\(text) on \(surface)")
         }
     }
+
+    /// Parts of a control need at least 3 : 1.
+    @Test(arguments: [UIAccessibilityContrast.normal, .high])
+    func aSwitchThatIsOnStandsOut(contrast: UIAccessibilityContrast) {
+        for other in [Color.white, Palette.card] {
+            let values = [luminance(Palette.switchOn, contrast), luminance(other, contrast)].sorted()
+            #expect((values[1] + 0.05) / (values[0] + 0.05) >= 3, "\(other)")
+        }
+    }
 }
