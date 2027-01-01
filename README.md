@@ -18,7 +18,7 @@ An iOS 27 strength coach that works entirely on the device. Only diagnostics can
 
 A small **model** on the device chooses the exercises of a new plan. It was trained on programmes from open research articles. **Rules** decide what it may choose from and check the result, and they alone set the days, the order, the sets, the weights and the walks. No coach has reviewed the model, and being close to the programmes of studies does not prove better results. The exact numbers of sets and repetitions are the judgement of this project, based on the sources in the app. Starting weights are conservative estimates, not medical or professional advice.
 
-Two small models are in the local package `PocketRepAI`. One chooses the exercises of a new plan and puts the choices for a swap in order, after the same movement. When it cannot be used, or its plan does not pass the check, the rules make the plan alone. The other only records its forecast beside every result and changes nothing: all weights come from the rules. The [README of the package](Packages/PocketRepAI/README.md) says what they do and do not do.
+Two small models are in a package of their own, [PocketRepAI](https://github.com/KseniiaZharikova9/PocketRepAI). One chooses the exercises of a new plan and puts the choices for a swap in order, after the same movement. When it cannot be used, or its plan does not pass the check, the rules make the plan alone. The other only records its forecast beside every result and changes nothing: all weights come from the rules. Its README says what they do and do not do, and its [list of versions](https://github.com/KseniiaZharikova9/PocketRepAI/blob/main/CHANGELOG.md) what each model learned from.
 
 ![Three screens of the app: Today with the next session, the plan for that day, and the workout with its sets](Docs/Screenshots/screens.png)
 
@@ -51,7 +51,6 @@ App       AppDependencies connects all of them
 | `PocketRepWidgets` | The Live Activity: `Workout` draws the state it gets from the app, `Motion` moves the exercise. |
 | `PocketRepActivity` | What the app and the widget share: the state, the commands and the intent behind the buttons. |
 | `Tools` | Scripts that make the pictures and the font for `Motion`. |
-| `Packages/PocketRepAI` | The two models with their own tests. |
 | `Docs` | Pictures for this page. |
 | `PocketRepTests`, `PocketRepUITests` | The same folders as the app, plus `Support`, `CodeChecks`, `CaseReports` and `LongTerm`. UI tests: `Flows`, `Screens`, `Support`. |
 
@@ -98,7 +97,7 @@ Open `PocketRep.xcodeproj` in Xcode 27 or later, choose the scheme `PocketRep` a
   ```
 
   The folder has to exist. Everybody trains three times: without any question, with a yes to every offer, and with a no. The report has numbers for each exercise: the weights, how long there was no new best, missed repetitions, and assisted exercises that need no help any more. The people and their strength are a simple model, so compare versions of the rules with it, not real people. Strength in it does not depend on the rules, so it cannot show that an offer makes anybody stronger.
-- `swift test` in `Packages/PocketRepAI` runs the tests of the two models without a simulator.
+- The two models have their own tests in [PocketRepAI](https://github.com/KseniiaZharikova9/PocketRepAI). The app uses one exact version of it. To take a new model, change the version under Package Dependencies in Xcode, run the tests, and commit the project together with `Package.resolved`. To try a change before it has a version, drag a local copy of the package into the project in Xcode; it replaces the published one until you remove it.
 
 ## Training log
 
@@ -125,13 +124,13 @@ Crashes, errors, log lines and metrics go to [Sentry](https://sentry.io), if the
 - **No bare numbers.** Values with sources are in `Resources/TrainingData/*.json`. Choices of the app are in `Constants`, visual values are tokens, and a value used by one type is a named constant at its top. `BareNumberTests` reports a new number without a name. Expected values in tests may be plain numbers.
 - **Dark, monochrome, one focus per screen.** Navigation, tabs, sheets and wheels are native, and colour is used only for errors, switches and one muted guide colour. The guide marks small texts, counts and small arrows, never whole buttons or large numbers, and never says anything alone. Every screen must work at the largest text size.
 - **Look at the result.** `ScreenPhotoTests` saves a picture of every screen, also at the largest text size.
-- **One format.** `xcrun swift-format format -i -r PocketRep PocketRepTests PocketRepUITests PocketRepTestSupport Packages` uses `.swift-format`: 140 characters a line.
+- **One format.** `xcrun swift-format format -i -r PocketRep PocketRepTests PocketRepUITests PocketRepTestSupport` uses `.swift-format`: 140 characters a line.
 - **SOLID within MVVM.** One job per type, dependencies passed in, and a protocol only where a second implementation or a test needs it.
 - **No crashes by design.** Errors are typed cases without sentences, shown through the catalog and logged privately. Saved data is never deleted to recover from an error.
 
 ## Stack
 
-Swift 6 language mode, SwiftUI, Observation, SwiftData in a `@ModelActor` with versioned migrations, Swift Charts, Swift Testing, MVVM with coordinators, one local Swift package. The only other dependency is the [Sentry SDK](https://github.com/getsentry/sentry-cocoa) (MIT).
+Swift 6 language mode, SwiftUI, Observation, SwiftData in a `@ModelActor` with versioned migrations, Swift Charts, Swift Testing, MVVM with coordinators. The only dependencies are [PocketRepAI](https://github.com/KseniiaZharikova9/PocketRepAI) and the [Sentry SDK](https://github.com/getsentry/sentry-cocoa) (MIT).
 
 ## Health notice
 
@@ -142,7 +141,7 @@ PocketRep is a personal portfolio project, not a medical device and not medical 
 - **Exercise animations:** made for this app. The body, its rig and skin weights come from the assets of [MakeHuman](https://static.makehumancommunity.org) and [MPFB](https://static.makehumancommunity.org/mpfb.html), which are CC0; part of them was taken from the copy inside [Anny](https://github.com/naver/anny) by NAVER. The gym machines are generic models without brands. The technique was compared with published guides, but no human trainer has reviewed it.
 - **Starting weights:** one source is the data of "Long-term time-course of strength adaptation to minimal dose resistance training" by James Steele, James Fisher, Jürgen Giessing, Patroklos Androulakis-Korakakis, Milo Wolf, Bram Kroeske and Rob Reuters, with training logs of fit20 International BV ([OSF](https://osf.io/jn6ay/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Changes: only percentiles of first sessions were calculated for this app, and the data itself is not here. The authors have not reviewed or endorsed the app. All sources are in `StartingWeights.json`.
 - **Rules:** the sources are listed in the app under "Sources", and in the JSON files of `Resources/TrainingData`.
-- **The two models:** data and licences are in the [README of the package](Packages/PocketRepAI/README.md). The 1,219 articles behind the choice of exercises are credited in [ProgrammeSources.csv](Packages/PocketRepAI/ProgrammeSources.csv).
+- **The two models:** data and licences are in the [README of PocketRepAI](https://github.com/KseniiaZharikova9/PocketRepAI#data-and-credits). The 1,219 articles behind the choice of exercises are credited in its [ProgrammeSources.csv](https://github.com/KseniiaZharikova9/PocketRepAI/blob/2.0.0/ProgrammeSources.csv).
 
 The raw research data and the training scripts are not in this repository.
 

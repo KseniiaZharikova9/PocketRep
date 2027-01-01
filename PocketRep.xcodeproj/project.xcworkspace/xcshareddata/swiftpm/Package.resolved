@@ -1,6 +1,15 @@
 {
-  "originHash" : "30316d6fabfcd5d8d2ad6d26cabf75ae6b5c872e75bbd99f783ed00330098b97",
+  "originHash" : "a3a71eeaad2ff1f3ef6a98fd9c829593010a5c38dbbab37ba893c30c7f8b341a",
   "pins" : [
+    {
+      "identity" : "pocketrepai",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/KseniiaZharikova9/PocketRepAI.git",
+      "state" : {
+        "revision" : "76beaa626957cd329b325868acae118676f5f404",
+        "version" : "2.0.0"
+      }
+    },
     {
       "identity" : "sentry-cocoa",
       "kind" : "remoteSourceControl",

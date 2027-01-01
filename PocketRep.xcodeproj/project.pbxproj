@@ -333,7 +333,7 @@
 			);
 			mainGroup = A1C0AC400000000000000004;
 			packageReferences = (
-				A1C0AC400000000000000070 /* XCLocalSwiftPackageReference "Packages/PocketRepAI" */,
+				A1C0AC400000000000000070 /* XCRemoteSwiftPackageReference "PocketRepAI" */,
 				A1C0AC400000000000000090 /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -683,14 +683,15 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCLocalSwiftPackageReference section */
-		A1C0AC400000000000000070 /* XCLocalSwiftPackageReference "Packages/PocketRepAI" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = Packages/PocketRepAI;
-		};
-/* End XCLocalSwiftPackageReference section */
-
 /* Begin XCRemoteSwiftPackageReference section */
+		A1C0AC400000000000000070 /* XCRemoteSwiftPackageReference "PocketRepAI" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/KseniiaZharikova9/PocketRepAI.git";
+			requirement = {
+				kind = exactVersion;
+				version = 2.0.0;
+			};
+		};
 		A1C0AC400000000000000090 /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/getsentry/sentry-cocoa.git";
@@ -704,10 +705,12 @@
 /* Begin XCSwiftPackageProductDependency section */
 		A1C0AC400000000000000071 /* PersonalAbility */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = A1C0AC400000000000000070 /* XCRemoteSwiftPackageReference "PocketRepAI" */;
 			productName = PersonalAbility;
 		};
 		A1C0AC400000000000000072 /* MovementChoice */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = A1C0AC400000000000000070 /* XCRemoteSwiftPackageReference "PocketRepAI" */;
 			productName = MovementChoice;
 		};
 		A1C0AC400000000000000091 /* SentrySPM */ = {

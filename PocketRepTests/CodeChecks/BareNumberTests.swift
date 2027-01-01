@@ -3,7 +3,7 @@ import Testing
 
 /// Every number with a meaning has a name. This reports a new one that does not.
 struct BareNumberTests {
-    private static let folders = [ProjectFolder.app, ProjectFolder.widgets, ProjectFolder.activity, ProjectFolder.package]
+    private static let folders = [ProjectFolder.app, ProjectFolder.widgets, ProjectFolder.activity]
     private static let numbersThatNeedNoName: Set<String> = ["0", "1", "0.0", "1.0"]
 
     private struct Finding: Equatable, CustomStringConvertible {
