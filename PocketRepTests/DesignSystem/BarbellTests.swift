@@ -20,6 +20,20 @@ extension OneAtATime {
             }
         }
 
+        /// Draws nothing until the test says so.
+        @MainActor private final class WaitingArtist {
+            private(set) var sizes: [CGSize] = []
+            private var drawings: [CheckedContinuation<CGImage, Never>] = []
+
+            func draw(_ size: CGSize) async throws -> CGImage {
+                sizes.append(size)
+                return await withCheckedContinuation { drawings.append($0) }
+            }
+
+            /// - Parameter number: in the order of the sizes.
+            func finish(_ number: Int, with picture: CGImage) { drawings[number].resume(returning: picture) }
+        }
+
         private static let size = CGSize(width: 300, height: 130)
         private static let otherSize = CGSize(width: 300, height: 200)
         /// A busy computer needs long for the first picture.
@@ -40,6 +54,23 @@ extension OneAtATime {
                     .environment(\._accessibilityReduceMotion, reducesMotion))
         }
 
+        private func emptyPicture() throws -> CGImage {
+            let format = UIGraphicsImageRendererFormat()
+            format.scale = 1
+            return try #require(UIGraphicsImageRenderer(size: CGSize(width: 1, height: 1), format: format).image { _ in }.cgImage)
+        }
+
+        /// Returns when the stage knows the size, not when the picture is drawn.
+        private func ask(_ stage: BarbellStage, for size: CGSize?) async throws -> Task<Void, Never> {
+            var isAsked = false
+            let task = Task {
+                isAsked = true
+                await stage.drawPicture(size: size)
+            }
+            try await wait(until: { isAsked }, "the stage is asked")
+            return task
+        }
+
         /// Shows the view on the phone for as long as `look` takes.
         private func show(_ view: AnyView, _ look: (UIHostingController<AnyView>) async throws -> Void) async throws {
             guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first else { throw NoScene() }
@@ -58,7 +89,7 @@ extension OneAtATime {
                 try await wait(until: { stage.picture != nil }, "the picture comes")
                 #expect(stage.hasTurned && !stage.hasScene)
                 try await wait(until: { stage.turningBarbell == nil }, "the scene goes")
-                #expect(artist.sizes.count == 1)
+                #expect(artist.sizes.count == 1, "drawn: \(artist.sizes)")
             }
         }
 
@@ -80,6 +111,7 @@ extension OneAtATime {
                 host.rootView = barbell(stage)
                 try await wait(until: { stage.picture != nil }, "the picture comes")
                 #expect(stage.turningBarbell == nil)
+                #expect(artist.sizes.count == 1, "drawn: \(artist.sizes)")
             }
         }
 
@@ -89,11 +121,56 @@ extension OneAtATime {
             let second = CGSize(width: Self.otherSize.width * Self.pixelsPerPoint, height: Self.otherSize.height * Self.pixelsPerPoint)
             await stage.drawPicture(size: first)
             await stage.drawPicture(size: first)
-            #expect(artist.sizes == [first])
+            #expect(artist.sizes == [first], "drawn: \(artist.sizes)")
             try await show(barbell(stage, size: Self.otherSize)) { _ in
                 try await wait(until: { stage.picture?.height == Int(second.height) }, "a picture of the new size comes")
-                #expect(artist.sizes == [first, second])
+                #expect(artist.sizes == [first, second], "drawn: \(artist.sizes)")
             }
+        }
+
+        @Test func comingBackDuringTheDrawingStartsNoOther() async throws {
+            let artist = WaitingArtist(), stage = BarbellStage(hasScene: false, draw: artist.draw), picture = try emptyPicture()
+            let left = try await ask(stage, for: Self.size)
+            try await wait(until: { artist.sizes.count == 1 }, "the drawing starts")
+            left.cancel()
+            let back = try await ask(stage, for: Self.size)
+            artist.finish(0, with: picture)
+            await back.value
+            #expect(stage.picture === picture)
+            #expect(artist.sizes == [Self.size], "drawn: \(artist.sizes)")
+        }
+
+        @Test func aPictureOfAnOldSizeIsNotShown() async throws {
+            let artist = WaitingArtist(), stage = BarbellStage(hasScene: false, draw: artist.draw)
+            let old = try emptyPicture(), new = try emptyPicture()
+            let before = try await ask(stage, for: Self.size)
+            try await wait(until: { artist.sizes.count == 1 }, "the first drawing starts")
+            let after = try await ask(stage, for: Self.otherSize)
+            try await wait(until: { artist.sizes.count == 2 }, "the second drawing starts")
+            artist.finish(1, with: new)
+            await after.value
+            #expect(stage.picture === new)
+            artist.finish(0, with: old)
+            await before.value
+            #expect(stage.picture === new)
+            #expect(artist.sizes == [Self.size, Self.otherSize], "drawn: \(artist.sizes)")
+        }
+
+        /// In the background the phone draws nothing, so what was begun there may be empty.
+        @Test func aPictureBegunBeforeTheBackgroundIsDrawnAgain() async throws {
+            let artist = WaitingArtist(), stage = BarbellStage(hasScene: false, draw: artist.draw)
+            let begun = try emptyPicture(), whole = try emptyPicture()
+            let before = try await ask(stage, for: Self.size)
+            try await wait(until: { artist.sizes.count == 1 }, "the first drawing starts")
+            await stage.drawPicture(size: nil)
+            artist.finish(0, with: begun)
+            await before.value
+            #expect(stage.picture == nil && !stage.hasFailed)
+            let after = try await ask(stage, for: Self.size)
+            try await wait(until: { artist.sizes.count == 2 }, "the second drawing starts")
+            artist.finish(1, with: whole)
+            await after.value
+            #expect(stage.picture === whole)
         }
 
         @Test func thePictureShowsTheBarbellAndNothingBehindIt() async throws {

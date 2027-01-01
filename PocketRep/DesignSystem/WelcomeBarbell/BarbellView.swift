@@ -28,7 +28,7 @@ struct BarbellView: View {
             }
             .onChange(of: reduceMotion, initial: true) { if reduceMotion { stage.skipTurn() } }
             .onDisappear { stage.skipTurn() }
-            .task(id: pictureSize) { if let pictureSize { await stage.drawPicture(size: pictureSize) } }
+            .task(id: pictureSize) { await stage.drawPicture(size: pictureSize) }
             .accessibilityHidden(true)
             .allowsHitTesting(false)
     }

@@ -16,6 +16,13 @@ final class BarbellStage {
         case symbol
     }
 
+    private final class Drawing {
+        let size: CGSize
+        var task: Task<Void, Never>?
+
+        init(size: CGSize) { self.size = size }
+    }
+
     private(set) var picture: CGImage?
     /// The scene stays until the picture takes its place. Once it was left, it does not come back.
     private(set) var hasScene: Bool
@@ -25,6 +32,7 @@ final class BarbellStage {
     @ObservationIgnored private(set) weak var turningBarbell: Entity?
     @ObservationIgnored private var turnEnd: EventSubscription?
     @ObservationIgnored private var drawnSize: CGSize?
+    @ObservationIgnored private var drawing: Drawing?
     @ObservationIgnored private let draw: Draw
 
     init(hasScene: Bool = true, draw: @escaping Draw = BarbellPicture.draw) {
@@ -59,18 +67,40 @@ final class BarbellStage {
         turnEnd = nil
     }
 
-    /// - Parameter size: in pixels.
-    func drawPicture(size: CGSize) async {
-        guard size != drawnSize else { return }
-        do {
-            let drawn = try await draw(size)
-            guard !Task.isCancelled else { return }
+    /// One drawing for each size. Whoever asks for the size that is being drawn waits for it, also after leaving and coming back.
+    /// - Parameter size: in pixels. Nil when no picture is needed or can be drawn. What is being drawn then is not used.
+    func drawPicture(size: CGSize?) async {
+        if drawing?.size != size {
+            drawing?.task?.cancel()
+            drawing = nil
+        }
+        guard let size, size != drawnSize else { return }
+        let current = drawing ?? start(size)
+        await current.task?.value
+    }
+
+    private func start(_ size: CGSize) -> Drawing {
+        let new = Drawing(size: size)
+        drawing = new
+        // Not a part of the task that asks, because that one ends whenever the view is out of sight for a moment.
+        new.task = Task { await finish(new) }
+        return new
+    }
+
+    private func finish(_ current: Drawing) async {
+        let result: Result<CGImage, any Error>
+        do { result = .success(try await draw(current.size)) } catch { result = .failure(error) }
+        // Another size may be needed by now.
+        guard drawing === current else { return }
+        drawing = nil
+        switch result {
+        case .success(let drawn):
             picture = drawn
-            drawnSize = size
+            drawnSize = current.size
             skipTurn()
-        } catch {
+        case .failure:
             // An older picture or the turned scene stays. Without them there is nothing to show but the symbol.
-            if !Task.isCancelled, picture == nil, !hasScene { hasFailed = true }
+            if picture == nil, !hasScene { hasFailed = true }
         }
     }
 }
