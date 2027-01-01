@@ -39,7 +39,7 @@ private struct DemoClip: View {
     let exercise: Exercise
     @Environment(\.locale) private var locale
     let url: URL
-    /// Made when the clip is first seen and released with the screen. Making it in `init` would add a player on every redraw.
+    /// Loaded when the clip is first seen and released when its card is gone. Making it in `init` would add a player on every redraw.
     @State private var video: LoopingVideoPlayer?
     @State private var isVisible = false
     @State private var isLowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
@@ -81,11 +81,8 @@ private struct DemoClip: View {
             .accessibilityValue(Text(wantsToPlay ? .demoPlaying : .demoPaused))
             .accessibilityHint(Text(wantsToPlay ? .demoHintPause : .demoHintPlay))
             .accessibilityAddTraits([.isButton, .isImage])
-            .onScrollVisibilityChange { visible in
-                if visible, video == nil { video = LoopingVideoPlayer(url: url) }
-                isVisible = visible
-                video?.isPlaying = plays
-            }
+            .onScrollVisibilityChange { isVisible = $0 }
+            .task(id: isVisible) { if isVisible { await loadVideo() } }
             .onDisappear {
                 isVisible = false
                 video?.stop()
@@ -95,9 +92,19 @@ private struct DemoClip: View {
             .onReceive(NotificationCenter.default.publisher(for: .NSProcessInfoPowerStateDidChange).receive(on: RunLoop.main)) { _ in
                 isLowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
             }
-            .task(id: video.map(ObjectIdentifier.init)) {
-                if let video, await video.fails() { hasFailed = true }
-            }
+        }
+    }
+
+    private func loadVideo() async {
+        guard video == nil else { return }
+        do {
+            let loaded = try await LoopingVideoPlayer.load(url)
+            guard !Task.isCancelled else { return loaded.stop() }
+            loaded.isPlaying = plays
+            video = loaded
+        } catch {
+            // Scrolled away before the clip was loaded: it is not broken.
+            if !Task.isCancelled { hasFailed = true }
         }
     }
 }

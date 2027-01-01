@@ -25,7 +25,7 @@ final class LanguageTapTests: XCTestCase {
         app.open(.plan)
         try plan.expectDay(week: 3, day: 2)
         app.photo("day")
-        try app.expectNoForeignText("day-screen")
+        try app.expectNoForeignTextToTheEnd("day-screen")
         app.back()
         try app.expectTitle(.planAllWeeks)
         try app.expectNoForeignText("all-weeks-screen")

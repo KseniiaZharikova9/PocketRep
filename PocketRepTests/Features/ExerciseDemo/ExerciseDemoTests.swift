@@ -8,7 +8,7 @@ extension OneAtATime {
         private func clip(_ id: Exercise.ID = "back-squat") throws -> URL { try #require(BundledExerciseDemos().demo(for: id)).video }
 
         @Test func clipsLoopSilentlyAndPause() async throws {
-            let video = LoopingVideoPlayer(url: try clip())
+            let video = try await LoopingVideoPlayer.load(try clip())
             video.isPlaying = true
             try await Task.sleep(for: .seconds(1))
             #expect(video.isPlaying && video.player.isMuted)
@@ -23,8 +23,9 @@ extension OneAtATime {
             #expect(AVAudioSession.sharedInstance().categoryOptions.contains(.mixWithOthers))
             video.isPlaying = false
             #expect(!video.isPlaying)
-            #expect(await !video.fails())
-            #expect(await LoopingVideoPlayer(url: URL.temporaryDirectory.appending(path: "missing.mp4")).fails())
+            await #expect(throws: (any Error).self) {
+                try await LoopingVideoPlayer.load(URL.temporaryDirectory.appending(path: "missing.mp4"))
+            }
         }
 
         /// Every clip of the first workout, played on the device the test runs on.
@@ -35,7 +36,7 @@ extension OneAtATime {
             }
             #expect(ids.count >= 3)
             for id in ids {
-                let video = LoopingVideoPlayer(url: try clip(id))
+                let video = try await LoopingVideoPlayer.load(try clip(id))
                 video.isPlaying = true
                 // A busy computer may need longer to start.
                 for _ in 0..<10 where !(video.player.currentTime().seconds > 0.5) { try await Task.sleep(for: .seconds(0.5)) }
@@ -51,7 +52,7 @@ extension OneAtATime {
         @Test func closedClipsAreReleased() async throws {
             weak var player: AVQueuePlayer?
             for _ in 0..<5 {
-                let video = LoopingVideoPlayer(url: try clip())
+                let video = try await LoopingVideoPlayer.load(try clip())
                 video.isPlaying = true
                 player = video.player
                 try await Task.sleep(for: .milliseconds(100))
@@ -86,7 +87,7 @@ extension OneAtATime {
         /// Two of the newest clips.
         @Test(arguments: ["glute-kickback-machine", "torso-rotation-machine"])
         func newClipsPlay(id: String) async throws {
-            let video = LoopingVideoPlayer(url: try clip(id))
+            let video = try await LoopingVideoPlayer.load(try clip(id))
             video.isPlaying = true
             for _ in 0..<10 where !(video.player.currentTime().seconds > 0.5) { try await Task.sleep(for: .seconds(0.5)) }
             let time = video.player.currentTime().seconds

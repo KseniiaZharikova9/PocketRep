@@ -23,7 +23,10 @@ struct TrainingDayView: View {
             }
             .padding(.bottom, Spacing.small)
             if let walk = model.day.walks?.before { WalkLine(place: .before, walk: walk).card().padding(.bottom, Spacing.large) }
-            ForEach(model.rows) { ExerciseCard(row: $0) }
+            // Each card, and the clip in it, is made when it comes on screen.
+            LazyVStack(alignment: .leading, spacing: Spacing.medium) {
+                ForEach(model.rows) { ExerciseCard(row: $0) }
+            }
             if let walk = model.day.walks?.after { WalkLine(place: .after, walk: walk).card() }
         }
         .bottomAction {

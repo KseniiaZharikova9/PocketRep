@@ -13,6 +13,10 @@ final class SampleApp {
     private static let mostSwipes = 12
     private static let briefSwipes = 2
     private static let shortDrag: CGFloat = 60
+    private static let mostPages = 30
+    /// From above the fixed buttons to below the top bar. Shorter than what is in sight, so no card is passed unseen.
+    private static let pageDragStart = CGVector(dx: 0.5, dy: 0.75)
+    private static let pageDragEnd = CGVector(dx: 0.5, dy: 0.25)
     /// Buttons fixed to the bottom cover what is below this part of the screen.
     private static let clearShare = 0.85
     private static let sightShare = 0.96
@@ -93,6 +97,45 @@ final class SampleApp {
 
     /// All texts between the bars, read at once.
     var readableTexts: [String] { (try? app.scrollViews.firstMatch.snapshot()).map(Self.labels) ?? [] }
+
+    /// All texts from here to the end of the page, also of cards that are made only when they come on screen.
+    func textsToTheEnd() throws -> Set<String> {
+        var texts: Set<String> = []
+        try scrollToTheEnd { page in
+            texts.formUnion(Self.labels(page))
+            return true
+        }
+        return texts
+    }
+
+    /// Scrolls until the text is there. False when the page ends without it.
+    func finds(_ resource: LocalizedStringResource) throws -> Bool {
+        let label = try label(resource)
+        var isFound = false
+        try scrollToTheEnd { _ in
+            isFound = label.exists
+            return !isFound
+        }
+        return isFound
+    }
+
+    /// Looks at the page and scrolls on, until it does not move any more or `goesOn` is false.
+    private func scrollToTheEnd(_ goesOn: (any XCUIElementSnapshot) throws -> Bool) throws {
+        var before: [CGRect]?
+        for _ in 0..<Self.mostPages {
+            let page = try app.scrollViews.firstMatch.snapshot(), places = Self.frames(page)
+            guard try goesOn(page), places != before else { return }
+            before = places
+            app.coordinate(withNormalizedOffset: Self.pageDragStart).press(
+                forDuration: 0, thenDragTo: app.coordinate(withNormalizedOffset: Self.pageDragEnd), withVelocity: .default,
+                thenHoldForDuration: Self.briefPause)
+        }
+        XCTFail("The page has no end")
+    }
+
+    private static func frames(_ element: any XCUIElementSnapshot) -> [CGRect] {
+        (readableTypes.contains(element.elementType) ? [element.frame] : []) + element.children.flatMap(frames)
+    }
 
     /// The weight and the repetitions of a set, as VoiceOver reads them.
     func numbers(in id: ElementID) -> [Double] {
@@ -177,6 +220,14 @@ final class SampleApp {
         for label in labels {
             let words = try text.foreignWords(in: [label])
             if !words.isEmpty { XCTFail("\(place) in \(language): \(label)", file: file, line: line) }
+        }
+    }
+
+    /// The same for a long page, from here to its end.
+    func expectNoForeignTextToTheEnd(_ place: String, file: StaticString = #filePath, line: UInt = #line) throws {
+        try scrollToTheEnd { _ in
+            try expectNoForeignText(place, file: file, line: line)
+            return true
         }
     }
 

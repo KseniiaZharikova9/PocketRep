@@ -17,14 +17,14 @@ final class NavigationTapTests: XCTestCase {
         let app = SampleApp(self, language: language, days: days, finishedWorkouts: done), plan = PlanScreens(app: app)
         plan.openWeeks()
         for week in Self.weeks {
-            var contents: Set<[String]> = []
+            var contents: Set<Set<String>> = []
             for day in 1...days {
                 let index = (week - 1) * days + day - 1
                 plan.openDay(week: week, day: day)
                 try plan.expectDay(week: week, day: day)
-                contents.insert(app.readableTexts)
                 try checkDay(app, isDone: index < done, isLater: week > done / days + 1, isLighter: week == Self.weeks.upperBound)
                 if day == days { app.photo("\(days)-\(week)") }
+                contents.insert(try app.textsToTheEnd())
                 app.back()
                 try app.expectTitle(.planAllWeeks)
             }
