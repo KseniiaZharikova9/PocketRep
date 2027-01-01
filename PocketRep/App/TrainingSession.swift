@@ -28,6 +28,9 @@ final class TrainingSessionKeeper {
         return session
     }
 
-    /// The same plan can be opened again later, with other workouts.
-    func close() { open = nil }
+    /// The plan was set aside. The same one can be opened again later, with other workouts.
+    func close() {
+        open?.session.workoutCoordinator.forgetWorkout()
+        open = nil
+    }
 }
