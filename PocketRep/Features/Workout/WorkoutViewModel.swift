@@ -138,6 +138,7 @@ final class WorkoutViewModel: Identifiable {
             $0.isDone = false
             $0.doneAt = nil
         }
+        if let current, current.firstSetAnswer != nil, current.doneCount == 0 { takeBackFirstSetAnswer(current) }
         // The answer was about the set as it was.
         if !asksRepsInReserve, draft.entries[index].repsInReserveAnswer != nil { draft.entries[index].repsInReserveAnswer = nil }
         endRest()
@@ -167,6 +168,18 @@ final class WorkoutViewModel: Identifiable {
                     SetLog(count: set.count, weightKg: set.weightKg), answer: firstSetAnswer, steps: current.steps)
                 set.suggest(PlannedSet(kind: .working, count: next.count, weightKg: next.weightKg))
             }
+        }
+        self.draft = draft
+    }
+
+    /// The sets to come are as they were before the answer, so the next answer does not add to it. What the user changed stays.
+    private func takeBackFirstSetAnswer(_ entry: WorkoutEntry) {
+        var draft = draft
+        draft.entries[index].firstSetAnswer = nil
+        draft.entries[index].sets.change {
+            !$0.isDone && !$0.isWarmUp && $0.count == $0.plannedCount && $0.weightKg == $0.plannedWeightKg
+        } to: { row in
+            if let set = entry.weightSuggestion.sets.first(where: { $0.role == row.role && $0.kind == .working }) { row.suggest(set) }
         }
         self.draft = draft
     }
