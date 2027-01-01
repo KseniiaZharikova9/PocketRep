@@ -144,6 +144,39 @@ struct WorkoutViewModelTests {
         #expect(workout.currentSet?.weightKg == 0 && workout.weightNote == .noWeight)
     }
 
+    @Test func undoingTheFirstSetTakesItsAnswerBack() async throws {
+        let user = try await TrainingScenario(repository: try SwiftDataTrainingRepository.inMemory())
+        let workout = try user.openDumbbells()
+        workout.completeSet()
+        let planned = try #require(workout.current).working
+        let first = try #require(planned.first)
+        workout.changeCount(up: false)
+        workout.completeSet()
+        #expect(workout.current?.firstSetAnswer == .zeroToOne && workout.current?.working.dropFirst() != planned.dropFirst())
+
+        workout.undoSet(first.id)
+        #expect(workout.current?.firstSetAnswer == nil && workout.current?.working.dropFirst() == planned.dropFirst())
+        workout.changeCount(up: true)
+        workout.completeSet()
+        #expect(workout.asksFirstSetAnswer)
+        workout.answer(.twoToThree)
+        #expect(workout.current?.working.dropFirst() == planned.dropFirst())
+    }
+
+    @Test func undoingTheFirstSetKeepsWhatTheUserChanged() async throws {
+        let user = try await TrainingScenario(repository: try SwiftDataTrainingRepository.inMemory())
+        let workout = try user.openDumbbells()
+        for _ in 0..<2 { workout.completeSet() }
+        workout.answer(.zeroToOne)
+        let middle = try #require(workout.current?.middle)
+        workout.open(middle.id)
+        workout.changeWeight(up: true)
+        workout.changeWeight(up: true)
+        let chosen = workout.current?.middle?.weightKg
+        workout.undoSet(try #require(workout.current?.working.first?.id))
+        #expect(workout.current?.middle?.weightKg == chosen && chosen != middle.weightKg)
+    }
+
     @Test func theFirstWorkoutAsksAfterTheFirstWorkingSetOnly() async throws {
         let user = try await TrainingScenario(repository: try SwiftDataTrainingRepository.inMemory())
         let workout = try user.openDumbbells()
