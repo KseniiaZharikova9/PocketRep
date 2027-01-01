@@ -126,6 +126,7 @@ struct ScreenPhotoTests {
         try await save(
             WorkoutView(model: workout, coordinator: workoutCoordinator), as: "7-workout-rest-end" + suffix, text: text, language,
             scroll: true)
+        await workout.findSwapOptions()
         try await save(SwapExerciseView(model: workout), as: "7-workout-swap" + suffix, text: text, language)
         await workout.finish()
         try await save(WorkoutSummaryView(model: try #require(workout.summary)) {}, as: "8-summary" + suffix, text: text, language)

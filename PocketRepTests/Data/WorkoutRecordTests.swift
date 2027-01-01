@@ -81,6 +81,7 @@ struct WorkoutRecordTests {
         #expect(await user.store.undoChange())
         await user.store.note(.adjusted(.stillIll, .unchanged))
         let workout = try user.open()
+        await workout.findSwapOptions()
         let old = try #require(workout.current?.id), new = try #require(workout.swapOptions.first { !$0.needsConfirmation })
         let day = workout.day.id
         await workout.swap(to: new)

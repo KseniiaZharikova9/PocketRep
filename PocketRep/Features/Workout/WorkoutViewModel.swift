@@ -22,6 +22,7 @@ final class WorkoutViewModel: Identifiable {
     }
     /// The set the user opened by hand. Without one, the first set that is not done is current.
     private var openedSet: WorkoutDraft.Row.ID?
+    private var foundSwaps: FoundSwaps?
     private let store: TrainingStore
     private let workoutBuilder: NextWorkoutBuilder
     private let alerts: any RestNotifying
@@ -310,10 +311,34 @@ final class WorkoutViewModel: Identifiable {
 
     var protectedAreas: Set<Limitation> { store.plan.profile.limitations }
 
+    /// What the choices of a swap depend on. When it changes, they have to be found again.
+    struct SwapQuestion: Equatable {
+        let exercise: Exercise.ID
+        let plan: TrainingPlan
+        let history: [WorkoutLog]
+    }
+
+    private struct FoundSwaps {
+        let exercise: Exercise.ID
+        let options: [SwapOption]
+    }
+
+    private var currentID: Exercise.ID? { draft.entries.indices.contains(index) ? draft.entries[index].exerciseID : nil }
+    var swapQuestion: SwapQuestion? { currentID.map { SwapQuestion(exercise: $0, plan: store.plan, history: store.workouts) } }
+    /// False until the choices for the current exercise are found.
+    var knowsSwapOptions: Bool { foundSwaps != nil && foundSwaps?.exercise == currentID }
+
+    /// Empty until `findSwapOptions` is done. Choices for another exercise are never shown.
     var swapOptions: [SwapOption] {
-        guard let current else { return [] }
+        guard knowsSwapOptions, let foundSwaps else { return [] }
         let inUse = Set(draft.entries.map(\.exerciseID))
-        return store.alternatives(to: current.id, onDay: draft.position.day).filter { !inUse.contains($0.id) }
+        return foundSwaps.options.filter { !inUse.contains($0.id) }
+    }
+
+    func findSwapOptions() async {
+        guard let exercise = currentID else { return }
+        let options = await store.alternatives(to: exercise, onDay: draft.position.day)
+        if !Task.isCancelled { foundSwaps = FoundSwaps(exercise: exercise, options: options) }
     }
 
     /// Finished sets stay with the old exercise. The new one takes over the sets that are left.

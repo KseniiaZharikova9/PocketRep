@@ -31,7 +31,7 @@ struct SwapExerciseView: View {
                     }
                 }
                 if model.swapOptions.isEmpty {
-                    Note(text: .swapNone)
+                    if model.knowsSwapOptions { Note(text: .swapNone) }
                 } else if groups.isEmpty {
                     ContentUnavailableView.search(text: search)
                 }

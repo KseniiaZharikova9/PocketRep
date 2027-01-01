@@ -46,6 +46,49 @@ struct HistoryTests {
         #expect(ExerciseHistory(exercise, workouts: logs)?.record(machine: 1)?.best.weightKg == 20)
     }
 
+    @Test func allExercisesTogetherMatchEachOneAlone() throws {
+        let logs = [
+            workout(3, "leg-press", [SetLog(count: 8, weightKg: 60)], machine: 2), workout(2, "plank", [SetLog(count: 30, weightKg: nil)]),
+            workout(1, "leg-press", [SetLog(count: 10, weightKg: 40)]),
+        ]
+        let all = ExerciseHistory.all(in: logs, catalog: catalog)
+        #expect(all.map(\.id) == ["leg-press", "plank"])
+        for history in all {
+            let alone = try #require(ExerciseHistory(history.exercise, workouts: logs))
+            #expect(history.machines == alone.machines)
+            for machine in alone.machines { #expect(history.results(machine: machine) == alone.results(machine: machine)) }
+        }
+    }
+
+    @Test func theExerciseResultsFollowTheLog() async throws {
+        let user = try await TrainingScenario(repository: try SwiftDataTrainingRepository.inMemory())
+        let model = HistoryViewModel(store: user.store, catalog: catalog)
+        await model.updateExercises()
+        #expect(model.exercises.isEmpty)
+        _ = try await user.train()
+        await model.updateExercises()
+        #expect(Set(model.exercises.map(\.id)) == Set(user.store.workouts.flatMap(\.exercises).map(\.exerciseID)))
+        #expect(await user.store.delete(try #require(user.store.workouts.first?.id)))
+        await model.updateExercises()
+        #expect(model.exercises.isEmpty)
+    }
+
+    @Test func aMonthHasOnlyItsWorkoutsAndADayOpensItsFirstOne() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "Europe/Dublin"))
+        func log(_ month: Int, _ day: Int, hour: Int) throws -> WorkoutLog {
+            let date = try #require(calendar.date(from: DateComponents(year: 2026, month: month, day: day, hour: hour)))
+            return WorkoutLog(position: WorkoutPosition(block: 1, week: 1, day: 1), startedAt: date, finishedAt: date, exercises: [])
+        }
+        let logs = [
+            try log(4, 1, hour: 0), try log(3, 31, hour: 23), try log(3, 29, hour: 18), try log(3, 29, hour: 9), try log(2, 28, hour: 9),
+        ]
+        let month = HistoryMonth(containing: logs[1].finishedAt, log: logs, calendar: calendar)
+        #expect(month.workouts.map(\.id) == logs[1...3].map(\.id))
+        let trained = month.grid.days.compactMap(\.self).compactMap { month.workout(on: $0)?.id }
+        #expect(trained == [logs[3].id, logs[1].id])
+    }
+
     @Test func theBlockResultsCountOnlyTheirBlock() async throws {
         let user = try await TrainingScenario(repository: try SwiftDataTrainingRepository.inMemory())
         for _ in 0..<(PlanConstants.weeksInTrainingBlock * 3) { _ = try await user.train() }
