@@ -4,7 +4,13 @@ import Synchronization
 /// Connects the trained model of the package with the types of the app. The file is read once, away from the main actor.
 /// Until then, and if it cannot be read, there are no scores and the rules decide alone.
 final class MovementModelAdapter: MovementScoring {
-    private let model = Mutex<MovementModel?>(nil)
+    private enum State {
+        case notLoaded
+        case loading(Task<Void, Never>)
+        case loaded(MovementModel)
+    }
+
+    private let state = Mutex(State.notLoaded)
     private let makeModel: @Sendable () throws -> MovementModel
     private let logger: any AppLogger
 
@@ -13,21 +19,44 @@ final class MovementModelAdapter: MovementScoring {
         self.makeModel = makeModel
     }
 
+    /// The start of the app and a new plan can ask at the same time. Both wait for the same reading of the file.
     @concurrent func load() async {
-        guard model.withLock({ $0 == nil }) else { return }
+        let loading: Task<Void, Never>? = state.withLock { state in
+            switch state {
+            case .loaded: return nil
+            case .loading(let task): return task
+            case .notLoaded:
+                let task = Task { readModel() }
+                state = .loading(task)
+                return task
+            }
+        }
+        await loading?.value
+    }
+
+    /// After a failure the next call tries again.
+    private func readModel() {
         do {
-            let loaded = try makeModel()
-            model.withLock { $0 = loaded }
+            let model = try makeModel()
+            state.withLock { $0 = .loaded(model) }
         } catch {
+            state.withLock { $0 = .notLoaded }
             logger.report(.movementModelUnavailable, cause: error)
         }
     }
 
-    func movement(of exercise: Exercise.ID) -> MovementName? { model.withLock { $0 }?.movement(of: exercise) }
+    private var model: MovementModel? {
+        state.withLock { state in
+            guard case .loaded(let model) = state else { return nil }
+            return model
+        }
+    }
+
+    func movement(of exercise: Exercise.ID) -> MovementName? { model?.movement(of: exercise) }
 
     func scores(for person: UserProfile, movements: Set<MovementName>, placesLeft: [MuscleGroup: Int]) -> [MovementName: Double]? {
         let places = Dictionary(placesLeft.map { ($0.key.nameInModel, $0.value) }, uniquingKeysWith: +)
-        return model.withLock { $0 }?.scores(for: WorkoutInput(person: TrainedPerson(person), movements: movements, placesLeft: places))
+        return model?.scores(for: WorkoutInput(person: TrainedPerson(person), movements: movements, placesLeft: places))
     }
 }
 
