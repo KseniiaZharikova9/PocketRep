@@ -36,6 +36,7 @@ extension ElementID {
     static let confirmStartOver = ElementID("plan", "confirmStartOver")
 
     static let finishedWorkout = ElementID("history", "session")
+    static let previousMonth = ElementID("history", "previousMonth")
     static let exerciseHistory = ElementID("history", "exercise")
     static let editWorkout = ElementID("history", "edit")
 

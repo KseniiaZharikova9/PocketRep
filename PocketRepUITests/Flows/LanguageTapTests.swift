@@ -13,7 +13,7 @@ final class LanguageTapTests: XCTestCase {
         plan.openWeeks()
         plan.openDay(week: 3, day: 2)
         app.open(.history)
-        app.tap(.finishedWorkout)
+        plan.openLastWorkoutOfHistory()
         app.open(.today)
         try app.expectNoForeignText("today-before-screen")
 

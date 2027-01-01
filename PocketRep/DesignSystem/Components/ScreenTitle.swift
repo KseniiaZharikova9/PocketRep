@@ -3,6 +3,9 @@ import SwiftUI
 extension View {
     /// The title of a screen in the language of the app. Used instead of `navigationTitle`.
     func screenTitle(_ title: LocalizedStringResource?) -> some View { modifier(ScreenTitle(title: title)) }
+
+    /// For a screen without a title. Otherwise the system names the button back to it, in the language of the iPhone.
+    func backButtonTitle(_ title: LocalizedStringResource) -> some View { modifier(BackButtonText(title: title)) }
 }
 
 /// A navigation bar compares only the text it is given, not the language around it, so a title with the same key stays as it was.
@@ -10,12 +13,20 @@ extension View {
 private struct ScreenTitle: ViewModifier {
     let title: LocalizedStringResource?
     @Environment(\.locale) private var locale
-    @Environment(LanguageService.self) private var language: LanguageService?
 
     func body(content: Content) -> some View {
         content
             .navigationTitle(Text(verbatim: title?.string(in: locale) ?? ""))
-            .background { if let title, let language { BackButtonTitle(title: title, language: language) } }
+            .modifier(BackButtonText(title: title))
+    }
+}
+
+private struct BackButtonText: ViewModifier {
+    let title: LocalizedStringResource?
+    @Environment(LanguageService.self) private var language: LanguageService?
+
+    func body(content: Content) -> some View {
+        content.background { if let title, let language { BackButtonTitle(title: title, language: language) } }
     }
 }
 

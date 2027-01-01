@@ -111,7 +111,7 @@ final class NavigationTapTests: XCTestCase {
         for link in [ElementID.finishedWorkout, .exerciseHistory] {
             app.open(.history)
             try app.expectTitle(.tabHistory)
-            app.tap(link)
+            if link == .finishedWorkout { PlanScreens(app: app).openLastWorkoutOfHistory() } else { app.tap(link) }
             if link == .finishedWorkout { try PlanScreens(app: app).expectDay(week: 2, day: 1) }
             try app.expectNoTitle(.tabHistory)
             app.photo(link.name)

@@ -54,7 +54,7 @@ struct HistoryView: View {
             Text(grid.start, format: .dateTime.month(.wide).year().locale(locale)).font(Typography.sectionTitle)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
-            step(-1, .historyPreviousMonth, Icon.previous)
+            step(-1, .historyPreviousMonth, Icon.previous).elementID(.previousMonth)
             step(1, .historyNextMonth, Icon.opensDetail)
         }
     }

@@ -4630,6 +4630,24 @@
         }
       }
     },
+    "navigation.back" : {
+      "comment" : "The button back to a screen without a title, for VoiceOver.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Назад"
+          }
+        }
+      }
+    },
     "newBlock.accept" : {
       "comment" : "Chip: takes the suggested change.",
       "extractionState" : "manual",
