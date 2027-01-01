@@ -162,41 +162,14 @@ final class WorkoutViewModel: Identifiable {
         self.draft = draft
     }
 
-    /// The working sets that are still to come move along, so their weights keep rising. Finished sets and the warm-up stay.
     func changeWeight(up: Bool) {
-        guard let set = currentSet, let current, current.exercise.usesWeight,
-            let new = SetLimits.weight(set.weightKg, up: up, steps: current.steps)
-        else { return }
-        unmarked = nil
-        update {
-            $0.id == set.id
-        } change: {
-            $0.weightKg = new
-        }
-        guard !set.isWarmUp, !set.isDone, new != set.weightKg else { return }
-        update {
-            $0.id > set.id && !$0.isDone
-        } change: {
-            $0.weightKg = SetLimits.weight($0.weightKg, up: up, steps: current.steps) ?? new
-        }
+        guard let set = currentSet, let sets = setEditor?.changingWeight(of: set, up: up) else { return }
+        save(sets)
     }
 
-    /// A weight the user typed. The working sets that are still to come move by the same amount, on real steps.
     func enterWeight(_ weight: Double) {
-        guard let set = currentSet, let current, current.exercise.usesWeight else { return }
-        let new = SetLimits.entered(weight, steps: current.steps), change = new - (set.weightKg ?? new)
-        unmarked = nil
-        update {
-            $0.id == set.id
-        } change: {
-            $0.weightKg = new
-        }
-        guard !set.isWarmUp, !set.isDone, change != 0 else { return }
-        update {
-            $0.id > set.id && !$0.isDone
-        } change: {
-            $0.weightKg = SetLimits.entered(current.steps.nearest(($0.weightKg ?? new) + change), steps: current.steps)
-        }
+        guard let set = currentSet, let sets = setEditor?.enteringWeight(weight, for: set) else { return }
+        save(sets)
     }
 
     func changeCount(up: Bool) {
@@ -205,14 +178,14 @@ final class WorkoutViewModel: Identifiable {
     }
 
     func enterCount(_ count: Int) {
-        guard let set = currentSet else { return }
-        let new = SetLimits.entered(count)
+        guard let set = currentSet, let setEditor else { return }
+        save(setEditor.enteringCount(count, for: set))
+    }
+
+    /// New numbers. A mark that was taken off before can no longer come back.
+    private func save(_ sets: [WorkoutDraft.Row]) {
         unmarked = nil
-        update {
-            $0.id == set.id
-        } change: {
-            $0.count = new
-        }
+        draft.entries[index].sets = sets
     }
 
     func completeSet() {
@@ -222,18 +195,13 @@ final class WorkoutViewModel: Identifiable {
 
     /// Marks a set as done and starts the rest, unless nothing is left to rest for.
     private func complete(_ set: WorkoutDraft.Row) {
-        guard let current else { return }
+        guard let current, let setEditor else { return }
         unmarked = nil
         let rest = set.isWarmUp ? WorkoutConstants.restAfterWarmUpInSeconds : current.planned.restSeconds
         var draft = draft
         draft.resume(at: now())
         openedSet = nil
-        draft.entries[index].sets.change {
-            $0.id == set.id
-        } to: {
-            $0.isDone = true
-            $0.doneAt = now()
-        }
+        draft.entries[index].sets = setEditor.marking(set, doneAt: now())
         draft.restEndsAt = draft.openSetCount == 0 ? nil : now().addingTimeInterval(TimeInterval(rest))
         self.draft = draft
         // Fewer reps than planned is already the answer.
@@ -242,13 +210,8 @@ final class WorkoutViewModel: Identifiable {
 
     func undoSet(_ id: WorkoutDraft.Row.ID) {
         openedSet = id
-        update {
-            $0.id == id
-        } change: {
-            $0.isDone = false
-            $0.doneAt = nil
-        }
-        if let current, current.firstSetAnswer != nil, current.doneCount == 0 { takeBackFirstSetAnswer(current) }
+        if let setEditor { draft.entries[index].sets = setEditor.unmarking(id) }
+        if let current, current.firstSetAnswer != nil, current.doneCount == 0 { takeBackFirstSetAnswer() }
         // The answer was about the set as it was.
         if !asksRepsInReserve, draft.entries[index].repsInReserveAnswer != nil { draft.entries[index].repsInReserveAnswer = nil }
         endRest()
@@ -260,57 +223,20 @@ final class WorkoutViewModel: Identifiable {
         return current.working.first(where: \.isDone)?.weightKg != nil
     }
 
-    /// Changes only the sets that are still to come, and only where the answer asks for it.
     func answer(_ firstSetAnswer: FirstSetAnswer) {
-        guard asksFirstSetAnswer, let current, let first = current.working.first(where: \.isDone) else { return }
-        func corrected(_ set: WorkoutDraft.Row) -> SetLog? {
-            let planned = SetLog(count: set.count, weightKg: set.weightKg)
-            let next = workoutBuilder.firstSetCorrection.corrected(
-                planned, after: SetLog(count: first.count, weightKg: first.weightKg), answer: firstSetAnswer, steps: current.steps)
-            return next == planned ? nil : next
-        }
+        guard asksFirstSetAnswer, let setEditor, let first = setEditor.entry.working.first(where: \.isDone) else { return }
         var draft = draft
         draft.entries[index].firstSetAnswer = firstSetAnswer
-        if let middle = current.middle, !middle.isDone {
-            if let next = corrected(middle) {
-                replaceOpenSets(in: &draft, weightKg: next.weightKg ?? 0, extraReps: next.count - middle.count, of: current)
-            }
-        } else {
-            // Two equal sets, or a workout from an earlier version.
-            draft.entries[index].sets.change {
-                !$0.isDone && !$0.isWarmUp
-            } to: { set in
-                guard let next = corrected(set) else { return }
-                set.suggest(PlannedSet(kind: .working, count: next.count, weightKg: next.weightKg))
-            }
-        }
+        draft.entries[index].sets = setEditor.answering(firstSetAnswer, after: first)
         self.draft = draft
     }
 
-    /// The sets to come are as they were before the answer, so the next answer does not add to it. What the user changed stays.
-    private func takeBackFirstSetAnswer(_ entry: WorkoutEntry) {
+    private func takeBackFirstSetAnswer() {
+        guard let setEditor else { return }
         var draft = draft
         draft.entries[index].firstSetAnswer = nil
-        draft.entries[index].sets.change {
-            !$0.isDone && !$0.isWarmUp && $0.count == $0.plannedCount && $0.weightKg == $0.plannedWeightKg
-        } to: { row in
-            if let set = entry.weightSuggestion.sets.first(where: { $0.role == row.role && $0.kind == .working }) { row.suggest(set) }
-        }
+        draft.entries[index].sets = setEditor.takingBackFirstSetAnswer()
         self.draft = draft
-    }
-
-    /// The sets that are still to come, around a new weight of the middle one.
-    private func replaceOpenSets(in draft: inout WorkoutDraft, weightKg: Double, extraReps: Int, of entry: WorkoutEntry) {
-        let profile = store.plan.profile
-        let sets = workoutBuilder.scheme.sets(
-            of: entry.id, weightKg: weightKg, mode: entry.weightSuggestion.mode, count: entry.working.count,
-            extraReps: entry.weightSuggestion.extraReps + extraReps,
-            person: .init(age: profile.age, goal: profile.goal), steps: entry.steps)
-        draft.entries[index].sets.change {
-            !$0.isDone && !$0.isWarmUp
-        } to: { row in
-            if let set = sets.first(where: { $0.role == row.role }) { row.suggest(set) }
-        }
     }
 
     /// Optional, after the middle set. It decides how the weight goes on.
@@ -523,14 +449,11 @@ final class WorkoutViewModel: Identifiable {
         return (currentSet ?? current.working.last(where: \.isDone))?.weightKg.flatMap { $0 > 0 ? $0 : nil }
     }
 
-    /// - Parameter weight: nil when there is more after all. Sets to come are never heavier than the last plate.
+    /// - Parameter weight: nil when there is more after all.
     func setHeaviest(_ weight: Double?) async {
-        guard let current, await store.setHeaviest(weight, for: current.id), let weight else { return }
-        update {
-            !$0.isDone && ($0.weightKg ?? 0) > weight
-        } change: {
-            $0.weightKg = weight
-        }
+        // The editor is made after saving, so it has the sets as they are then.
+        guard let current, await store.setHeaviest(weight, for: current.id), let weight, let setEditor else { return }
+        draft.entries[index].sets = setEditor.limitingWeight(to: weight)
     }
 
     /// Weights of the other machine stay in the history and come back when it is chosen again.
@@ -577,14 +500,8 @@ final class WorkoutViewModel: Identifiable {
 
     private func entry(_ entry: WorkoutDraft.Entry) -> WorkoutEntry? { entryBuilder.entry(entry, on: day) }
 
-    private func update(where matches: (WorkoutDraft.Row) -> Bool, change: (inout WorkoutDraft.Row) -> Void) {
-        guard draft.entries.indices.contains(index) else { return }
-        draft.entries[index].sets.change(where: matches, to: change)
-    }
-}
-
-private extension Array {
-    mutating func change(where matches: (Element) -> Bool, to change: (inout Element) -> Void) {
-        for index in indices where matches(self[index]) { change(&self[index]) }
+    /// For the exercise in front, as it is now.
+    private var setEditor: SetEditor? {
+        current.map { SetEditor(entry: $0, workoutBuilder: workoutBuilder, profile: store.plan.profile) }
     }
 }
