@@ -23,6 +23,7 @@ struct LogForgottenWorkoutView: View {
                         }, in: range, displayedComponents: .date
                     ) { Text(.forgottenDate) }
                     .datePickerStyle(.graphical)
+                    .environment(\.calendar, .current(in: locale))
                     .card()
                 }
             }
