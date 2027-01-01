@@ -2,7 +2,7 @@
 
 **A personal strength coach for iPhone.** Tell it about yourself, and it builds your gym program, leads you through every set and works out what to lift next time. Everything is calculated on the phone: no account and no cloud AI.
 
-![Three screens of the app: Today with the next session, the plan for that day, and the workout with its sets](Docs/Screenshots/screens.png)
+![Three screens of the app: Today with the next session, a workout with its sets, and the progress of one exercise](Docs/Screenshots/screens.png)
 
 [What it does](#what-it-does) · [How it decides](#how-it-decides) · [Your data](#your-data) · [For developers](#for-developers) · [Health notice](#health-notice) · [Credits](#credits)
 
