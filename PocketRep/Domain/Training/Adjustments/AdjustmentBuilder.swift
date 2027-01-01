@@ -110,7 +110,9 @@ struct AdjustmentBuilder: Sendable {
             }
             return isLess ? [.fewerReps] : []
         case .shorter:
-            return new.restSeconds.contains { id, seconds in old.restSeconds[id].map { seconds < $0 } ?? false } ? [.shorterRest] : []
+            let isRestShorter = new.restSeconds.contains { id, seconds in old.restSeconds[id].map { seconds < $0 } ?? false }
+            let isOneLeft = new.exercises.count == 1 && old.exercises.count > 1
+            return (isOneLeft ? [.oneExerciseLeft] : []) + (isRestShorter ? [.shorterRest] : [])
         case .mildCold, .afterIllness, .tired, .sore, .skip: return []
         }
     }

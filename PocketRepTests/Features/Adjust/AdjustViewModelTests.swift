@@ -109,6 +109,24 @@ struct AdjustViewModelTests {
         #expect(user.store.plan.adjustments.map(\.kind) == [.lighter, .shorter(minutes: 20)])
     }
 
+    /// The user is told before the change is applied, and only when no second exercise fits.
+    @Test func aTimeLimitThatLeavesOneExerciseSaysSo() async throws {
+        var counts: Set<Int> = []
+        for goal in Goal.allCases {
+            for experience in Experience.allCases {
+                let model = model(try await user(workouts: 1, UserProfile(goal: goal, experience: experience)))
+                for minutes in PlanConstants.timeLimitChoicesInMinutes {
+                    guard case .propose(let proposal) = model.result(for: .shorter(minutes: minutes)), let next = proposal.next else {
+                        continue
+                    }
+                    counts.insert(next.after.exercises.count)
+                    #expect(proposal.notes.contains(.oneExerciseLeft) == (next.after.exercises.count == 1))
+                }
+            }
+        }
+        #expect(counts.contains(1) && counts.contains { $0 > 1 })
+    }
+
     @Test func nothingIsADeadEndWithoutAnyHistory() async throws {
         let user = try await user(workouts: 0), model = model(user)
         #expect(model.result(for: .stillIll) == .say(.restNow))

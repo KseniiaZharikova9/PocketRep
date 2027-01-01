@@ -644,6 +644,23 @@
         }
       }
     },
+    "adjust.oneExerciseLeft" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only one exercise fits into this time. If you can, choose more time."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В это время помещается только одно упражнение. Если можете, выберите больше времени."
+          }
+        }
+      }
+    },
     "adjust.shorter" : {
       "comment" : "Used in the app as: adjust.shorter",
       "extractionState" : "manual",

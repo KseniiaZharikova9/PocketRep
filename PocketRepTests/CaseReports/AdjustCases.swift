@@ -6,7 +6,7 @@ extension AdjustNote {
     static let samples: [AdjustNote] = [
         .restNow, .pain, .alreadyDone, .alreadyProtected, .noEffect, .notPossible, .noHeavier, .nothingToLower, .setDuringWorkout,
         .trainedLater(day: 2), .firstSetTells, .easyOnPurpose, .harderExercise, .fewerReps, .shorterRest, .thighsGetLess, .careful,
-        .noOtherExercise, .focusTooEarly, .focusNotInWeek, .focusFull,
+        .noOtherExercise, .focusTooEarly, .focusNotInWeek, .focusFull, .oneExerciseLeft,
     ]
 }
 

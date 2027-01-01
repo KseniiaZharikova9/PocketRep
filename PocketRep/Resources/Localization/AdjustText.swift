@@ -54,6 +54,7 @@ extension AdjustNote {
         case .harderExercise: .adjustHarderExercise
         case .fewerReps: .adjustFewerReps
         case .shorterRest: .adjustShorterRest
+        case .oneExerciseLeft: .adjustOneExerciseLeft
         case .thighsGetLess: .adjustThighsGetLess
         case .careful: .adjustCareful
         case .noOtherExercise: .adjustNoOtherExercise
