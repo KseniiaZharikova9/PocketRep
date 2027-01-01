@@ -47,11 +47,7 @@ struct HistoryView: View {
         }
     }
 
-    private var calendar: Calendar {
-        var calendar = Calendar.current
-        calendar.locale = locale
-        return calendar
-    }
+    private var calendar: Calendar { .current(in: locale) }
 
     // MARK: Month
 

@@ -25,6 +25,15 @@ struct LanguageTests {
         #expect(plain == ["ScreenTitle.swift"])
     }
 
+    /// The history and the choice of a day use the same calendar.
+    @Test(arguments: AppLanguage.allCases)
+    func theCalendarFollowsTheLanguage(language: AppLanguage) {
+        var expected = Calendar.current
+        expected.locale = language.locale
+        let calendar = Calendar.current(in: language.locale)
+        #expect(calendar.standaloneWeekdaySymbols == expected.standaloneWeekdaySymbols && calendar.firstWeekday == expected.firstWeekday)
+    }
+
     @Test func englishIsTheDefaultAndOnlyTheUserChangesIt() {
         let repository = FakeLanguageStore()
         let settings = LanguageService(store: repository)
