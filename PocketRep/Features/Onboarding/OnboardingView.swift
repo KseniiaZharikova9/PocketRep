@@ -23,7 +23,10 @@ struct OnboardingView: View {
             WelcomeView(onBringBack: onBringBack) { coordinator.start() }
                 .toolbar { LanguageMenu(settings: language) }
                 .navigationDestination(for: OnboardingStep.self) { step in
-                    OnboardingStepView(step: step, model: model) { await coordinator.finish(step, onLastStep: model.createPlan) }
+                    OnboardingStepView(step: step, model: model) {
+                        model.finished(step)
+                        await coordinator.finish(step, onLastStep: model.createPlan)
+                    }
                 }
         }
         .sensoryFeedback(.impact(weight: .light), trigger: coordinator.path.count) { $1 > $0 }

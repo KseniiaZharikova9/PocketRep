@@ -1,5 +1,4 @@
 import MovementChoice
-import OSLog
 import Synchronization
 
 /// Connects the trained model of the package with the types of the app. The file is read once, away from the main actor.
@@ -7,9 +6,9 @@ import Synchronization
 final class MovementModelAdapter: MovementScoring {
     private let model = Mutex<MovementModel?>(nil)
     private let makeModel: @Sendable () throws -> MovementModel
-    private let logger: Logger
+    private let logger: any AppLogger
 
-    init(logger: Logger, makeModel: @escaping @Sendable () throws -> MovementModel = { try MovementModel() }) {
+    init(logger: any AppLogger, makeModel: @escaping @Sendable () throws -> MovementModel = { try MovementModel() }) {
         self.logger = logger
         self.makeModel = makeModel
     }
@@ -20,7 +19,7 @@ final class MovementModelAdapter: MovementScoring {
             let loaded = try makeModel()
             model.withLock { $0 = loaded }
         } catch {
-            logger.error("Movement model: \(String(describing: error), privacy: .public)")
+            logger.report(.movementModelUnavailable, cause: error)
         }
     }
 

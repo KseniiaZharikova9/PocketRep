@@ -56,7 +56,7 @@ struct ScreenPhotoTests {
     }
 
     private func onboarding(_ path: [OnboardingStep], _ language: LanguageService, error: PlanError? = nil) async -> OnboardingView {
-        let model = OnboardingViewModel(generator: FakeGenerator(result: .failure(error ?? .generationFailed))) { _ in }
+        let model = OnboardingViewModel(generator: FakeGenerator(result: .failure(error ?? .generationFailed)), logger: .test) { _ in }
         if error != nil { await model.createPlan() }
         let coordinator = OnboardingCoordinator()
         coordinator.path = path
@@ -155,6 +155,10 @@ struct ScreenPhotoTests {
             TodayView(
                 coordinator: TodayCoordinator(), store: experienced, workoutCoordinator: workoutCoordinator, workoutBuilder: workoutBuilder,
                 language: language, editor: editor, advisor: advisor), as: "3-today-bar" + suffix, text: text, language, scroll: true)
+        let diagnostics = DiagnosticsService(connection: FakeConnection(), store: FakeConsentStore())
+        try await save(DiagnosticsQuestionView { _ in }, as: "1-diagnostics" + suffix, text: text, language)
+        try await save(
+            NavigationStack { PrivacyView() }.environment(diagnostics), as: "3-privacy" + suffix, text: text, language)
         try await save(StorageUnavailableView {}, as: "6-storage-error" + suffix, text: text, language)
     }
 

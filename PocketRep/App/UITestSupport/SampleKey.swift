@@ -6,6 +6,8 @@ enum SampleKey: String {
     case repsInReserve = "SAMPLE_SPARE"
     case language = "SAMPLE_LANGUAGE"
     case story = "SAMPLE_STORY"
+    /// Any value starts with the question about diagnostics. Nothing is sent.
+    case asksAboutDiagnostics = "SAMPLE_ASKS_DIAGNOSTICS"
 }
 
 /// How the training of the made-up user went.

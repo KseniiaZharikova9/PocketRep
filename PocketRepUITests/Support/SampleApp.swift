@@ -30,7 +30,7 @@ final class SampleApp {
 
     init(
         _ test: XCTestCase, language: AppLanguage, days: Int, finishedWorkouts: Int, repsInReserve: Int? = nil,
-        story: SampleStory = .asPlanned, textSize: UIContentSizeCategory? = nil
+        story: SampleStory = .asPlanned, textSize: UIContentSizeCategory? = nil, asksAboutDiagnostics: Bool = false
     ) {
         self.test = test
         self.language = language
@@ -42,6 +42,7 @@ final class SampleApp {
         ]
         app.launchEnvironment[SampleKey.repsInReserve.rawValue] = repsInReserve.map(String.init)
         if let textSize { app.launchArguments = [Self.textSizeKey, textSize.rawValue] }
+        if asksAboutDiagnostics { app.launchEnvironment[SampleKey.asksAboutDiagnostics.rawValue] = "1" }
         app.launch()
         XCTAssert(app.tabBars.firstMatch.waitForExistence(timeout: Self.launchPatience))
     }
@@ -71,6 +72,13 @@ final class SampleApp {
     func appears(_ id: ElementID) -> Bool { button(id).waitForExistence(timeout: Self.briefPatience) }
 
     func isSelected(_ id: ElementID) -> Bool { button(id).isSelected }
+
+    func isOn(_ id: ElementID) -> Bool { app.switches[id.name].firstMatch.value as? String == "1" }
+
+    /// The switch itself is at the end of its row.
+    func flip(_ id: ElementID) {
+        app.switches[id.name].firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
+    }
 
     /// The answers to all offers of a new block, from top to bottom.
     func offers(accepts: Bool) -> [ElementID] {

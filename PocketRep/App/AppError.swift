@@ -5,3 +5,15 @@ enum AppError: Error, Equatable, CaseIterable {
     case planNotSetAside
     case planNotBroughtBack
 }
+
+extension AppError {
+    /// The same problem in the log.
+    var problem: AppProblem {
+        switch self {
+        case .savedPlanUnreadable: .savedPlanUnreadable
+        case .planNotSaved: .planNotSaved
+        case .planNotSetAside: .planNotSetAside
+        case .planNotBroughtBack: .planNotBroughtBack
+        }
+    }
+}

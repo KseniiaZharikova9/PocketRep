@@ -5,7 +5,7 @@ import Testing
 struct OnboardingViewModelTests {
     private func run(_ result: Result<WeekSchedule, any Error>) async -> (OnboardingViewModel, [TrainingPlan]) {
         var completed: [TrainingPlan] = []
-        let model = OnboardingViewModel(generator: FakeGenerator(result: result)) { completed.append($0) }
+        let model = OnboardingViewModel(generator: FakeGenerator(result: result), logger: .test) { completed.append($0) }
         await model.createPlan()
         return (model, completed)
     }
@@ -35,7 +35,7 @@ struct OnboardingViewModelTests {
 
     @Test func stepsOpenInOrderAndTheLastOneMakesThePlan() async throws {
         var completed: [TrainingPlan] = []
-        let model = OnboardingViewModel(generator: FakeGenerator(result: .success(try TrainingPlan.sample().schedule))) {
+        let model = OnboardingViewModel(generator: FakeGenerator(result: .success(try TrainingPlan.sample().schedule)), logger: .test) {
             completed.append($0)
         }
         let coordinator = OnboardingCoordinator()

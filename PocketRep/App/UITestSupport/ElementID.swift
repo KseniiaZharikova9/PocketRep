@@ -31,6 +31,7 @@ extension ElementID {
 extension ElementID {
     static let allWeeks = ElementID("plan", "allWeeks")
     static let sources = ElementID("plan", "sources")
+    static let privacy = ElementID("plan", "privacy")
     static let bringBack = ElementID("plan", "bringBack")
     static let startOver = ElementID("plan", "startOver")
     static let confirmStartOver = ElementID("plan", "confirmStartOver")
@@ -42,6 +43,14 @@ extension ElementID {
 
     static func workout(week: Int, day: Int) -> ElementID { ElementID("session", week, day) }
     static func daysChoice(_ days: Int) -> ElementID { ElementID("settings", "days", days) }
+}
+
+// MARK: Diagnostics
+
+extension ElementID {
+    static let allowDiagnostics = ElementID("diagnostics", "allow")
+    static let declineDiagnostics = ElementID("diagnostics", "decline")
+    static let diagnosticsSwitch = ElementID("diagnostics", "switch")
 }
 
 // MARK: Onboarding

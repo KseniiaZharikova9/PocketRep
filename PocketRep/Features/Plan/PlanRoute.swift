@@ -5,6 +5,7 @@ import SwiftUI
 enum PlanRoute: Hashable {
     case allWeeks
     case sources
+    case privacy
     /// One workout of one week. The week is part of it, because every week has the same days.
     case workout(WorkoutPosition)
 }
@@ -16,11 +17,14 @@ extension View {
     ) -> some View {
         navigationDestination(for: PlanRoute.self) { route in
             switch route {
-            case .allWeeks: AllWeeksView(store: store, workoutBuilder: workoutBuilder, onOpen: onOpen)
-            case .sources: SourcesView()
+            case .allWeeks: AllWeeksView(store: store, workoutBuilder: workoutBuilder, onOpen: onOpen).logsScreen(.allWeeks)
+            case .sources: SourcesView().logsScreen(.sources)
+            case .privacy: PrivacyView()
             case .workout(let position):
                 TrainingDayDestinationView(
-                    position: position, store: store, workoutBuilder: workoutBuilder, workoutCoordinator: workoutCoordinator)
+                    position: position, store: store, workoutBuilder: workoutBuilder, workoutCoordinator: workoutCoordinator
+                )
+                .logsScreen(.trainingDay)
             }
         }
     }

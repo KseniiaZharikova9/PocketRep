@@ -9,6 +9,8 @@ build/
 
 # Signing
 Signing.local.xcconfig
+Sentry.local.xcconfig
+.sentryclirc
 *.mobileprovision
 *.provisionprofile
 *.p12

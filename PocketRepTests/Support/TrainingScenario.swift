@@ -13,11 +13,12 @@ final class TrainingScenario {
 
     init(
         repository: any TrainingRepository, plan: TrainingPlan? = nil, editor: TrainingPlanEditor? = nil,
+        logger: any AppLogger = .test,
         predict: @escaping TrainingStore.Predict = { _, _, _ in .none }
     ) async throws {
         store = TrainingStore(
             plan: try plan ?? .sample(), repository: repository, editor: try editor ?? TrainingPlanEditor(rules: try .test()),
-            logger: .test, predict: predict)
+            logger: logger, predict: predict)
         workoutCoordinator = WorkoutCoordinator(store: store, workoutBuilder: try .test(), alerts: alerts, now: { [unowned self] in date })
         await store.load()
     }

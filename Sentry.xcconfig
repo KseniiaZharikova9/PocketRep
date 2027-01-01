@@ -1,0 +1,5 @@
+// Where the diagnostics go. Your own address goes into Sentry.local.xcconfig, which stays out of git:
+// SENTRY_DSN = <key>@<host>/<project>
+// Leave out "https://", because two slashes start a comment in this file. Without an address the app sends nothing and does not ask.
+SENTRY_DSN =
+#include? "Sentry.local.xcconfig"

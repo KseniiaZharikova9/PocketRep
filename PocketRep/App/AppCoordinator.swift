@@ -1,5 +1,4 @@
 import Observation
-import OSLog
 
 @MainActor
 @Observable
@@ -20,12 +19,12 @@ final class AppCoordinator {
 
     private let openStore: StoreFactory
     private let canRun: @Sendable (TrainingPlan, [WorkoutLog]) -> Bool
-    private let logger: Logger
+    private let logger: any AppLogger
     private(set) var repository: (any TrainingRepository)?
     private var isStarting = false
 
     /// - Parameter canRun: false for a plan this version would have to change first.
-    init(openStore: @escaping StoreFactory, canRun: @escaping @Sendable (TrainingPlan, [WorkoutLog]) -> Bool, logger: Logger) {
+    init(openStore: @escaping StoreFactory, canRun: @escaping @Sendable (TrainingPlan, [WorkoutLog]) -> Bool, logger: any AppLogger) {
         self.openStore = openStore
         self.canRun = canRun
         self.logger = logger
@@ -36,11 +35,11 @@ final class AppCoordinator {
         isStarting = true
         defer { isStarting = false }
         do {
-            let repository = try await openStore()
+            let repository = try await logger.measuring(.openingStorage) { try await openStore() }
             self.repository = repository
             await loadPlan(from: repository)
         } catch {
-            logger.error("Opening the store failed: \(error, privacy: .private)")
+            logger.report(.storageNotOpened, cause: error)
             phase = .storageUnavailable
         }
     }
@@ -60,6 +59,7 @@ final class AppCoordinator {
             let lastBlock = try await repository.workouts().map(\.position.block).max() ?? 0
             plan.block = lastBlock + 1
             try await repository.save(plan)
+            logger.record(.planCreated)
         } catch {
             report(.planNotSaved, cause: error)
         }
@@ -71,6 +71,7 @@ final class AppCoordinator {
         do {
             let repository = try openedStore()
             try await repository.startOver()
+            logger.record(.planSetAside)
             await showOnboarding(repository)
         } catch {
             report(.planNotSetAside, cause: error)
@@ -80,6 +81,7 @@ final class AppCoordinator {
     func bringBack() async {
         do {
             phase = .ready(try await openedStore().bringBackPreviousPlan())
+            logger.record(.planBroughtBack)
         } catch {
             report(.planNotBroughtBack, cause: error)
         }
@@ -91,7 +93,7 @@ final class AppCoordinator {
                 if let previousPlan = try await repository.loadPreviousPlan() { canRun(previousPlan, try await repository.workouts()) } else
                 { false }
         } catch {
-            logger.error("Reading the earlier plan failed: \(error, privacy: .private)")
+            logger.report(.earlierPlanUnreadable, cause: error)
             canBringBack = false
         }
         phase = .onboarding
@@ -114,7 +116,7 @@ final class AppCoordinator {
     }
 
     private func report(_ error: AppError, cause: any Error) {
-        logger.error("\(String(describing: error), privacy: .public): \(cause, privacy: .private)")
+        logger.report(error.problem, cause: cause)
         self.error = error
     }
 }

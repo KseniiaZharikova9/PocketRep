@@ -14,7 +14,9 @@ struct RootView: View {
             case .onboarding:
                 OnboardingView(
                     language: dependencies.language, onBringBack: coordinator.canBringBack ? { await coordinator.bringBack() } : nil,
-                    model: dependencies.makeOnboarding { await coordinator.accept($0) })
+                    model: dependencies.makeOnboarding { await coordinator.accept($0) }
+                )
+                .logsScreen(.onboarding)
             case .ready(let plan):
                 if let repository = coordinator.repository {
                     MainTabView(
@@ -33,12 +35,25 @@ struct RootView: View {
         } message: { error in
             Text(error.message)
         }
+        .sheet(isPresented: asksAboutDiagnostics) { DiagnosticsQuestionView(onAnswer: dependencies.diagnostics.answer) }
         .environment(\.locale, dependencies.language.locale)
+        .environment(\.appLogger, dependencies.logger)
+        .environment(dependencies.diagnostics)
         .environment(dependencies.language)
         .environment(\.ruleBook, dependencies.ruleBook)
         .environment(\.setSources, dependencies.workoutBuilder.scheme.sources)
         .environment(\.weightSources, WeightSources(dependencies.startingWeights, catalog: dependencies.catalog))
         .environment(\.exerciseCatalog, dependencies.catalog)
+    }
+
+    /// Not over the start and not over an alert. Closing the question without an answer is a no.
+    private var asksAboutDiagnostics: Binding<Bool> {
+        Binding {
+            guard dependencies.diagnostics.needsAnswer, coordinator.error == nil else { return false }
+            return coordinator.phase != .loading && coordinator.phase != .storageUnavailable
+        } set: {
+            if !$0, dependencies.diagnostics.needsAnswer { dependencies.diagnostics.answer(false) }
+        }
     }
 
     private var hasError: Binding<Bool> {

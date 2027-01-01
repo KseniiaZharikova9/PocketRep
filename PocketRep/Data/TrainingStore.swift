@@ -1,5 +1,4 @@
 import Foundation
-import OSLog
 import Observation
 
 /// The plan with everything done so far. Screens read it, so they all change together.
@@ -19,7 +18,7 @@ final class TrainingStore {
 
     private let repository: any TrainingRepository
     private let editor: any TrainingPlanEditing
-    private let logger: Logger
+    private let logger: any AppLogger
     private let now: () -> Date
     private let predict: Predict
     private var prediction: Task<Void, Never>?
@@ -28,7 +27,7 @@ final class TrainingStore {
     typealias Predict = @Sendable (TrainingPlan, [WorkoutLog], Date) async -> PersonalPredictions
 
     init(
-        plan: TrainingPlan, repository: any TrainingRepository, editor: any TrainingPlanEditing, logger: Logger,
+        plan: TrainingPlan, repository: any TrainingRepository, editor: any TrainingPlanEditing, logger: any AppLogger,
         now: @escaping () -> Date = { .now },
         predict: @escaping Predict = { _, _, _ in .none }
     ) {
@@ -94,7 +93,7 @@ final class TrainingStore {
         do {
             try await repository.saveRebuilt(updated)
         } catch {
-            logger.error("The updated plan was not saved: \(error, privacy: .private)")
+            logger.report(.updatedPlanNotSaved, cause: error)
         }
     }
 
@@ -102,6 +101,7 @@ final class TrainingStore {
 
     /// Saves in the order of the changes, without making the screen wait.
     func record(_ draft: WorkoutDraft) {
+        if self.draft == nil { logger.record(.workoutStarted) }
         self.draft = draft
         let previous = pendingSave
         pendingSave = Task {
@@ -126,6 +126,7 @@ final class TrainingStore {
             previousPlan = nil
             self.draft = nil
             forgetPredictions()
+            logger.record(.workoutFinished)
             return workout
         } catch {
             report(.notSaved, cause: error)
@@ -156,7 +157,11 @@ final class TrainingStore {
     }
 
     /// Saves the numbers the user corrected, and notes that they were corrected.
-    func correct(_ workout: WorkoutLog) async -> Bool { await update(workout.corrected(at: now())) }
+    func correct(_ workout: WorkoutLog) async -> Bool {
+        guard await update(workout.corrected(at: now())) else { return false }
+        logger.record(.workoutCorrected)
+        return true
+    }
 
     func delete(_ id: WorkoutLog.ID) async -> Bool {
         let isDeleted = await attempt(.notDeleted) {
@@ -259,6 +264,7 @@ final class TrainingStore {
             previousPlan = nil
             workouts = (workouts + [workout]).sorted { $0.finishedAt > $1.finishedAt }
             forgetPredictions()
+            logger.record(.workoutLoggedLater)
         }
     }
 
@@ -280,10 +286,11 @@ final class TrainingStore {
 
     /// The log of decisions. A failure is only logged, because nothing the user sees depends on it.
     func note(_ kind: TrainingEvent.Kind) async {
+        logger.record(kind.appEvent)
         do {
             try await repository.add(TrainingEvent(date: now(), kind: kind))
         } catch {
-            logger.error("The event was not saved: \(error, privacy: .private)")
+            logger.report(.eventNotSaved, cause: error)
         }
     }
 
@@ -326,7 +333,7 @@ final class TrainingStore {
     }
 
     private func report(_ error: TrainingStoreError, cause: any Error) {
-        logger.error("\(String(describing: error), privacy: .public): \(cause, privacy: .private)")
+        logger.report(error.problem, cause: cause)
         self.error = error
     }
 }

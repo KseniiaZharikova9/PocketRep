@@ -9,6 +9,7 @@
         let repsInReserveAnswer: RepsInReserveAnswer?
         let language: AppLanguage
         let story: SampleStory
+        let asksAboutDiagnostics: Bool
 
         /// Nil in a normal start.
         init?(environment: [String: String]) {
@@ -19,16 +20,24 @@
                 RepsInReserveAnswer.init(rawValue:))
             language = environment[SampleKey.language.rawValue].flatMap(AppLanguage.init(identifier:)) ?? .english
             story = environment[SampleKey.story.rawValue].flatMap(SampleStory.init(rawValue:)) ?? .asPlanned
+            asksAboutDiagnostics = environment[SampleKey.asksAboutDiagnostics.rawValue] != nil
         }
 
         @MainActor func dependencies() -> AppDependencies {
             let settings = LanguageService(store: ChosenLanguage(identifier: language.rawValue)), sample = self
-            return .make(language: settings) { try await sample.openStore() }
+            return .make(language: settings, diagnostics: diagnostics, logger: ConsoleLogger()) { try await sample.openStore() }
+        }
+
+        @MainActor private var diagnostics: DiagnosticsService {
+            DiagnosticsService(connection: asksAboutDiagnostics ? NoConnection() : nil, store: NoAnswerYet())
         }
 
         @MainActor private func openStore() async throws -> any TrainingRepository {
             let repository = SwiftDataTrainingRepository(modelContainer: try .training(ModelConfiguration(isStoredInMemoryOnly: true)))
-            let tools = AppDependencies.make(language: LanguageService(store: ChosenLanguage(identifier: language.rawValue))) { repository }
+            let tools = AppDependencies.make(
+                language: LanguageService(store: ChosenLanguage(identifier: language.rawValue)), diagnostics: diagnostics,
+                logger: ConsoleLogger()
+            ) { repository }
             let profile = UserProfile(experience: story.experience, daysPerWeek: daysPerWeek)
             let schedule = try await tools.generator.generateSchedule(for: profile)
             let plan = story.plan(TrainingPlan(profile: profile, schedule: schedule), editor: tools.editor, catalog: tools.catalog)
@@ -110,6 +119,16 @@
                 return workout.corrected(at: workout.finishedAt)
             }
         }
+    }
+
+    private struct NoConnection: DiagnosticsConnecting {
+        func start() {}
+        func stop() {}
+    }
+
+    private struct NoAnswerYet: DiagnosticsConsentStoring {
+        func load() -> Bool? { nil }
+        func save(_ isAllowed: Bool) {}
     }
 
     private struct ChosenLanguage: LanguageStoring {

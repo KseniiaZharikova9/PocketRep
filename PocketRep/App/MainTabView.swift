@@ -30,16 +30,21 @@ struct MainTabView: View {
                 TodayView(
                     coordinator: todayCoordinator, store: store, workoutCoordinator: workoutCoordinator,
                     workoutBuilder: dependencies.workoutBuilder, language: dependencies.language, editor: dependencies.editor,
-                    advisor: dependencies.advisor)
+                    advisor: dependencies.advisor
+                )
+                .logsScreen(.today)
             }
             Tab(.tabPlan, systemImage: Icon.plan) {
                 PlanView(
                     coordinator: planCoordinator, store: store, workoutCoordinator: workoutCoordinator,
                     workoutBuilder: dependencies.workoutBuilder, editor: dependencies.editor,
-                    onStartOver: onStartOver, onBringBack: onBringBack)
+                    onStartOver: onStartOver, onBringBack: onBringBack
+                )
+                .logsScreen(.plan)
             }
             Tab(.tabHistory, systemImage: Icon.history) {
                 HistoryView(coordinator: historyCoordinator, store: store, catalog: dependencies.catalog, now: workoutCoordinator.now)
+                    .logsScreen(.history)
             }
         }
         .task { await store.load() }
@@ -47,7 +52,7 @@ struct MainTabView: View {
         .onChange(of: scenePhase) { if scenePhase == .active, store.isLoaded { store.refreshPredictions() } }
         .onChange(of: dependencies.language.current) { workoutCoordinator.languageChanged() }
         .fullScreenCover(item: $workoutCoordinator.active) {
-            WorkoutView(model: $0, coordinator: workoutCoordinator).storeErrorAlert(store)
+            WorkoutView(model: $0, coordinator: workoutCoordinator).logsScreen(.workout).storeErrorAlert(store)
         }
         .storeErrorAlert(store, isActive: workoutCoordinator.active == nil)
     }

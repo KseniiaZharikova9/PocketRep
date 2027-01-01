@@ -42,6 +42,7 @@ struct PlanView: View {
                 Note(text: .programAdvice)
                 WeeklySetsCard(volumes: weeklyVolume)
                 Button(.sourcesTitle) { coordinator.open(.sources) }.secondaryActionStyle().elementID(.sources)
+                Button(.privacyTitle) { coordinator.open(.privacy) }.secondaryActionStyle().elementID(.privacy)
             }
             .screenTitle(.tabPlan)
             .sheet(item: $coordinator.sheet, content: sheet)
@@ -64,8 +65,10 @@ struct PlanView: View {
             AdjustView(model: AdjustViewModel(store: store, workoutBuilder: workoutBuilder, editor: editor, now: workoutCoordinator.now)) {
                 coordinator.present(.planSettings)
             }
+            .logsScreen(.adjustment)
         case .planSettings:
             PlanSettingsView(model: PlanSettingsViewModel(store: store, catalog: workoutBuilder.catalog, now: workoutCoordinator.now))
+                .logsScreen(.planSettings)
         }
     }
 

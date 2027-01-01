@@ -1,5 +1,4 @@
 import Foundation
-import OSLog
 
 /// The one place where concrete services are chosen. Everything else receives them.
 @MainActor
@@ -16,17 +15,23 @@ struct AppDependencies {
     let startingWeights: StartingWeightTable?
     let restAlerts: any RestNotifying
     let language: LanguageService
-    let logger: Logger
+    let logger: any AppLogger
+    let diagnostics: DiagnosticsService
 
     static func live() -> AppDependencies {
-        make(language: LanguageService(store: SystemLanguageStore()), openStore: SwiftDataTrainingRepository.open)
+        // First, so that a crash in everything below is reported too.
+        let diagnostics = DiagnosticsService(connection: SentryConnection(), store: DiagnosticsConsentStore())
+        return make(
+            language: LanguageService(store: SystemLanguageStore()), diagnostics: diagnostics,
+            logger: CombinedLogger(loggers: [ConsoleLogger(), SentryReporter()]), openStore: SwiftDataTrainingRepository.open)
     }
 
-    static func make(language: LanguageService, openStore: @escaping AppCoordinator.StoreFactory) -> AppDependencies {
-        let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "PocketRep", category: "app")
+    static func make(
+        language: LanguageService, diagnostics: DiagnosticsService, logger: any AppLogger, openStore: @escaping AppCoordinator.StoreFactory
+    ) -> AppDependencies {
         let catalog = exerciseCatalog(logger)
         let book = ruleBook(logger)
-        let weights = startingWeights(catalog, logger)
+        let weights = startingWeights(logger)
         let rules = TrainingRules(
             catalog: catalog, starting: StartingWeightAdvisor(rules: startingWeightRules(logger), table: weights),
             numbers: ruleNumbers(book, logger), scheme: setScheme(logger), walks: walkRules(logger), progress: progressRules(logger))
@@ -44,12 +49,13 @@ struct AppDependencies {
             startingWeights: weights,
             restAlerts: RestNotificationService(language: language, logger: logger),
             language: language,
-            logger: logger
+            logger: logger,
+            diagnostics: diagnostics
         )
     }
 
     /// The model chooses the exercises of a new plan. Without it, or when its plan does not pass the check, the rules make the plan alone.
-    private static func planGenerator(_ rules: TrainingRules, _ model: any MovementScoring, _ logger: Logger) -> any PlanGenerating {
+    private static func planGenerator(_ rules: TrainingRules, _ model: any MovementScoring, _ logger: any AppLogger) -> any PlanGenerating {
         let validator = PlanValidator(rules: rules)
         let chooser = ModelExerciseChooser(selector: rules.selector, scoring: model)
         return PlanGeneratorWithFallback(
@@ -57,81 +63,79 @@ struct AppDependencies {
                 base: ModelPlanGenerator(planBuilder: TrainingPlanBuilder(rules: rules, chooser: chooser), scoring: model),
                 validator: validator),
             fallback: ValidatedPlanGenerator(base: RulesPlanGenerator(planBuilder: TrainingPlanBuilder(rules: rules)), validator: validator)
-        ) { logger.error("Plan of the model: \(String(describing: $0), privacy: .public)") }
+        ) { logger.report(.planOfModelNotUsed, cause: $0) }
     }
 
     /// An empty catalog makes every new plan fail with a message instead of a crash.
-    private static func exerciseCatalog(_ logger: Logger) -> ExerciseCatalog {
+    private static func exerciseCatalog(_ logger: any AppLogger) -> ExerciseCatalog {
         do {
             return try JSONFileLoader<ExerciseCatalog>(name: ResourceNames.exerciseCatalog).load()
         } catch {
-            logger.fault("Exercise catalog: \(String(describing: error), privacy: .public)")
+            logger.report(.fileUnreadable(ResourceNames.exerciseCatalog), cause: error)
             return ExerciseCatalog([])
         }
     }
 
-    private static func ruleBook(_ logger: Logger) -> TrainingRuleBook? {
+    private static func ruleBook(_ logger: any AppLogger) -> TrainingRuleBook? {
         do {
             return try JSONFileLoader<TrainingRuleBook>(name: ResourceNames.trainingRules).load()
         } catch {
-            logger.error("Training rules: \(String(describing: error), privacy: .public)")
+            logger.report(.fileUnreadable(ResourceNames.trainingRules), cause: error)
             return nil
         }
     }
 
-    private static func ruleNumbers(_ book: TrainingRuleBook?, _ logger: Logger) -> TrainingRuleValues {
+    private static func ruleNumbers(_ book: TrainingRuleBook?, _ logger: any AppLogger) -> TrainingRuleValues {
         guard let book else { return .careful }
         do {
             return try TrainingRuleValues(book)
         } catch {
-            logger.error("Training rule numbers: \(String(describing: error), privacy: .public)")
+            logger.report(.fileIncomplete(ResourceNames.trainingRules), cause: error)
             return .careful
         }
     }
 
-    private static func startingWeightRules(_ logger: Logger) -> StartingWeightRules {
+    private static func startingWeightRules(_ logger: any AppLogger) -> StartingWeightRules {
         do {
             return try JSONFileLoader<StartingWeightRules>(name: ResourceNames.startingWeightRules).load()
         } catch {
-            logger.error("Starting weight rules: \(String(describing: error), privacy: .public)")
+            logger.report(.fileUnreadable(ResourceNames.startingWeightRules), cause: error)
             return .careful
         }
     }
 
-    private static func startingWeights(_ catalog: ExerciseCatalog, _ logger: Logger) -> StartingWeightTable? {
+    private static func startingWeights(_ logger: any AppLogger) -> StartingWeightTable? {
         do {
-            let table = try JSONFileLoader<StartingWeightTable>(name: ResourceNames.startingWeights).load()
-            for issue in table.issues(in: catalog) { logger.info("Starting weights: \(String(describing: issue), privacy: .public)") }
-            return table
+            return try JSONFileLoader<StartingWeightTable>(name: ResourceNames.startingWeights).load()
         } catch {
-            logger.error("Starting weights: \(String(describing: error), privacy: .public)")
+            logger.report(.fileUnreadable(ResourceNames.startingWeights), cause: error)
             return nil
         }
     }
 
-    private static func setScheme(_ logger: Logger) -> SetScheme {
+    private static func setScheme(_ logger: any AppLogger) -> SetScheme {
         do {
             return try JSONFileLoader<SetScheme>(name: ResourceNames.setSchemes).load()
         } catch {
-            logger.error("Set scheme: \(String(describing: error), privacy: .public)")
+            logger.report(.fileUnreadable(ResourceNames.setSchemes), cause: error)
             return .careful
         }
     }
 
-    private static func walkRules(_ logger: Logger) -> WalkRules? {
+    private static func walkRules(_ logger: any AppLogger) -> WalkRules? {
         do {
             return try JSONFileLoader<WalkRules>(name: ResourceNames.walkRules).load()
         } catch {
-            logger.error("Walk rules: \(String(describing: error), privacy: .public)")
+            logger.report(.fileUnreadable(ResourceNames.walkRules), cause: error)
             return nil
         }
     }
 
-    private static func progressRules(_ logger: Logger) -> ProgressRules? {
+    private static func progressRules(_ logger: any AppLogger) -> ProgressRules? {
         do {
             return try JSONFileLoader<ProgressRules>(name: ResourceNames.progressRules).load()
         } catch {
-            logger.error("Progress rules: \(String(describing: error), privacy: .public)")
+            logger.report(.fileUnreadable(ResourceNames.progressRules), cause: error)
             return nil
         }
     }
@@ -142,7 +146,7 @@ struct AppDependencies {
     }
 
     func makeOnboarding(onComplete: @escaping (TrainingPlan) async -> Void) -> OnboardingViewModel {
-        OnboardingViewModel(generator: generator, onComplete: onComplete)
+        OnboardingViewModel(generator: generator, logger: logger, onComplete: onComplete)
     }
 
     func makeStore(_ plan: TrainingPlan, repository: any TrainingRepository) -> TrainingStore {

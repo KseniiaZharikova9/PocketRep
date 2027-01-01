@@ -2672,6 +2672,168 @@
         }
       }
     },
+    "diagnostics.allow" : {
+      "comment" : "Button that allows diagnostics, and the name of the switch.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share diagnostics"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправлять диагностику"
+          }
+        }
+      }
+    },
+    "diagnostics.changeLater" : {
+      "comment" : "Where the answer can be changed. Plan is a tab, Privacy a button on it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can change this at any time: Plan, then Privacy."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это можно изменить в любой момент: «План», затем «Приватность»."
+          }
+        }
+      }
+    },
+    "diagnostics.decline" : {
+      "comment" : "Button that declines diagnostics.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don't share"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не отправлять"
+          }
+        }
+      }
+    },
+    "diagnostics.message" : {
+      "comment" : "What the diagnostics are for. Sentry is the name of the service.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With your consent, PocketRep reports crashes, errors and how the app is used. The reports go to Sentry, a service for app diagnostics, and only the developer reads them."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "С вашего согласия PocketRep сообщает о сбоях, ошибках и о том, как используется приложение. Отчёты поступают в Sentry, сервис диагностики приложений, и читает их только разработчик."
+          }
+        }
+      }
+    },
+    "diagnostics.neverSent" : {
+      "comment" : "What the diagnostics never contain.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your weight, height, age and sex, the areas you protect, answers about pain, your exercises, weights and repetitions."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш вес, рост, возраст и пол, зоны, которые вы бережёте, ответы о боли, ваши упражнения, веса и повторения."
+          }
+        }
+      }
+    },
+    "diagnostics.neverSentTitle" : {
+      "comment" : "Heading over the list of what is never sent.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What is never sent"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Что не отправляется никогда"
+          }
+        }
+      }
+    },
+    "diagnostics.sent" : {
+      "comment" : "What the diagnostics contain.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crashes and errors, opened screens, actions such as a finished workout, and loading times. Also the iPhone model, iOS and app version, language, region and time zone, and a random number for this installation."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сбои и ошибки, открытые экраны, действия, например завершение тренировки, и время загрузки. А ещё модель iPhone, версии iOS и приложения, язык, регион и часовой пояс, и случайный номер этой установки."
+          }
+        }
+      }
+    },
+    "diagnostics.sentTitle" : {
+      "comment" : "Heading over the list of what is sent.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What is sent"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Что отправляется"
+          }
+        }
+      }
+    },
+    "diagnostics.title" : {
+      "comment" : "Title of the question about diagnostics.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Help fix problems?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Помочь исправлять ошибки?"
+          }
+        }
+      }
+    },
     "earlierPlan.bringBack" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5249,13 +5411,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fixed rules choose every weight. A small model on this iPhone only compares its forecast with your results, and nothing leaves the phone."
+            "value" : "Fixed rules choose every weight. A small model on this iPhone only compares its forecast with your results, and both stay on the phone."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Все веса выбирают правила. Маленькая модель на этом iPhone только сравнивает свой прогноз с вашими результатами, и всё остаётся на телефоне."
+            "value" : "Все веса выбирают правила. Маленькая модель на этом iPhone только сравнивает свой прогноз с вашими результатами, и всё это остаётся на телефоне."
           }
         }
       }
@@ -5508,6 +5670,78 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Лёгкая неделя: меньше вес или меньше повторов."
+          }
+        }
+      }
+    },
+    "privacy.nothingSent" : {
+      "comment" : "Shown when this build has no service for diagnostics.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This version sends no diagnostics."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эта версия не отправляет диагностику."
+          }
+        }
+      }
+    },
+    "privacy.onDevice" : {
+      "comment" : "Where the training data is.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your profile, plan and workouts stay on this iPhone."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш профиль, план и тренировки остаются на этом iPhone."
+          }
+        }
+      }
+    },
+    "privacy.policy" : {
+      "comment" : "Link to the privacy policy.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy policy"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Политика конфиденциальности"
+          }
+        }
+      }
+    },
+    "privacy.title" : {
+      "comment" : "Button and title of the privacy screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приватность"
           }
         }
       }
@@ -8316,13 +8550,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A gym program built from your body and your goal. Everything stays on this device."
+            "value" : "A gym program built from your body and your goal. Your answers and workouts stay on this device."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Программа для зала под ваше тело и цель. Всё остаётся на этом устройстве."
+            "value" : "Программа для зала под ваше тело и цель. Ваши ответы и тренировки остаются на этом устройстве."
           }
         }
       }

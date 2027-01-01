@@ -1,5 +1,4 @@
 import Foundation
-import OSLog
 import UserNotifications
 
 /// Tells the user that the rest is over while the app is closed or the screen is locked.
@@ -19,9 +18,9 @@ final class RestNotificationService: RestNotifying {
     private let center = UNUserNotificationCenter.current()
     private let defaults: UserDefaults
     private let language: LanguageService
-    private let logger: Logger
+    private let logger: any AppLogger
 
-    init(defaults: UserDefaults = .standard, language: LanguageService, logger: Logger) {
+    init(defaults: UserDefaults = .standard, language: LanguageService, logger: any AppLogger) {
         self.defaults = defaults
         self.language = language
         self.logger = logger
@@ -37,7 +36,7 @@ final class RestNotificationService: RestNotifying {
         do {
             _ = try await center.requestAuthorization(options: [.alert, .sound])
         } catch {
-            logger.error("Asking for notifications failed: \(error, privacy: .private)")
+            logger.report(.notificationsNotAsked, cause: error)
         }
     }
 
@@ -60,7 +59,7 @@ final class RestNotificationService: RestNotifying {
             do {
                 try await center.add(request)
             } catch {
-                logger.error("The rest alert was not scheduled: \(error, privacy: .private)")
+                logger.report(.restAlertNotScheduled, cause: error)
             }
         }
     }

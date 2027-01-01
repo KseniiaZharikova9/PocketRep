@@ -11,11 +11,16 @@ final class OnboardingViewModel {
     private(set) var error: PlanError?
 
     private let generator: any PlanGenerating
+    private let logger: any AppLogger
     private let now: () -> Date
     private let onComplete: (TrainingPlan) async -> Void
 
-    init(generator: any PlanGenerating, now: @escaping () -> Date = { .now }, onComplete: @escaping (TrainingPlan) async -> Void) {
+    init(
+        generator: any PlanGenerating, logger: any AppLogger, now: @escaping () -> Date = { .now },
+        onComplete: @escaping (TrainingPlan) async -> Void
+    ) {
         self.generator = generator
+        self.logger = logger
         self.now = now
         self.onComplete = onComplete
     }
@@ -23,6 +28,8 @@ final class OnboardingViewModel {
     func toggle(_ limitation: Limitation) {
         profile.limitations.formSymmetricDifference([limitation])
     }
+
+    func finished(_ step: OnboardingStep) { logger.record(.onboardingStepFinished(step.number)) }
 
     func createPlan() async {
         guard !isGenerating else { return }
@@ -33,11 +40,12 @@ final class OnboardingViewModel {
         profile.weightCheckedAt = now()
         let profile = profile
         do {
-            let schedule = try await generator.generateSchedule(for: profile)
+            let schedule = try await logger.measuring(.creatingPlan) { try await generator.generateSchedule(for: profile) }
             await onComplete(TrainingPlan(profile: profile, schedule: schedule))
         } catch is CancellationError {
             return
         } catch {
+            logger.report(.planNotCreated, cause: error)
             self.error = error as? PlanError ?? .generationFailed
         }
     }

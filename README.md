@@ -1,6 +1,6 @@
 # PocketRep
 
-An iOS 27 strength coach that runs entirely on the device.
+An iOS 27 strength coach that works entirely on the device. Only diagnostics can leave it, and only after a yes.
 
 ## What it does
 
@@ -38,11 +38,12 @@ App       AppDependencies connects all of them
 | Folder | What is inside |
 |---|---|
 | `PocketRep/App` | The start: `PocketRepApp`, `RootView`, `AppCoordinator` (which screen the app opens with) and `AppDependencies`, the only place that creates concrete services. `UITestSupport` has the made-up user for UI tests; it is in Debug builds only, apart from the names of buttons. |
-| `PocketRep/Features` | One folder for each part of the app: `Onboarding`, `Today`, `Plan`, `Workout`, `Adjust`, `History`, `ExerciseDemo`. Inside: `…View`, `…ViewModel`, `…Coordinator` where screens lead to other screens, and `Components` with the small views of that part. |
+| `PocketRep/Features` | One folder for each part of the app: `Onboarding`, `Today`, `Plan`, `Workout`, `Adjust`, `History`, `ExerciseDemo`, `Privacy`. Inside: `…View`, `…ViewModel`, `…Coordinator` where screens lead to other screens, and `Components` with the small views of that part. |
 | `PocketRep/Domain/Models` | Plain values: `TrainingPlan`, `TrainingDay`, `WorkoutDraft`, `WorkoutLog`, `Exercise`, `UserProfile`. |
+| `PocketRep/Domain/Diagnostics` | What the app may log: closed lists of events, problems and timed work. |
 | `PocketRep/Domain/Training` | The rules: `PlanBuilding`, `StartingWeights`, `Progression`, `NewBlock`, `Breaks`, `Adjustments`, `Validation`. No SwiftUI and no SwiftData. |
 | `PocketRep/Data` | `TrainingStore`, saving with SwiftData in `Persistence`, reading the JSON files in `Catalog`. |
-| `PocketRep/Services` | Notifications, language, video, and the adapters between the app and the models of the package. |
+| `PocketRep/Services` | Notifications, language, video, diagnostics, and the adapters between the app and the models of the package. |
 | `PocketRep/DesignSystem` | Tokens (spacing, colours, type, icons), shared components and styles. |
 | `PocketRep/Constants` | Named values by topic. |
 | `PocketRep/Resources` | `Localization` (all texts), `TrainingData` (numbers of the rules with their sources), `ExerciseDemos`, `Assets`. |
@@ -90,6 +91,20 @@ Open `PocketRep.xcodeproj` in Xcode 27 or later, choose the scheme `PocketRep` a
 
 Every workout keeps what was planned and what was done: each set with its weight, repetitions, time and whether it was done or skipped, warm-up sets, the reason for an easier workout, and corrections. Swaps, plan changes and answers in Adjust are dated events. The log holds IDs and numbers only and never leaves the device.
 
+## Diagnostics
+
+Crashes, errors, log lines and metrics go to [Sentry](https://sentry.io), if the user agrees and the build has an address.
+
+- **Code.** Everything logs through the protocol `AppLogger`. It takes only `AppEvent`, `AppProblem` and `AppWork`, never free text, so body data and results cannot get in by accident. `ConsoleLogger` writes to the log of the phone, `SentryReporter` sends. Only `SentryReporter` and `SentryConnection` know Sentry.
+- **Consent.** `DiagnosticsService` starts Sentry only after a yes. The switch is in Plan > Privacy. [PRIVACY.md](PRIVACY.md) says what is sent. Change it together with the lists.
+- **Address.** Create `Sentry.local.xcconfig` beside the project with `SENTRY_DSN = <key>@<host>/<project>`, without `https://`. Git ignores the file. Without it the app sends nothing and does not ask.
+- **Readable crashes.** Sentry needs the debug symbols of every released build. After archiving, with the [Sentry CLI](https://cli.sentry.dev/getting-started/) and its token in `SENTRY_AUTH_TOKEN`:
+
+  ```bash
+  sentry debug-files upload --org <organization> --project <project> <archive>.xcarchive/dSYMs
+  ```
+- **A new event** is a case in `AppEvent`. Never give it body data, protected areas, answers about pain, exercises, weights or repetitions.
+
 ## Rules for this project
 
 - **Texts** live in `Resources/Localization/*.xcstrings` under stable keys, never in Swift. Tests use the keys too.
@@ -102,7 +117,7 @@ Every workout keeps what was planned and what was done: each set with its weight
 
 ## Stack
 
-Swift 6 language mode, SwiftUI, Observation, SwiftData in a `@ModelActor` with versioned migrations, Swift Charts, Swift Testing, MVVM with coordinators, one local Swift package. No other dependencies.
+Swift 6 language mode, SwiftUI, Observation, SwiftData in a `@ModelActor` with versioned migrations, Swift Charts, Swift Testing, MVVM with coordinators, one local Swift package. The only other dependency is the [Sentry SDK](https://github.com/getsentry/sentry-cocoa) (MIT).
 
 ## Health notice
 
