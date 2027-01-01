@@ -6,12 +6,12 @@ import Observation
 final class AdjustViewModel {
     private(set) var isSaving = false
 
-    let store: TrainingStore
     let catalog: ExerciseCatalog
+    private let store: TrainingStore
     private let workoutBuilder: NextWorkoutBuilder
     private let editor: any TrainingPlanEditing
     private var advisor: AdjustmentBuilder { AdjustmentBuilder(editor: editor, workoutBuilder: workoutBuilder) }
-    let now: () -> Date
+    private let now: () -> Date
 
     init(store: TrainingStore, workoutBuilder: NextWorkoutBuilder, editor: any TrainingPlanEditing, now: @escaping () -> Date) {
         self.store = store
