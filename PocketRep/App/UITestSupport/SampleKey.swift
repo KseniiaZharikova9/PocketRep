@@ -2,6 +2,8 @@
 enum SampleKey: String {
     case days = "SAMPLE_DAYS"
     case finishedWorkouts = "SAMPLE_DONE"
+    /// How long ago the last workout was. Without it there was no break.
+    case daysSinceLastWorkout = "SAMPLE_DAYS_AWAY"
     /// How many repetitions were left after every middle set. Without it nobody answered.
     case repsInReserve = "SAMPLE_SPARE"
     case language = "SAMPLE_LANGUAGE"

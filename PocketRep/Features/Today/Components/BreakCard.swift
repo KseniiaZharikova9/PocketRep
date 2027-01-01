@@ -8,8 +8,8 @@ struct BreakCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.medium) {
             Text(.breakQuestion(days: question.days)).font(Typography.cardTitle)
-            Button(.breakDidNotTrain) { onAnswer(false) }.secondaryActionStyle()
-            Button(.breakForgotToLog) { onAnswer(true) }.secondaryActionStyle()
+            Button(.breakDidNotTrain) { onAnswer(false) }.secondaryActionStyle().elementID(.didNotTrain)
+            Button(.breakForgotToLog) { onAnswer(true) }.secondaryActionStyle().elementID(.forgotToLog)
         }
         .card()
     }

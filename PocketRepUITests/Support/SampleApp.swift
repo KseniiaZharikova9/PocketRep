@@ -21,6 +21,7 @@ final class SampleApp {
     private static let clearShare = 0.85
     private static let sightShare = 0.96
     private static let backButton = "BackButton"
+    private static let homeScreen = "com.apple.springboard"
     private static let textSizeKey = "-UIPreferredContentSizeCategoryName"
     /// The names of scroll bars, tool bars and symbols come from the system and follow the phone.
     private static let readableTypes: Set<XCUIElement.ElementType> = [
@@ -33,8 +34,8 @@ final class SampleApp {
     private let app = XCUIApplication()
 
     init(
-        _ test: XCTestCase, language: AppLanguage, days: Int, finishedWorkouts: Int, repsInReserve: Int? = nil,
-        story: SampleStory = .asPlanned, restInSeconds: Int? = nil, textSize: UIContentSizeCategory? = nil,
+        _ test: XCTestCase, language: AppLanguage, days: Int, finishedWorkouts: Int, daysSinceLastWorkout: Int? = nil,
+        repsInReserve: Int? = nil, story: SampleStory = .asPlanned, restInSeconds: Int? = nil, textSize: UIContentSizeCategory? = nil,
         asksAboutDiagnostics: Bool = false
     ) {
         self.test = test
@@ -47,6 +48,7 @@ final class SampleApp {
         ]
         app.launchEnvironment[SampleKey.repsInReserve.rawValue] = repsInReserve.map(String.init)
         app.launchEnvironment[SampleKey.restInSeconds.rawValue] = restInSeconds.map(String.init)
+        app.launchEnvironment[SampleKey.daysSinceLastWorkout.rawValue] = daysSinceLastWorkout.map(String.init)
         if let textSize { app.launchArguments = [Self.textSizeKey, textSize.rawValue] }
         if asksAboutDiagnostics { app.launchEnvironment[SampleKey.asksAboutDiagnostics.rawValue] = "1" }
         app.launch()
@@ -253,11 +255,32 @@ final class SampleApp {
         }
     }
 
-    func photo(_ name: String) {
-        let photo = XCTAttachment(screenshot: app.screenshot())
+    func photo(_ name: String) { add(app.screenshot(), name) }
+
+    private func add(_ screenshot: XCUIScreenshot, _ name: String) {
+        let photo = XCTAttachment(screenshot: screenshot)
         photo.name = "\(language.rawValue)-\(name)"
         photo.lifetime = .keepAlways
         test.add(photo)
+    }
+
+    /// Leaves the app, pulls down the cards of the Lock Screen and comes back.
+    /// - Returns: whether the text is on them.
+    @discardableResult func lookAtTheLockScreen(_ name: String, for resource: LocalizedStringResource) throws -> Bool {
+        let system = XCUIApplication(bundleIdentifier: Self.homeScreen)
+        XCUIDevice.shared.press(.home)
+        XCTAssert(app.wait(for: .runningBackground, timeout: Self.patience) || app.state == .runningBackgroundSuspended)
+        let top = system.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0))
+        top.press(forDuration: 0.1, thenDragTo: system.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.9)))
+        Thread.sleep(forTimeInterval: Self.briefPatience)
+        add(XCUIScreen.main.screenshot(), name)
+        let words = NSPredicate(format: "label CONTAINS %@", try text(resource))
+        let isShown = system.descendants(matching: .any).matching(words).firstMatch.exists
+        XCTContext.runActivity(named: "\(name): \(isShown)") { _ in }
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        XCTAssert(app.wait(for: .runningForeground, timeout: Self.patience))
+        return isShown
     }
 
     private func wait(for element: XCUIElement) { XCTAssert(element.waitForExistence(timeout: Self.patience), "\(element)") }
