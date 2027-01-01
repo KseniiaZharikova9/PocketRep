@@ -47,6 +47,8 @@ struct HistoryView: View {
         }
     }
 
+    /// The longest names of days do not fit into a line of the largest text.
+    private var weekday: Date.FormatStyle.Symbol.Weekday { dynamicTypeSize.isAccessibilitySize ? .abbreviated : .wide }
     private var calendar: Calendar { .current(in: locale) }
 
     // MARK: Month
@@ -135,7 +137,7 @@ struct HistoryView: View {
                         coordinator.open(.workout(workout.id))
                     } label: {
                         HistoryRow(
-                            title: Text(workout.finishedAt, format: .dateTime.weekday(.wide).day().month(.wide).locale(locale)),
+                            title: Text(workout.finishedAt, format: .dateTime.weekday(weekday).day().month(.wide).locale(locale)),
                             detail: Text(
                                 .historySession(block: workout.position.block, week: workout.position.week, day: workout.position.day)))
                     }
