@@ -80,16 +80,16 @@ jobs:
           - name: Unit tests
             id: unit
             tests: -only-testing:PocketRepTests
+          # Four parts of about the same length. A new test class runs in 4, and a new navigation test in 1.
           - name: Tap tests 1
             id: taps-1
-            tests: -only-testing:PocketRepUITests/NavigationTapTests
+            tests: -only-testing:PocketRepUITests/NavigationTapTests -skip-testing:PocketRepUITests/NavigationTapTests/testTwoDays -skip-testing:PocketRepUITests/NavigationTapTests/testThreeDays
           - name: Tap tests 2
             id: taps-2
-            tests: -only-testing:PocketRepUITests/FirstWorkoutTapTests
+            tests: -only-testing:PocketRepUITests/FirstWorkoutTapTests -only-testing:PocketRepUITests/NavigationTapTests/testTwoDays
           - name: Tap tests 3
             id: taps-3
-            tests: -only-testing:PocketRepUITests/AdjustTapTests
-          # Everything that is not in 1 to 3, so that a new test class always runs.
+            tests: -only-testing:PocketRepUITests/AdjustTapTests -only-testing:PocketRepUITests/NavigationTapTests/testThreeDays
           - name: Tap tests 4
             id: taps-4
             tests: >-
