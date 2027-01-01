@@ -6,7 +6,7 @@ PocketRep is an iPhone app that builds a strength program. It has no accounts, n
 
 ## What stays on your iPhone
 
-Your profile (year of birth, sex, height, weight, goal, experience and protected areas), your plan, your workouts and your answers are saved on your iPhone. The app never sends them. If you back up your iPhone, the backup made by Apple can contain them.
+Your profile (age, sex, height, weight, goal, experience and protected areas), your plan, your workouts and your answers are saved on your iPhone. The app never sends them. If you back up your iPhone, the backup made by Apple can contain them.
 
 ## What is sent, and only with your consent
 
