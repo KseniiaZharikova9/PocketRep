@@ -26,10 +26,14 @@ struct PlanGeneratorTests {
 
     /// The first plan waits for the file, so it does not depend on how fast somebody answers the questions.
     @MainActor @Test func theAppMakesNewPlansWithTheModel() async throws {
-        let app = AppDependencies.make(language: LanguageService(store: FakeLanguageStore())) { throw FakeError() }
+        let logger = RecordingLogger()
+        let app = AppDependencies.make(
+            language: .test(), diagnostics: DiagnosticsService(connection: nil, store: FakeConsentStore()), logger: logger
+        ) { throw FakeError() }
         let plan = try await app.generator.generateSchedule(for: profile)
         #expect(plan == (try await TrainingPlanBuilder.withModel(rules).makeSchedule(for: profile)))
         #expect(plan != (try TrainingPlanBuilder(rules: rules).makeSchedule(for: profile)))
+        #expect(logger.problems.isEmpty)
     }
 
     @Test(arguments: ["", "{}", #"{"movements":["row"],"context":[],"muscles":[],"exercises":{},"nets":[]}"#])
