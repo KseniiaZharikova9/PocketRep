@@ -168,8 +168,8 @@ extension SetScheme {
 
     /// How many repetitions show that this many are possible at a weight this much heavier.
     func repsNeeded(for reps: Int, stepShare: Double) -> Int {
-        let needed =
-            Self.repsThatDoubleTheEstimatedMaximum * ((1 + stepShare) * (1 + Double(reps) / Self.repsThatDoubleTheEstimatedMaximum) - 1)
+        let doubling = StrengthEstimate.repsThatDoubleTheMaximum
+        let needed = doubling * ((1 + stepShare) * (1 + Double(reps) / doubling) - 1)
         return Int((needed - Self.roundingToleranceInReps).rounded(.up))
     }
 
@@ -180,8 +180,6 @@ extension SetScheme {
             scheme: self, stepShare: share, reps: reps(of: id, for: person).rising.last ?? 1, isHelp: steps.isHelp)
     }
 
-    /// Epley: the one repetition maximum is the weight times 1 + repetitions / 30.
-    private static let repsThatDoubleTheEstimatedMaximum = 30.0
     private static let roundingToleranceInReps = 1e-6
 
     func mostReps(of id: Exercise.ID) -> Int { isSmall(id) ? progression.mostRepsOfSmallMuscles : progression.mostReps }

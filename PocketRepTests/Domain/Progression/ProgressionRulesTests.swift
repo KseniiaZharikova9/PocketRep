@@ -223,4 +223,43 @@ struct ProgressionRulesTests {
         #expect(WorkoutSummary(workout: before, earlierWorkouts: [before], catalog: catalog).improvements.isEmpty)
         #expect(!WorkoutSummary(workout: before, earlierWorkouts: [], catalog: catalog).hasComparison)
     }
+
+    /// 30 kg for 10 repetitions is a little more than 32.5 kg for 6, and less than 32.5 kg for 8.
+    @Test(arguments: [(6, false), (8, true)])
+    func aBlockIsBetterOnlyWithWeightAndRepetitionsTogether(reps: Int, isBetter: Bool) throws {
+        let results = try blockResults("back-squat", [(10, 30)], then: [(reps, 32.5)])
+        #expect(results.improvements.map(\.after) == (isBetter ? [SetLog(count: reps, weightKg: 32.5)] : []))
+    }
+
+    /// The strongest set of a workout is not always its heaviest.
+    @Test func aBlockStartsFromTheStrongestSetOfItsFirstWorkout() throws {
+        let results = try blockResults("back-squat", [(10, 30), (6, 32.5)], then: [(11, 30), (6, 32.5)])
+        #expect(results.improvements.map(\.before) == [SetLog(count: 10, weightKg: 30)])
+        #expect(results.improvements.map(\.after) == [SetLog(count: 11, weightKg: 30)])
+    }
+
+    /// With help the lifted weight is the body without the help, and less help for far fewer repetitions is not better.
+    @Test func helpCountsAgainstTheBodyWeight() throws {
+        let id = try #require(catalog.exercises.first { $0.load == .assistance }).id
+        #expect(try blockResults(id, [(10, 30)], then: [(5, 27.5)], bodyWeightKg: 70).improvements.isEmpty)
+        #expect(try blockResults(id, [(10, 30)], then: [(9, 27.5)], bodyWeightKg: 70).improvements.count == 1)
+        // Without a known body weight less help is better, as before.
+        #expect(try blockResults(id, [(10, 30)], then: [(5, 27.5)]).improvements.count == 1)
+    }
+
+    private func blockResults(
+        _ id: Exercise.ID, _ first: [(Int, Double?)], then last: [(Int, Double?)], bodyWeightKg: Double? = nil
+    ) throws -> BlockResults {
+        let workouts = [first, last].enumerated().map { number, sets in
+            let date = Date(timeIntervalSince1970: Double(number + 1) * 86_400)
+            let position = WorkoutPosition(block: 1, week: number + 1, day: 1)
+            var draft = WorkoutDraft(position: position, startedAt: date, entries: [])
+            draft.bodyWeightKg = bodyWeightKg
+            return WorkoutLog(
+                position: position, startedAt: date, finishedAt: date,
+                exercises: [ExerciseLog(exerciseID: id, sets: sets.map { SetLog(count: $0.0, weightKg: $0.1) })],
+                record: draft.log(finishedAt: date).record)
+        }
+        return BlockResults(block: 1, workouts: workouts, catalog: catalog)
+    }
 }
