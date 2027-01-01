@@ -6,6 +6,7 @@
     struct SampleTraining {
         let daysPerWeek: Int
         let finishedWorkouts: Int
+        let daysSinceLastWorkout: Int?
         let repsInReserveAnswer: RepsInReserveAnswer?
         let language: AppLanguage
         let story: SampleStory
@@ -17,6 +18,7 @@
             guard let days = environment[SampleKey.days.rawValue].flatMap(Int.init) else { return nil }
             daysPerWeek = days
             finishedWorkouts = environment[SampleKey.finishedWorkouts.rawValue].flatMap(Int.init) ?? 0
+            daysSinceLastWorkout = environment[SampleKey.daysSinceLastWorkout.rawValue].flatMap(Int.init)
             repsInReserveAnswer = environment[SampleKey.repsInReserve.rawValue].flatMap(Int.init).flatMap(
                 RepsInReserveAnswer.init(rawValue:))
             language = environment[SampleKey.language.rawValue].flatMap(AppLanguage.init(identifier:)) ?? .english
@@ -47,9 +49,10 @@
             try await repository.save(plan)
             let store = tools.makeStore(plan, repository: repository)
             await store.load()
+            let pause = story.hoursBetweenWorkouts * TimeConstants.secondsPerHour
+            let sinceLastWorkout = daysSinceLastWorkout.map { Double($0) * TimeConstants.secondsPerDay } ?? pause
             for index in 0..<finishedWorkouts {
-                let date = Date.now.addingTimeInterval(
-                    -Double(finishedWorkouts - index) * story.hoursBetweenWorkouts * TimeConstants.secondsPerHour)
+                let date = Date.now.addingTimeInterval(-Double(finishedWorkouts - 1 - index) * pause - sinceLastWorkout)
                 let workoutCoordinator = WorkoutCoordinator(store: store, workoutBuilder: tools.workoutBuilder, alerts: tools.restAlerts) {
                     date
                 }

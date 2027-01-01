@@ -26,6 +26,13 @@ extension ElementID {
     static func offerAnswer(_ exercise: String, accepts: Bool) -> ElementID { ElementID("block", "offer", exercise, accepts) }
 }
 
+// MARK: Break
+
+extension ElementID {
+    static let didNotTrain = ElementID("break", "didNotTrain")
+    static let forgotToLog = ElementID("break", "forgotToLog")
+}
+
 // MARK: Plan and history
 
 extension ElementID {
@@ -98,6 +105,9 @@ extension ElementID {
     static let nextExercise = ElementID("workout", "next")
     static let skipRest = ElementID("rest", "skip")
     static let finishWorkout = ElementID("workout", "finish")
+    static let finishEarly = ElementID("workout", "finishEarly")
+    static let confirmFinishEarly = ElementID("workout", "confirmFinishEarly")
+    static let closeSummary = ElementID("workout", "closeSummary")
 
     static let openSwap = ElementID("swap", "open")
     static let closeSwap = ElementID("swap", "close")

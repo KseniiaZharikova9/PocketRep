@@ -128,11 +128,12 @@ struct WorkoutView: View {
                 if model.openSetCount > 0 { question = .finishEarly } else { Task { await model.finish() } }
             }
             .disabled(!model.hasProgress || model.isSaving)
+            .elementID(.finishEarly)
             .confirmationDialog(
                 Text(.workoutFinishEarlyQuestion(sets: model.openSetCount)),
                 isPresented: asks(.finishEarly), titleVisibility: .visible
             ) {
-                Button(.workoutFinish) { Task { await model.finish() } }
+                Button(.workoutFinish) { Task { await model.finish() } }.elementID(.confirmFinishEarly)
             }
         }
     }

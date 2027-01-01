@@ -41,7 +41,7 @@ struct WorkoutSummaryView: View {
             CardSection(title: .summaryNext) { Text(next).font(Typography.rowTitle) }
         }
         .bottomAction {
-            Button(.summaryDone, action: onDone).primaryActionStyle()
+            Button(.summaryDone, action: onDone).primaryActionStyle().elementID(.closeSummary)
         }
     }
 
