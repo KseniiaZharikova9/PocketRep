@@ -1,26 +1,50 @@
 # PocketRep
 
-An iOS 27 strength coach that works entirely on the device. Only diagnostics can leave it, and only after a yes.
+**A personal strength coach for iPhone.** Tell it about yourself, and it builds your gym program, leads you through every set and works out what to lift next time. Everything is calculated on the phone: no account and no cloud AI.
+
+![Three screens of the app: Today with the next session, the plan for that day, and the workout with its sets](Docs/Screenshots/screens.png)
+
+[What it does](#what-it-does) · [How it decides](#how-it-decides) · [Your data](#your-data) · [For developers](#for-developers) · [Health notice](#health-notice) · [Credits](#credits)
+
+## The idea
+
+Anyone who starts at the gym has the same three questions: what should I do, how heavy should it be, and when do I add weight? PocketRep answers all three, so you only have to train.
 
 ## What it does
 
-- Asks for the age, weight, height, sex, goal and experience, and builds a week for an ordinary gym: full body, or upper and lower body.
-- Leads through every workout set by set: one warm-up and three working sets, each with its own weight, a looping animation and the technique of the exercise.
-- Shows the running workout on the Lock Screen: the moving exercise, the set, the rest timer, and buttons for done, next, pause and more rest, without opening the app.
-- Works out the next weights from what was really lifted. The last week of a six-week block is lighter.
-- Starts every exercise with a number in kilograms from a table by sex, level, age and body weight. The question after the first working set corrects it.
-- Begins and ends every workout with an easy treadmill walk, with its speed and a timer.
-- Asks at the start of a block, at most once and only with a reason: a lighter start where a weight has held for long, a similar exercise, or the next level. Nothing changes without a yes, and one Undo takes it back.
-- Notices a break of one or two weeks and makes the return easier.
-- Changes the next workout or the plan with ready answers such as "short on time" or "something hurts". Every change is shown first and can be undone.
-- Shows the history with a chart for each exercise, and the results of each block.
-- English by default, Russian with one tap.
+- **Builds your program.** From your age, weight, height, sex, goal and experience it makes a plan for an ordinary gym, with two to five days a week.
+- **Gives you a weight from day one.** Every exercise with weights starts with a careful estimate. One question after the first working set corrects it.
+- **Leads the workout.** You see each set with its weight, a moving picture of the exercise, a short technique tip and a rest timer. An easy treadmill walk opens and closes every session.
+- **Works from the Lock Screen.** Finish a set, pause or add rest without opening the app.
+- **Moves you forward.** The next weights come from what you really lifted. Every sixth week is lighter.
+- **Adapts to your life.** Say "short on time" or "something hurts", or come back after a break, and it offers a change. You see every change first and can undo it.
+- **Shows your progress.** There is a chart for every exercise and a summary of every block of training.
 
-A small **model** on the device chooses the exercises of a new plan. It was trained on programmes from open research articles. **Rules** decide what it may choose from and check the result, and they alone set the days, the order, the sets, the weights and the walks. No coach has reviewed the model, and being close to the programmes of studies does not prove better results. The exact numbers of sets and repetitions are the judgement of this project, based on the sources in the app. Starting weights are conservative estimates, not medical or professional advice.
+The app speaks English and Russian.
 
-Two small models are in a package of their own, [PocketRepAI](https://github.com/KseniiaZharikova9/PocketRepAI). One chooses the exercises of a new plan and puts the choices for a swap in order, after the same movement. When it cannot be used, or its plan does not pass the check, the rules make the plan alone. The other only records its forecast beside every result and changes nothing: all weights come from the rules. Its README says what they do and do not do, and its [list of versions](https://github.com/KseniiaZharikova9/PocketRepAI/blob/main/CHANGELOG.md) what each model learned from.
+## How it decides
 
-![Three screens of the app: Today with the next session, the plan for that day, and the workout with its sets](Docs/Screenshots/screens.png)
+**A small AI model chooses the exercises** of a new plan. It learned from 1,219 strength programs in open research articles, and it runs on the phone.
+
+**Fixed rules do the rest.** They decide what the model may choose from, check its plan, and set the days, sets, weights and walks. If the plan of the model does not pass the check, the rules make the plan alone.
+
+**What this does not prove.** No coach has reviewed the model or the app, and being close to the programs of studies does not prove better results. The exact numbers of sets and repetitions are the judgement of this project, based on the sources listed in the app. Starting weights are estimates, not medical or professional advice.
+
+## Your data
+
+Your profile, plan and workouts are saved on your iPhone, and the app never sends them. Reports about crashes and about how the app is used can be sent only after you say yes, and they never contain your body data or your results. The [privacy policy](PRIVACY.md) lists everything.
+
+## Status
+
+PocketRep is a personal portfolio project. It is not in the App Store, so to try it you build it with Xcode, as described below.
+
+# For developers
+
+**Stack:** Swift 6 language mode, SwiftUI, Observation, SwiftData in a `@ModelActor` with versioned migrations, Swift Charts, Live Activities, Swift Testing. The only dependencies are [PocketRepAI](https://github.com/KseniiaZharikova9/PocketRepAI) and the [Sentry SDK](https://github.com/getsentry/sentry-cocoa) (MIT).
+
+**Start:** open `PocketRep.xcodeproj` in Xcode 27 or later, choose the scheme `PocketRep` and an iPhone simulator with iOS 27, and press **⌘R**. The details are under [Run and test](#run-and-test).
+
+**The two models** are in a package of their own, [PocketRepAI](https://github.com/KseniiaZharikova9/PocketRepAI). One chooses the exercises of a new plan and puts the choices for a swap in order, after the same movement. The other only records its forecast beside every result and changes nothing: all weights come from the rules. The README there says what they do and do not do, and the [list of versions](https://github.com/KseniiaZharikova9/PocketRepAI/blob/main/CHANGELOG.md) what each model learned from.
 
 ## Architecture
 
@@ -35,6 +59,9 @@ App       AppDependencies connects all of them
 ```
 
 ## Where is what
+
+<details>
+<summary>Every folder, and what the endings of names mean</summary>
 
 | Folder | What is inside |
 |---|---|
@@ -60,7 +87,12 @@ App       AppDependencies connects all of them
 - **Store** is the state all screens share, **Repository** saves and loads. There is one of each: `TrainingStore` and `SwiftDataTrainingRepository`, behind the protocol `TrainingRepository`.
 - **Builder** makes a value, **Rules** decide without a state of their own, **Validator** checks, **Adapter** connects the app to a package, **Service** talks to the system.
 
+</details>
+
 ## One tap, from the view to the storage
+
+<details>
+<summary>What happens after "Done" under a set</summary>
 
 "Done" under a set:
 
@@ -70,7 +102,12 @@ App       AppDependencies connects all of them
 4. `SwiftDataTrainingRepository`, an actor away from the main thread, writes it to `StoredDraft`.
 5. If the app is closed now, the workout goes on from this set. "Finish" turns the draft into a `WorkoutLog` in `StoredWorkout`.
 
+</details>
+
 ## One tap on the Lock Screen
+
+<details>
+<summary>What happens after a button on the Lock Screen</summary>
 
 1. A button runs `WorkoutCommandIntent` in the process of the app. The system starts the app in the background if it was closed.
 2. `WorkoutRemote` opens the plan if needed and hands the command to the same `WorkoutViewModel` the screen uses. A second tap for the same set is ignored.
@@ -79,9 +116,16 @@ App       AppDependencies connects all of them
 
 Live Activities play no video. `ExerciseMotionView` explains how timer texts move 50 small frames of a clip instead. After a new clip, run `Tools/make-exercise-motion.sh`.
 
+</details>
+
 ## Saved data keeps its old names
 
+<details>
+<summary>Why some saved names differ from the code</summary>
+
 Some saved names are older than the names in the code: the class `StoredProgram`, and fields such as `slot`, `ease`, `sessions` or `barAnswers`. They stay as they are because plans and workouts on phones already use them. `CodingKeys` connect them with the present names. A renamed class or field needs a migration and a test with an old database.
+
+</details>
 
 ## Run and test
 
@@ -90,6 +134,10 @@ Open `PocketRep.xcodeproj` in Xcode 27 or later, choose the scheme `PocketRep` a
 - **⌘R** runs the app. For a real iPhone, create `Signing.local.xcconfig` beside the project with `DEVELOPMENT_TEAM = <your team ID>`, and use a bundle identifier of your own.
 - **⌘U** runs the unit tests and the tap tests. The tap tests are slow: they go through whole workouts in both languages.
 - **On GitHub** every push to any branch runs all tests (`.github/workflows/tests.yml`). `gh run download <run> -p 'screens-*'` gets pictures of the screens, and `results-*` has the result bundles for Xcode.
+
+<details>
+<summary>Slow tests, five years of training, and a new version of the models</summary>
+
 - The video tests and the two big case reports are in the suite `OneAtATime`, so they run one after the other. The reports keep the main thread of the test process busy for minutes, and a video cannot start on a busy main thread.
 - **Years of training.** `LongTermTests` lets invented people from `Fixtures/long-term-people.json` train with the real rules. The normal run has five months of each. Run the full five years after every change of the rules, and compare the reports before and after:
 
@@ -100,11 +148,21 @@ Open `PocketRep.xcodeproj` in Xcode 27 or later, choose the scheme `PocketRep` a
   The folder has to exist. Everybody trains three times: without any question, with a yes to every offer, and with a no. The report has numbers for each exercise: the weights, how long there was no new best, missed repetitions, and assisted exercises that need no help any more. The people and their strength are a simple model, so compare versions of the rules with it, not real people. Strength in it does not depend on the rules, so it cannot show that an offer makes anybody stronger.
 - The two models have their own tests in [PocketRepAI](https://github.com/KseniiaZharikova9/PocketRepAI). The app uses one exact version of it. To take a new model, change the version under Package Dependencies in Xcode, run the tests, and commit the project together with `Package.resolved`. To try a change before it has a version, drag a local copy of the package into the project in Xcode; it replaces the published one until you remove it.
 
+</details>
+
 ## Training log
+
+<details>
+<summary>What a workout keeps</summary>
 
 Every workout keeps what was planned and what was done: each set with its weight, repetitions, time and whether it was done or skipped, warm-up sets, the reason for an easier workout, and corrections. Swaps, plan changes and answers in Adjust are dated events. The log holds IDs and numbers only and never leaves the device.
 
+</details>
+
 ## Diagnostics
+
+<details>
+<summary>Sentry: code, consent, address and settings</summary>
 
 Crashes, errors, log lines and metrics go to [Sentry](https://sentry.io), if the user agrees and the build has an address.
 
@@ -119,7 +177,12 @@ Crashes, errors, log lines and metrics go to [Sentry](https://sentry.io), if the
   ```
 - **A new event** is a case in `AppEvent`. Never give it body data, protected areas, answers about pain, exercises, weights or repetitions.
 
+</details>
+
 ## Rules for this project
+
+<details>
+<summary>Texts, numbers, design, formatting and errors</summary>
 
 - **Texts** live in `Resources/Localization/*.xcstrings` under stable keys, never in Swift. Tests use the keys too.
 - **No bare numbers.** Values with sources are in `Resources/TrainingData/*.json`. Choices of the app are in `Constants`, visual values are tokens, and a value used by one type is a named constant at its top. `BareNumberTests` reports a new number without a name. Expected values in tests may be plain numbers.
@@ -129,9 +192,7 @@ Crashes, errors, log lines and metrics go to [Sentry](https://sentry.io), if the
 - **SOLID within MVVM.** One job per type, dependencies passed in, and a protocol only where a second implementation or a test needs it.
 - **No crashes by design.** Errors are typed cases without sentences, shown through the catalog and logged privately. Saved data is never deleted to recover from an error.
 
-## Stack
-
-Swift 6 language mode, SwiftUI, Observation, SwiftData in a `@ModelActor` with versioned migrations, Swift Charts, Swift Testing, MVVM with coordinators. The only dependencies are [PocketRepAI](https://github.com/KseniiaZharikova9/PocketRepAI) and the [Sentry SDK](https://github.com/getsentry/sentry-cocoa) (MIT).
+</details>
 
 ## Health notice
 
