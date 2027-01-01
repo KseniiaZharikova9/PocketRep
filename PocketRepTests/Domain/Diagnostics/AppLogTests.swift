@@ -17,7 +17,8 @@ struct AppLogTests {
     }
 
     @Test func anErrorIsNamedWithoutItsValues() {
-        #expect(ErrorCode(PlanError.noSafeExercise(.back)).description == "PlanError.noSafeExercise")
+        #expect(ErrorCode(PlanError.unsafePlan([])).description == "PlanError.unsafePlan")
+        #expect(ErrorCode(PlanError.noSafeExercise(.back)).description == "PlanError.incompleteWeek")
         #expect(ErrorCode(PlanError.generationFailed).description == "PlanError.generationFailed")
         let deeper = NSError(domain: "Inner", code: 2, userInfo: [NSLocalizedDescriptionKey: "81.5 kg"])
         let error = NSError(domain: "Outer", code: 1, userInfo: [NSUnderlyingErrorKey: deeper])

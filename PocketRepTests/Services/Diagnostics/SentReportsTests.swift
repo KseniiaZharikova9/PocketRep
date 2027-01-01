@@ -74,11 +74,13 @@ struct SentReportsTests {
             log.measure(.creatingPlan, took: .milliseconds(120))
         }
         for name in [
-            AppEvent.workoutFinished.name, AppProblem.planNotCreated.name, AppWork.creatingPlan.rawValue, "PlanError.noSafeExercise",
+            AppEvent.workoutFinished.name, AppProblem.planNotCreated.name, AppWork.creatingPlan.rawValue, "PlanError.incompleteWeek",
         ] {
             #expect(text.contains(name), "\(name)")
         }
-        for secret in ["knee", "ip_address", "\"email\"", "\"username\""] { #expect(!text.contains(secret), "\(secret)") }
+        for secret in ["knee", "noSafeExercise", "device_app_hash", "ip_address", "\"email\"", "\"username\""] {
+            #expect(!text.contains(secret), "\(secret)")
+        }
         if let folder = ProcessInfo.processInfo.environment["REPORTS_DIR"] {
             try text.write(to: URL(filePath: folder).appending(path: "sent.txt"), atomically: true, encoding: .utf8)
         }
@@ -97,7 +99,7 @@ struct SentReportsTests {
             isDone.wait()
         }
         #expect(text.contains("Duplicate key"))
-        #expect(!text.contains("bench-press"))
+        #expect(!text.contains("bench-press") && !text.contains("device_app_hash"))
     }
 
     @Test func nothingArrivesWhileSentryIsStopped() throws {

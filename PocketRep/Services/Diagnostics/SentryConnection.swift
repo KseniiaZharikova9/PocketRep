@@ -13,6 +13,8 @@ struct SentryConnection: DiagnosticsConnecting {
     private static let addressKey = "SentryDSN"
     /// The name Sentry gives to an app that stopped answering.
     private nonisolated static let hang = "AppHang"
+    /// Sentry makes this number from the identifier of the iPhone for this developer. A new installation can get the same one.
+    private nonisolated static let deviceNumber = (context: "app", key: "device_app_hash")
     private let address: String
 
     /// Nil in a copy of the project without an address of its own. Such a build never sends anything.
@@ -58,6 +60,7 @@ struct SentryConnection: DiagnosticsConnecting {
     private nonisolated static let removeValues: @Sendable (Event) -> Event? = { event in
         // How long the app hung is a fact about the app, so those numbers stay.
         event.exceptions?.filter { $0.mechanism?.type != hang }.forEach { $0.value = $0.value.map(CrashText.withoutValues) }
+        event.context?[deviceNumber.context]?[deviceNumber.key] = nil
         return event
     }
 }

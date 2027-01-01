@@ -45,17 +45,33 @@ enum AppProblem: Hashable, Sendable {
     }
 }
 
+/// An error whose own name could hint at something about the user.
+protocol NeutrallyReported: Error {
+    /// Nil when the name of the case gives nothing away.
+    var neutralName: String? { get }
+}
+
+extension PlanError: NeutrallyReported {
+    /// Most often no exercise is left because an area of the body is protected.
+    var neutralName: String? {
+        guard case .noSafeExercise = self else { return nil }
+        return "PlanError.incompleteWeek"
+    }
+}
+
 /// The kind of an error without its description, which can contain saved values.
 struct ErrorCode: Hashable, Sendable, CustomStringConvertible {
     let description: String
 
     init(_ error: any Error) {
-        let own = Self.caseName(error) ?? "\((error as NSError).domain) \((error as NSError).code)"
+        let own =
+            (error as? any NeutrallyReported)?.neutralName ?? Self.caseName(error)
+            ?? "\((error as NSError).domain) \((error as NSError).code)"
         let deeper = ((error as NSError).userInfo[NSUnderlyingErrorKey] as? any Error).map { ErrorCode($0).description }
         description = [own, deeper].compactMap { $0 }.joined(separator: " < ")
     }
 
-    /// "PlanError.noSafeExercise" for a case of an enum, without the values it holds.
+    /// "PlanError.unsafePlan" for a case of an enum, without the values it holds.
     private static func caseName(_ error: any Error) -> String? {
         let mirror = Mirror(reflecting: error)
         guard mirror.displayStyle == .enum else { return nil }

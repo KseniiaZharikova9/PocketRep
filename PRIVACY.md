@@ -1,6 +1,6 @@
 # Privacy policy of PocketRep
 
-Last changed: 31 December 2026
+Last changed: 1 January 2027
 
 PocketRep is an iPhone app that builds a strength program. It has no accounts, no advertising and no tracking.
 
@@ -16,7 +16,10 @@ The app asks once whether it may share diagnostics. Without a yes nothing is sen
 - which screens were opened, and actions such as "workout started", "workout finished" or "plan changed", without what was changed
 - how long the storage takes to open and a plan takes to be made
 - when the app was opened and closed
-- technical facts: iPhone model, version of iOS and of the app, language, region, time zone, free memory and storage
+- technical facts about the iPhone: the model, its processor and its memory, the size of the screen and how the iPhone is held or folded, the version of iOS and whether its protection was removed (jailbreak)
+- its state at that moment: free memory, battery, heat, low power mode, and the kind of connection, such as Wi-Fi or 4G
+- its settings: language, region, calendar, 24-hour clock and time zone
+- the version of the app, how it was installed and when it was started
 - a random number for this installation. It does not contain your name or the number of your device, and a new installation gets a new one.
 
 It never sends your weight, height, age, sex, protected areas, answers about pain, exercises, weights or repetitions.
@@ -27,7 +30,7 @@ The diagnostics are used only to find and fix problems and to see which parts of
 
 ## How to take the consent back
 
-Open Plan, then Privacy, and turn the switch off. From then on nothing new is sent. Reports that were already sent are deleted when the storage time at Sentry ends. They carry no name, so they cannot be matched to a person.
+Open Plan, then Privacy, and turn the switch off. From then on nothing new is sent. Reports that were already sent are deleted when the storage time at Sentry ends. They carry no name, and the developer has no way to tell which reports are yours.
 
 ## Age
 

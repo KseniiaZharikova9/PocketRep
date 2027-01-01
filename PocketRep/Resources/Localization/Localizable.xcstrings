@@ -2787,13 +2787,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Crashes and errors, opened screens, actions such as a finished workout, and loading times. Also the iPhone model, iOS and app version, language, region and time zone, and a random number for this installation."
+            "value" : "Crashes and errors, opened screens, actions such as a finished workout, and loading times. Technical facts such as the iPhone model, iOS and app version, language, region, time zone, memory, battery and kind of connection. And a random number for this installation."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сбои и ошибки, открытые экраны, действия, например завершение тренировки, и время загрузки. А ещё модель iPhone, версии iOS и приложения, язык, регион и часовой пояс, и случайный номер этой установки."
+            "value" : "Сбои и ошибки, открытые экраны, действия, например завершение тренировки, и время загрузки. Технические сведения, например модель iPhone, версии iOS и приложения, язык, регион, часовой пояс, память, заряд батареи и тип подключения. И случайный номер этой установки."
           }
         }
       }
