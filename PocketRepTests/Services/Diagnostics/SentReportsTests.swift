@@ -102,6 +102,16 @@ struct SentReportsTests {
         #expect(!text.contains("bench-press") && !text.contains("device_app_hash"))
     }
 
+    /// A yes, a no and a yes again while the app stays open.
+    @Test func reportsArriveAgainAfterAStop() throws {
+        #expect(try whatIsSent { $0.record(.workoutStarted) }.contains(AppEvent.workoutStarted.name))
+        CapturingProtocol.bodies.withLock { $0 = [] }
+        SentryReporter().record(.workoutDiscarded)
+        #expect(try sent.isEmpty)
+        let text = try whatIsSent { $0.record(.workoutFinished) }
+        #expect(text.contains(AppEvent.workoutFinished.name) && !text.contains(AppEvent.workoutDiscarded.name))
+    }
+
     @Test func nothingArrivesWhileSentryIsStopped() throws {
         CapturingProtocol.bodies.withLock { $0 = [] }
         SentryReporter().record(.workoutFinished)

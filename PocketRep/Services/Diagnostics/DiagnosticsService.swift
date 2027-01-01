@@ -11,9 +11,19 @@ protocol DiagnosticsConsentStoring {
 @MainActor
 struct DiagnosticsConsentStore: DiagnosticsConsentStoring {
     var defaults = UserDefaults.standard
+    var version = PrivacyConstants.diagnosticsVersion
 
-    func load() -> Bool? { defaults.object(forKey: StorageKeys.allowsDiagnostics) as? Bool }
-    func save(_ isAllowed: Bool) { defaults.set(isAllowed, forKey: StorageKeys.allowsDiagnostics) }
+    /// A yes counts only for what was sent when it was given. A no stays a no.
+    func load() -> Bool? {
+        guard let isAllowed = defaults.object(forKey: StorageKeys.allowsDiagnostics) as? Bool else { return nil }
+        let answered = defaults.object(forKey: StorageKeys.diagnosticsVersion) as? Int ?? PrivacyConstants.firstDiagnosticsVersion
+        return isAllowed && answered < version ? nil : isAllowed
+    }
+
+    func save(_ isAllowed: Bool) {
+        defaults.set(isAllowed, forKey: StorageKeys.allowsDiagnostics)
+        defaults.set(version, forKey: StorageKeys.diagnosticsVersion)
+    }
 }
 
 /// The one owner of the consent. The connection runs only after a yes.

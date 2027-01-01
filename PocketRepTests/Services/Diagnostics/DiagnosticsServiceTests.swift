@@ -38,6 +38,14 @@ struct DiagnosticsServiceTests {
         #expect(store.saved == false)
     }
 
+    @Test func aYesAfterANoStartsAgain() {
+        let connection = FakeConnection(), store = FakeConsentStore()
+        let service = DiagnosticsService(connection: connection, store: store)
+        for answer in [true, false, true] { service.answer(answer) }
+        #expect(connection.calls == [.start, .stop, .start])
+        #expect(store.saved == true)
+    }
+
     @Test func aBuildWithoutAnAddressNeverAsks() {
         let store = FakeConsentStore()
         let service = DiagnosticsService(connection: nil, store: store)

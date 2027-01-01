@@ -32,7 +32,7 @@ The app speaks English and Russian.
 
 ## Your data
 
-Your profile, plan and workouts are saved on your iPhone, and the app never sends them. Reports about crashes and about how the app is used can be sent only after you say yes, and they never contain your body data or your results. The [privacy policy](PRIVACY.md) lists everything.
+Your profile, plan and workouts are saved on your iPhone, and the app never sends them. Reports about crashes and about how the app is used can be sent only after you say yes, and they never contain your body data or your results. If the app is ever to send more than you agreed to, it asks you again first. The [privacy policy](PRIVACY.md) lists everything.
 
 ## Status
 
@@ -167,7 +167,7 @@ Every workout keeps what was planned and what was done: each set with its weight
 Crashes, errors, log lines and metrics go to [Sentry](https://sentry.io), if the user agrees and the build has an address.
 
 - **Code.** Everything logs through the protocol `AppLogger`. It takes only `AppEvent`, `AppProblem` and `AppWork`, never free text, so body data and results cannot get in by accident. `ConsoleLogger` writes to the log of the phone, `SentryReporter` sends. Only `SentryReporter` and `SentryConnection` know Sentry.
-- **Consent.** `DiagnosticsService` starts Sentry only after a yes. The app asks after the first workout. The switch is in Settings > Privacy. [PRIVACY.md](PRIVACY.md) says what is sent. Change it together with the lists.
+- **Consent.** `DiagnosticsService` starts Sentry only after a yes. The app asks after the first workout. The switch is in Settings > Privacy. [PRIVACY.md](PRIVACY.md) says what is sent. Change it together with the lists. When more is sent than before, raise `PrivacyConstants.diagnosticsVersion`, and everyone who agreed is asked again.
 - **Address.** Create `Sentry.local.xcconfig` beside the project with `SENTRY_DSN = <key>@<host>/<project>`, without `https://`. Git ignores the file. Without it the app sends nothing and does not ask.
 - **Settings of the Sentry project.** Security & Privacy: prevent storing of IP addresses, data scrubber on, and an advanced rule that removes anything from `$user.geo.**`. Without the rule Sentry adds the city and the country it works out from the connection.
 - **Readable crashes.** Sentry needs the debug symbols of every released build. After archiving, with the [Sentry CLI](https://cli.sentry.dev/getting-started/) and its token in `SENTRY_AUTH_TOKEN`:

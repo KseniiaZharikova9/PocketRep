@@ -12,9 +12,11 @@ Your profile (age, sex, height, weight, goal, experience and protected areas), y
 
 During a workout the Lock Screen shows the exercise, the set with its weight and repetitions, and the time. Anyone who sees your iPhone can read this, also while it is locked. iOS can show the same card on your other Apple devices, such as an Apple Watch or a Mac. Apple does this, and the app sends nothing to the developer for it. To turn the card off, open Settings, then Apps, PocketRep, Live Activities. The workout in the app goes on without it.
 
+If you allow notifications, the one at the end of a rest names the next exercise. To hide its text while the iPhone is locked, open Settings, then Apps, PocketRep, Notifications, Show Previews, and choose When Unlocked.
+
 ## What is sent, and only with your consent
 
-The app asks once whether it may share diagnostics. Without a yes nothing is sent. With a yes it sends:
+The app asks once whether it may share diagnostics, and again if it is ever to send more than you agreed to. Without a yes nothing is sent. With a yes it sends:
 
 - crashes and errors, with the place in the code where they happened
 - which screens were opened, and actions such as "workout started", "workout finished" or "plan changed", without what was changed

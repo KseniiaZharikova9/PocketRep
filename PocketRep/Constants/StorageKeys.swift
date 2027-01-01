@@ -2,6 +2,7 @@
 enum StorageKeys {
     static let wasAskedAboutRestNotifications = "restAlertAsked"
     static let allowsDiagnostics = "allowsDiagnostics"
+    static let diagnosticsVersion = "diagnosticsVersion"
     static let weightUnit = "weightUnit"
     static let trainingReminder = "trainingReminder"
     /// The key iOS uses for the language of one app.
