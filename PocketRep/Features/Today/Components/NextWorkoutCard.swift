@@ -4,9 +4,10 @@ import SwiftUI
 struct NextWorkoutCard: View {
     let caption: LocalizedStringResource
     let day: TrainingDay
-    let catalog: ExerciseCatalog
     /// The day of the week the user wants to train on next.
     var trainingDay: Weekday?
+    /// Opens the list of exercises. Nil during a workout, which has its own list.
+    var onShowExercises: (() -> Void)?
     let action: LocalizedStringResource
     let onStart: () -> Void
     @Environment(\.locale) private var locale
@@ -21,11 +22,18 @@ struct NextWorkoutCard: View {
                 }
             }
             .accessibilityElement(children: .combine)
-            VStack(alignment: .leading, spacing: Spacing.xSmall) {
-                ForEach(day.exercises.compactMap { catalog[$0.exerciseID] }) { Text($0.name).font(Typography.rowTitle) }
+            ValuePair {
+                if let onShowExercises {
+                    Button(action: onShowExercises) { exerciseCount(opensList: true) }
+                        .buttonStyle(.plain)
+                        .elementID(.todayExercises)
+                } else {
+                    exerciseCount(opensList: false)
+                }
+            } second: {
+                ValueWithCaption(
+                    value: Units.minutes(day.estimatedMinutes, locale: locale), caption: .programFactDuration, font: Typography.mainValue)
             }
-            Text(.programDaySummary(exercises: day.exercises.count, duration: Units.minutes(day.estimatedMinutes, locale: locale)))
-                .font(Typography.rowDetail).captionColor()
             if let walks = day.walks {
                 VStack(alignment: .leading, spacing: Spacing.xSmall) {
                     ForEach(Walks.Place.allCases, id: \.self) { place in walks[place].map { WalkLine(place: place, walk: $0) } }
@@ -34,5 +42,13 @@ struct NextWorkoutCard: View {
             Button(action, action: onStart).focusCardActionStyle().elementID(.resumeWorkout)
         }
         .card(.focus)
+    }
+
+    private func exerciseCount(opensList: Bool) -> some View {
+        ValueWithCaption(
+            value: Units.number(day.exercises.count, locale: locale), caption: .programFactExercises, font: Typography.mainValue,
+            opensDetail: opensList
+        )
+        .contentShape(.rect)
     }
 }

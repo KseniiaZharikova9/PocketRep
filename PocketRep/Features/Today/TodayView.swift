@@ -69,13 +69,14 @@ struct TodayView: View {
         BarbellView().frame(height: Artwork.todayHeight).padding(.horizontal, -Spacing.large)
         if let day = resumableDay {
             NextWorkoutCard(
-                caption: .todayInProgress(day: day.id), day: day, catalog: workoutBuilder.catalog, action: .workoutResume,
-                onStart: workoutCoordinator.resume)
+                caption: .todayInProgress(day: day.id), day: day, action: .workoutResume, onStart: workoutCoordinator.resume)
         } else if let week = progress.currentWeek, let day = progress.nextDay {
             if progress.startsNewWeek { Text(.todayWeekDone(finished: week - 1, week: week)).font(Typography.rowTitle) }
             NextWorkoutCard(
                 caption: .programNextSession(day: day.id), day: workoutBuilder.workout(day, plan: store.plan, loadReduction: loadReduction),
-                catalog: workoutBuilder.catalog, trainingDay: trainingDay(now), action: .workoutStart
+                trainingDay: trainingDay(now),
+                onShowExercises: { coordinator.open(.workout(WorkoutPosition(block: progress.block, week: week, day: day.id))) },
+                action: .workoutStart
             ) { workoutCoordinator.open(day) }
             AdjustButton(isBlocked: store.draft != nil) { coordinator.present(.adjustment) }
             LastChangeNote(store: store, now: now)

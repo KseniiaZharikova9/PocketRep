@@ -46,7 +46,7 @@ final class LanguageTapTests: XCTestCase {
         PlanScreens(app: app).openDay(week: 1, day: 1)
         app.tap(.startWorkout)
         app.tap(.skipWalk)
-        app.tapInFront(.setDone)
+        app.tap(.setDone)
         app.leaveWorkoutOpen()
         app.back()
 

@@ -1,6 +1,6 @@
 import XCTest
 
-/// The rest and the question share the panel at the bottom. Every answer has to be in sight without scrolling.
+/// The rest stays above the workout. It must never cover what has to be answered during it.
 @MainActor
 final class RestTapTests: XCTestCase {
     /// The longest rest of the app, so that it is not over before a slow computer has looked at everything.
@@ -18,17 +18,18 @@ final class RestTapTests: XCTestCase {
         WorkoutScreen(app: app).doFirstSets()
         app.waitUntilStill(.skipRest)
         app.photo("rest-\(textSize?.rawValue ?? "usual")")
-        let bottom = app.button(.skipRest).frame.maxY
+        // Without scrolling by hand.
+        let top = app.button(.skipRest).frame.minY
         for answer in WorkoutScreen.firstSetAnswers {
             let button = app.button(answer)
-            XCTAssert(button.isHittable && button.frame.minY >= bottom, answer.name)
+            XCTAssert(button.isHittable && button.frame.maxY < top, answer.name)
         }
-        app.tapInFront(WorkoutScreen.firstSetAnswers[0])
+        app.tap(WorkoutScreen.firstSetAnswers[0])
         app.waitUntilGone(WorkoutScreen.firstSetAnswers[0])
         XCTAssert(app.exists(.skipRest))
     }
 
-    /// The rest ends by itself and leaves the panel. What the user is about to tap must stay where it is.
+    /// The rest ends by itself. What the user is about to tap must stay where it is.
     func testThePageStaysStillWhenTheRestEnds() {
         let app = SampleApp(self, language: .english, days: 3, finishedWorkouts: 0, restInSeconds: Self.shortRestInSeconds)
         WorkoutScreen(app: app).doFirstSets()

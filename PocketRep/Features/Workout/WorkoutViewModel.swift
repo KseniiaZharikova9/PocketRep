@@ -92,7 +92,7 @@ final class WorkoutViewModel: Identifiable {
         return sets[place]
     }
 
-    /// The one thing the panel at the bottom asks for.
+    /// The one thing to do now.
     enum PanelContent: Equatable { case nothing, set, firstSetQuestion, repsInReserveQuestion, next, finish }
 
     var panel: PanelContent {
@@ -101,8 +101,7 @@ final class WorkoutViewModel: Identifiable {
         if asksFirstSetAnswer { return .firstSetQuestion }
         if asksRepsInReserveNow { return .repsInReserveQuestion }
         if current.isDone { return nextIndex == nil ? .finish : .next }
-        // During the rest the clock is enough. The next set is in the list above.
-        return restEndsAt == nil ? .set : .nothing
+        return .set
     }
 
     /// Only right after the set it is about, as long as nobody answered.

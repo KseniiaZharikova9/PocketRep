@@ -81,6 +81,10 @@ final class NavigationTapTests: XCTestCase {
             app.back()
             try app.expectTitle(.tabToday)
         }
+        app.tap(.todayExercises)
+        try plan.expectDay(week: 2, day: 2)
+        app.back()
+        try app.expectTitle(.tabToday)
         app.openSettings()
         app.photo("settings")
         app.tap(.sources)

@@ -4,25 +4,36 @@ struct WorkoutView: View {
     @Bindable var model: WorkoutViewModel
     @Bindable var coordinator: WorkoutCoordinator
     @State private var question: Question?
+    @State private var isScrolledByHand = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private enum Question { case leave, finishEarly }
+    private static let card = "card"
 
     var body: some View {
         if let summary = model.summary {
             WorkoutSummaryView(model: summary) { dismiss() }.sensoryFeedback(.success, trigger: true)
         } else {
             NavigationStack {
-                CardScreen { content }
-                    .environment(\.protectedAreas, model.protectedAreas)
-                    .bottomAction {
-                        if !dynamicTypeSize.isAccessibilitySize { panel }
-                    }
-                    .animation(reduceMotion ? nil : .snappy, value: model.currentSet?.id)
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar { toolbar }
+                ScrollViewReader { page in
+                    CardScreen { content }
+                        .environment(\.protectedAreas, model.protectedAreas)
+                        .bottomAction {
+                            if !dynamicTypeSize.isAccessibilitySize { controls }
+                        }
+                        .animation(reduceMotion ? nil : .snappy, value: model.currentSet?.id)
+                        .animation(reduceMotion ? nil : .snappy, value: model.panel)
+                        .onScrollPhaseChange { isScrolledByHand = ![.idle, .animating].contains($1) }
+                        .onChange(of: model.panel) { showQuestion(on: page) }
+                        // The rest starts together with the question, and takes its place a moment later.
+                        .onScrollGeometryChange(for: CGFloat.self, of: \.contentInsets.bottom) {
+                            if $1 > $0 { showQuestion(on: page) }
+                        }
+                }
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { toolbar }
             }
             .task(id: model.swapQuestion) { await model.findSwapOptions() }
             .alert(Text(.restAlertQuestion), isPresented: $model.asksAboutAlerts) {
@@ -51,21 +62,28 @@ struct WorkoutView: View {
             DemoCard(exercise: entry.exercise, showsCue: !entry.isBegun) {}
             if model.isOpener { Note(text: RuleID.abductionBeforeBridge.reason) }
             SetList(entry: entry, currentID: model.currentSet?.id, onOpen: model.open, onMark: model.toggleSet)
+            WorkoutCard(model: model, entry: entry).id(Self.card)
             // Where the last set was, so it is in sight at once.
             if let walk = model.walk { WalkCard(state: walk, pausedAt: model.pausedAt, onStart: model.startWalk, onEnd: model.endWalk) }
         }
-        // A pinned panel with very large text would cover the whole page.
-        if dynamicTypeSize.isAccessibilitySize { panel }
+        // Pinned controls with very large text would cover the whole page.
+        if dynamicTypeSize.isAccessibilitySize { controls }
         if let entry = model.current, model.walk?.place != .before {
             TechniqueView(exercise: entry.exercise, tips: model.seenTips, showsCue: entry.isBegun)
             if let tip = model.tip { TipCard(tip: tip) }
         }
     }
 
-    private var panel: some View {
-        WorkoutPanel(model: model) { Task { await model.finish() } }
+    private var controls: some View {
+        WorkoutControls(model: model) { Task { await model.finish() } }
             .animation(reduceMotion ? nil : .snappy, value: model.panel)
             .animation(reduceMotion ? nil : .snappy, value: model.restEndsAt)
+    }
+
+    /// Moves the page no more than needed, and never under a finger.
+    private func showQuestion(on page: ScrollViewProxy) {
+        guard [.firstSetQuestion, .repsInReserveQuestion].contains(model.panel), !isScrolledByHand else { return }
+        withAnimation(reduceMotion ? nil : .snappy) { page.scrollTo(Self.card) }
     }
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {

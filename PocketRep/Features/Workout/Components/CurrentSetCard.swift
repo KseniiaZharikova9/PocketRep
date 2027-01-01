@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The set to do now, or a done one whose numbers the user corrects.
-struct CurrentSetPanel: View {
+/// The set to do now, or a done one whose numbers the user corrects. Its name is marked in the list above.
+struct CurrentSetCard: View {
     let model: WorkoutViewModel
     let entry: WorkoutEntry
     let set: WorkoutDraft.Row
@@ -10,13 +10,10 @@ struct CurrentSetPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.medium) {
-            VStack(alignment: .leading, spacing: Spacing.xSmall) {
-                Text(SetText.name(number: set.id, isWarmUp: set.isWarmUp)).font(Typography.sectionTitle).accessibilityAddTraits(.isHeader)
-                if let last = model.lastResult {
-                    Text(.workoutLastTime(result: SetText(entry.exercise, locale: locale).list([last])))
-                        .font(Typography.rowDetail.monospacedDigit())
-                        .guideColor()
-                }
+            if let last = model.lastResult {
+                Text(.workoutLastTime(result: SetText(entry.exercise, locale: locale).list([last])))
+                    .font(Typography.rowDetail.monospacedDigit())
+                    .guideColor()
             }
             if dynamicTypeSize.isAccessibilitySize || !entry.exercise.usesWeight {
                 fields(isColumn: dynamicTypeSize.isAccessibilitySize)

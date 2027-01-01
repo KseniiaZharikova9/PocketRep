@@ -14,27 +14,26 @@ struct WorkoutScreen {
         PlanScreens(app: app).openDay(week: 1, day: 1)
         for step in [ElementID.startWorkout, .walkDone] { app.tap(step) }
         doSet()
-        app.tapInFront(.setDone)
+        app.tap(.setDone)
         app.wait(for: Self.firstSetAnswers[0])
     }
 
-    /// The next set is asked for only after the rest.
     func doSet() {
-        app.tapInFront(.setDone)
+        app.tap(.setDone)
         app.tapInFront(.skipRest)
     }
 
     /// The rest can be over by itself by now.
     func doSetAfterRest() {
         if app.exists(.skipRest) { app.tapInFront(.skipRest) }
-        app.tapInFront(.setDone)
+        app.tap(.setDone)
     }
 
     /// Does every set as shown, until the walk after the exercises.
     func doAllSets() {
-        let steps: [ElementID] = [.firstSetAnswer(Self.usualAnswer), .setDone, .nextExercise, .skipRest]
+        let steps: [ElementID] = [.firstSetAnswer(Self.usualAnswer), .setDone, .nextExercise]
         for _ in 0..<Self.mostTaps where !app.exists(.skipWalk) {
-            if let step = steps.first(where: app.exists) { app.tapInFront(step) }
+            if let step = steps.first(where: app.exists) { app.tap(step) }
         }
         app.wait(for: .skipWalk)
     }

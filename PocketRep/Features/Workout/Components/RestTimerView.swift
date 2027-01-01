@@ -20,13 +20,17 @@ struct RestTimerView: View {
             }
             VStack(spacing: Spacing.small) {
                 time
-                HStack(spacing: Spacing.small) { buttons }
+                HStack(spacing: Spacing.small) { buttons.buttonSizing(.flexible) }
             }
             VStack(spacing: Spacing.small) {
                 time
-                buttons
+                buttons.buttonSizing(.flexible)
             }
         }
+        .padding(.leading, Spacing.card)
+        .padding(.trailing, Spacing.small)
+        .padding(.vertical, Spacing.small)
+        .background(Palette.control, in: .rect(cornerRadius: CornerRadius.card))
         .task(id: [end, pausedAt]) {
             start = pausedAt ?? .now
             guard pausedAt == nil else { return }
@@ -55,6 +59,7 @@ struct RestTimerView: View {
             Button(.workoutSkipRest, action: onSkip).elementID(.skipRest)
         }
         .lineLimit(1)
-        .focusCardSmallActionStyle()
+        .buttonStyle(.glass)
+        .controlSize(.large)
     }
 }

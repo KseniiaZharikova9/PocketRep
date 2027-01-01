@@ -45,6 +45,13 @@ extension ElementID {
     static func offerAnswer(_ exercise: String, accepts: Bool) -> ElementID { ElementID("block", "offer", exercise, accepts) }
 }
 
+// MARK: Today
+
+extension ElementID {
+    /// On the card of the next workout.
+    static let todayExercises = ElementID("today", "exercises")
+}
+
 // MARK: Break
 
 extension ElementID {

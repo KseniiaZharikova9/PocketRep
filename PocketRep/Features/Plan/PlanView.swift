@@ -8,11 +8,22 @@ struct PlanView: View {
     let workoutBuilder: NextWorkoutBuilder
     let editor: any TrainingPlanEditing
     var onBringBack: () async -> Void = {}
+    @Environment(\.locale) private var locale
 
     var body: some View {
         NavigationStack(path: $coordinator.path) {
             CardScreen {
                 Text(store.plan.profile.goal.title).font(Typography.cardTitle).captionColor()
+                ValuePair {
+                    ValueWithCaption(
+                        value: Units.number(PlanConstants.weeksInTrainingBlock, locale: locale), caption: .planFactWeeks,
+                        font: Typography.mainValue)
+                } second: {
+                    ValueWithCaption(
+                        value: Units.number(store.plan.schedule.days.count, locale: locale), caption: .planFactDays,
+                        font: Typography.mainValue)
+                }
+                .card()
                 if let week = store.progress.currentWeek {
                     WeekCard(
                         block: store.progress.block, week: week, workouts: store.progress.workouts(week: week), onOpen: coordinator.open
@@ -53,24 +64,14 @@ struct PlanView: View {
     }
 }
 
-/// For those who want to know. The week itself comes first.
+/// For those who want to know. The plan itself comes first.
 private struct HowItWorksCard: View {
     let store: TrainingStore
     let checksNeeded: Int
-    @Environment(\.locale) private var locale
 
     var body: some View {
         ExpandableCard(title: .planHowItWorks, elementID: .howItWorks) {
             VStack(alignment: .leading, spacing: Spacing.medium) {
-                ValuePair {
-                    ValueWithCaption(
-                        value: Units.number(PlanConstants.weeksInTrainingBlock, locale: locale), caption: .planFactWeeks,
-                        font: Typography.mainValue)
-                } second: {
-                    ValueWithCaption(
-                        value: Units.number(store.plan.schedule.days.count, locale: locale), caption: .planFactDays,
-                        font: Typography.mainValue)
-                }
                 Note(text: .planProgression)
                 Note(text: .programAdvice)
                 Note(text: .personalAbout)

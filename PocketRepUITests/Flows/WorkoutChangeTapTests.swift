@@ -18,7 +18,7 @@ final class WorkoutChangeTapTests: XCTestCase {
         app.tapInFront(.skipRest)
         let planned = app.numbers(in: .set(Self.middleSet))
         // The usual repetitions with a few left do not show that even more weight is possible.
-        app.tapInFront(.firstSetAnswer("fourToFive"))
+        app.tap(.firstSetAnswer("fourToFive"))
         try app.expect(.repsLeftResultKeep)
         XCTAssertEqual(app.numbers(in: .set(Self.middleSet)), planned)
         app.photo("first-set-kept")
@@ -26,8 +26,8 @@ final class WorkoutChangeTapTests: XCTestCase {
         // Done again after its mark was taken off, the set is asked about again.
         app.tap(.mark(Self.firstSet))
         app.photo("mark-removed")
-        app.tapInFront(.setDone)
-        app.tapInFront(.firstSetAnswer("zeroToOne"))
+        app.tap(.setDone)
+        app.tap(.firstSetAnswer("zeroToOne"))
         try app.expect(.repsLeftResultLower)
         XCTAssertLessThan(app.numbers(in: .set(Self.middleSet))[0], planned[0])
         app.photo("first-set-lighter")
@@ -45,7 +45,7 @@ final class WorkoutChangeTapTests: XCTestCase {
         app.photo("today-with-a-workout")
         app.tap(.resumeWorkout)
         app.tapInFront(.pauseWorkout)
-        app.tapInFront(.firstSetAnswer("twoToThree"))
+        app.tap(.firstSetAnswer("twoToThree"))
 
         // The sets that are left move to the other exercise.
         try workout.askToSwap(to: Self.otherExercise)
@@ -74,7 +74,7 @@ final class WorkoutChangeTapTests: XCTestCase {
         let workout = WorkoutScreen(app: app)
         workout.doFirstSets()
         try app.lookAtTheLockScreen("lock-screen-rest", for: exercise)
-        app.tapInFront(.firstSetAnswer("twoToThree"))
+        app.tap(.firstSetAnswer("twoToThree"))
         workout.doSetAfterRest()
         try app.lookAtTheLockScreen("lock-screen-next-set", for: exercise)
         app.leaveWorkoutOpen()
