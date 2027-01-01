@@ -348,6 +348,9 @@ struct WorkoutViewModelTests {
     @Test func thePanelAsksForOneThing() async throws {
         let user = try await TrainingScenario(repository: try SwiftDataTrainingRepository.inMemory())
         let workout = try user.openDumbbells()
+        // The walk has a card of its own.
+        #expect(workout.walk != nil && workout.panel == .nothing)
+        workout.endWalk(.skipped)
         #expect(workout.panel == .set)
         workout.completeSet()
         #expect(workout.panel == .nothing && workout.restEndsAt != nil)
