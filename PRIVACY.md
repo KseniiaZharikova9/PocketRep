@@ -8,6 +8,10 @@ PocketRep is an iPhone app that builds a strength program. It has no accounts, n
 
 Your profile (age, sex, height, weight, goal, experience and protected areas), your plan, your workouts and your answers are saved on your iPhone. The app never sends them. If you back up your iPhone, the backup made by Apple can contain them.
 
+## What the Lock Screen shows
+
+During a workout the Lock Screen and the Dynamic Island show the exercise, the set with its weight and repetitions, and the time. Anyone who sees your iPhone can read this, also while it is locked. iOS can show the same card on your other Apple devices, such as an Apple Watch or a Mac. Apple does this, and the app sends nothing to the developer for it. To turn the card off, open Settings, then Apps, PocketRep, Live Activities. The workout in the app goes on without it.
+
 ## What is sent, and only with your consent
 
 The app asks once whether it may share diagnostics. Without a yes nothing is sent. With a yes it sends:

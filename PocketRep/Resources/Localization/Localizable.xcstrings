@@ -5879,13 +5879,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your profile, plan and workouts stay on this iPhone."
+            "value" : "Your profile, plan and workouts are saved on this iPhone."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ваш профиль, план и тренировки остаются на этом iPhone."
+            "value" : "Ваш профиль, план и тренировки хранятся на этом iPhone."
           }
         }
       }
@@ -8730,13 +8730,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A gym program built from your body and your goal. Your answers and workouts stay on this device."
+            "value" : "A gym program built from your body and your goal. Your answers and workouts are saved on this device."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Программа для зала под ваше тело и цель. Ваши ответы и тренировки остаются на этом устройстве."
+            "value" : "Программа для зала под ваше тело и цель. Ваши ответы и тренировки хранятся на этом устройстве."
           }
         }
       }
