@@ -21,11 +21,13 @@ extension View {
 
     /// Keeps the main action in reach above the bottom edge while the content scrolls behind it.
     func bottomAction(@ViewBuilder content: () -> some View) -> some View {
-        safeAreaBar(edge: .bottom) {
+        safeAreaBar(edge: .bottom, spacing: Spacing.medium) {
             VStack(spacing: Spacing.medium, content: content)
                 .padding(.horizontal, Spacing.large)
                 .padding(.bottom, Spacing.small)
         }
+        // The buttons have their own surface. The effect would draw a strip behind them and blur a bright card into a glow.
+        .scrollEdgeEffectHidden(for: .bottom)
     }
 }
 

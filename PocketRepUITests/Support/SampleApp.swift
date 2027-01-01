@@ -9,10 +9,15 @@ final class SampleApp {
     static let patience: TimeInterval = 10
     private static let launchPatience: TimeInterval = 30
     private static let briefPatience: TimeInterval = 3
+    private static let briefPause: TimeInterval = 0.5
     private static let mostSwipes = 12
+    private static let briefSwipes = 2
+    private static let shortDrag: CGFloat = 60
     /// Buttons fixed to the bottom cover what is below this part of the screen.
     private static let clearShare = 0.85
+    private static let sightShare = 0.96
     private static let backButton = "BackButton"
+    private static let textSizeKey = "-UIPreferredContentSizeCategoryName"
     /// The names of scroll bars, tool bars and symbols come from the system and follow the phone.
     private static let readableTypes: Set<XCUIElement.ElementType> = [
         .staticText, .button, .navigationBar, .textField, .searchField, .switch, .picker, .pickerWheel, .datePicker, .alert,
@@ -25,7 +30,7 @@ final class SampleApp {
 
     init(
         _ test: XCTestCase, language: AppLanguage, days: Int, finishedWorkouts: Int, repsInReserve: Int? = nil,
-        story: SampleStory = .asPlanned
+        story: SampleStory = .asPlanned, textSize: UIContentSizeCategory? = nil
     ) {
         self.test = test
         self.language = language
@@ -36,6 +41,7 @@ final class SampleApp {
             SampleKey.language.rawValue: language.rawValue, SampleKey.story.rawValue: story.rawValue,
         ]
         app.launchEnvironment[SampleKey.repsInReserve.rawValue] = repsInReserve.map(String.init)
+        if let textSize { app.launchArguments = [Self.textSizeKey, textSize.rawValue] }
         app.launch()
         XCTAssert(app.tabBars.firstMatch.waitForExistence(timeout: Self.launchPatience))
     }
@@ -91,6 +97,24 @@ final class SampleApp {
         wait(for: element)
         scroll(to: element)
         element.tap()
+    }
+
+    /// Scrolls from the top, and only until the button is in sight at the bottom.
+    func tapLow(_ id: ElementID) {
+        let element = button(id)
+        for _ in 0..<Self.briefSwipes { app.swipeDown(velocity: .fast) }
+        for _ in 0..<Self.mostSwipes where !(element.isHittable && element.frame.maxY < app.frame.maxY * Self.sightShare) {
+            drag(by: -Self.shortDrag)
+        }
+        element.tap()
+    }
+
+    /// Moves the page with the finger and leaves it there.
+    func drag(by distance: CGFloat) {
+        let middle = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        middle.press(
+            forDuration: 0, thenDragTo: middle.withOffset(CGVector(dx: 0, dy: distance)), withVelocity: .slow,
+            thenHoldForDuration: Self.briefPause)
     }
 
     /// For alerts, dialogs and bars, which do not scroll.
@@ -157,6 +181,16 @@ final class SampleApp {
     func wait(for id: ElementID) { wait(for: element(id)) }
 
     func waitUntilGone(_ id: ElementID) { XCTAssert(button(id).waitForNonExistence(timeout: Self.patience), id.name) }
+
+    /// Until nothing moves it any more.
+    func waitUntilStill(_ id: ElementID) {
+        wait(for: id)
+        var before = CGRect.null
+        while before != button(id).frame {
+            before = button(id).frame
+            Thread.sleep(forTimeInterval: Self.briefPause)
+        }
+    }
 
     func photo(_ name: String) {
         let photo = XCTAttachment(screenshot: app.screenshot())

@@ -7,24 +7,22 @@ struct RestTimerView: View {
     let onEnd: () -> Void
     @State private var start = Date.now
     @State private var ended = false
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        let layout =
-            dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.medium)) : AnyLayout(HStackLayout(spacing: Spacing.small))
-        layout {
-            VStack(alignment: .leading) {
-                Text(.workoutRest).font(Typography.caption).captionColor()
-                Text(timerInterval: start...max(start, end), countsDown: true).font(Typography.value)
+        // In one row while the words fit.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: Spacing.small) {
+                time
+                buttons.fixedSize()
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            Group {
-                Button(.workoutExtendRest(seconds: WorkoutConstants.restExtensionInSeconds), action: onExtend)
-                Button(.workoutSkipRest, action: onEnd)
+            VStack(spacing: Spacing.small) {
+                time
+                HStack(spacing: Spacing.small) { buttons.buttonSizing(.flexible) }
             }
-            .buttonStyle(.glass)
-            .controlSize(.large)
+            VStack(spacing: Spacing.small) {
+                time
+                buttons.buttonSizing(.flexible)
+            }
         }
         .padding(.leading, Spacing.card)
         .padding(.trailing, Spacing.small)
@@ -41,5 +39,23 @@ struct RestTimerView: View {
             }
         }
         .sensoryFeedback(.success, trigger: ended)
+    }
+
+    private var time: some View {
+        VStack(alignment: .leading) {
+            Text(.workoutRest).font(Typography.caption).captionColor()
+            Text(timerInterval: start...max(start, end), countsDown: true).font(Typography.value)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var buttons: some View {
+        Group {
+            Button(.workoutExtendRest(seconds: WorkoutConstants.restExtensionInSeconds), action: onExtend)
+            Button(.workoutSkipRest, action: onEnd).elementID(.skipRest)
+        }
+        .lineLimit(1)
+        .buttonStyle(.glass)
+        .controlSize(.large)
     }
 }
