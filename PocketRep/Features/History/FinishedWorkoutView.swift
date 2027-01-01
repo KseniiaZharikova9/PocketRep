@@ -37,6 +37,8 @@ struct FinishedWorkoutView: View {
                 }
                 if edited == nil {
                     Button(.historyEdit, systemImage: Icon.edit) { edited = workout }.secondaryActionStyle().elementID(.editWorkout)
+                } else {
+                    // Rare and final, so it is not next to what is only read.
                     Button(.historyDelete, systemImage: Icon.delete, role: .destructive) { confirmsDelete = true }.secondaryActionStyle()
                         .confirmationDialog(Text(.historyDeleteQuestion), isPresented: $confirmsDelete, titleVisibility: .visible) {
                             Button(.historyDelete, role: .destructive) { delete() }
