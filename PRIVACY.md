@@ -23,7 +23,7 @@ It never sends your weight, height, age, sex, protected areas, answers about pai
 
 ## Why, and who receives it
 
-The diagnostics are used only to find and fix problems and to see which parts of the app are used. They are processed for the developer by [Sentry](https://sentry.io/privacy/) (Functional Software, Inc.). As with every connection on the internet, Sentry's servers see your IP address when a report arrives. The app does not add it to the reports. The diagnostics are not sold, not used for advertising and not joined with other data about you.
+The diagnostics are used only to find and fix problems and to see which parts of the app are used. They are processed for the developer by [Sentry](https://sentry.io/privacy/) (Functional Software, Inc.). As with every connection on the internet, Sentry's servers see your IP address when a report arrives. The app does not add it to the reports, and the project at Sentry is set to store neither the address nor the place it points to. The diagnostics are not sold, not used for advertising and not joined with other data about you.
 
 ## How to take the consent back
 

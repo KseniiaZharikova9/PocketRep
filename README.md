@@ -98,6 +98,7 @@ Crashes, errors, log lines and metrics go to [Sentry](https://sentry.io), if the
 - **Code.** Everything logs through the protocol `AppLogger`. It takes only `AppEvent`, `AppProblem` and `AppWork`, never free text, so body data and results cannot get in by accident. `ConsoleLogger` writes to the log of the phone, `SentryReporter` sends. Only `SentryReporter` and `SentryConnection` know Sentry.
 - **Consent.** `DiagnosticsService` starts Sentry only after a yes. The switch is in Plan > Privacy. [PRIVACY.md](PRIVACY.md) says what is sent. Change it together with the lists.
 - **Address.** Create `Sentry.local.xcconfig` beside the project with `SENTRY_DSN = <key>@<host>/<project>`, without `https://`. Git ignores the file. Without it the app sends nothing and does not ask.
+- **Settings of the Sentry project.** Security & Privacy: prevent storing of IP addresses, data scrubber on, and an advanced rule that removes anything from `$user.geo.**`. Without the rule Sentry adds the city and the country it works out from the connection.
 - **Readable crashes.** Sentry needs the debug symbols of every released build. After archiving, with the [Sentry CLI](https://cli.sentry.dev/getting-started/) and its token in `SENTRY_AUTH_TOKEN`:
 
   ```bash
