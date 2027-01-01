@@ -13,7 +13,7 @@ struct TrainingDayView: View {
         CardScreen {
             Text(model.day.focus.title).font(Typography.screenTitle).accessibilityAddTraits(.isHeader)
             Group {
-                Note(text: model.isLater ? .dayLaterAdvice : .dayLoadAdvice)
+                Note(text: model.isDeleted ? .dayDeleted : model.isLater ? .dayLaterAdvice : .dayLoadAdvice)
                 ForEach(model.reasons, id: \.self) { Note(text: $0.text) }
                 if model.isProtective { Note(text: .dayProtective) }
                 if !model.leftOutForTime.isEmpty {

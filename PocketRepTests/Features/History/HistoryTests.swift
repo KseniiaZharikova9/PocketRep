@@ -116,6 +116,42 @@ struct HistoryTests {
         #expect(try await repository.workouts().isEmpty && user.store.progress.nextDay?.id == 1)
     }
 
+    /// Only its results go away. The week, the next day and everything after it stay, also after a restart.
+    @Test func theDeletionOfAnOlderWorkoutLeavesThePlanWhereItIs() async throws {
+        let repository = try SwiftDataTrainingRepository.inMemory()
+        let user = try await TrainingScenario(repository: repository)
+        for _ in 0..<7 { _ = try await user.train() }
+        #expect(user.store.progress.currentWeek == 3 && user.store.progress.nextDay?.id == 2)
+        let first = try #require(user.store.workouts.last), newest = try #require(user.store.workouts.first)
+        #expect(!user.store.opensAgainWhenDeleted(first.id) && user.store.opensAgainWhenDeleted(newest.id))
+        #expect(await user.store.delete(first.id))
+        #expect(user.store.workouts.count == 6 && user.store.progress.currentWeek == 3 && user.store.progress.nextDay?.id == 2)
+        let saved: TrainingPlan = try #require(try await repository.load())
+        let reopened = try await TrainingScenario(repository: repository, plan: saved)
+        #expect(reopened.store.progress.currentWeek == 3 && reopened.store.progress.nextDay?.id == 2)
+
+        // It can be looked at, but not started, because the week is over.
+        let day = try #require(user.store.plan.schedule.days.first { $0.id == first.position.day })
+        let model = TrainingDayViewModel(
+            day: day, week: first.position.week, plan: user.store.plan, history: user.store.workouts, workoutBuilder: try .test(),
+            now: user.date)
+        #expect(model.isDeleted && !model.canStart && model.rows.allSatisfy { $0.weightSuggestion == nil })
+
+        // The newest one is open again, as before.
+        #expect(await user.store.delete(newest.id))
+        #expect(user.store.progress.currentWeek == 3 && user.store.progress.nextDay?.id == 1)
+    }
+
+    /// The workout in progress goes on from the one before it.
+    @Test func aWorkoutDeletedDuringTheNextOneDoesNotOpenAgain() async throws {
+        let user = try await TrainingScenario(repository: try SwiftDataTrainingRepository.inMemory())
+        _ = try await user.train()
+        let workout = try user.open()
+        workout.completeSet()
+        #expect(await user.store.delete(try #require(user.store.workouts.first?.id)))
+        #expect(user.store.progress.nextDay?.id == 2)
+    }
+
     private func grid(_ month: Int, _ day: Int, _ calendar: Calendar) throws -> MonthGrid {
         MonthGrid(containing: try #require(calendar.date(from: DateComponents(year: 2026, month: month, day: day))), calendar: calendar)
     }

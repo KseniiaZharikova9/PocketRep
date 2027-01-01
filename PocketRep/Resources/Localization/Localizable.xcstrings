@@ -2405,6 +2405,23 @@
         }
       }
     },
+    "day.deleted" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You deleted the results of this session. The plan goes on without them."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы удалили результаты этой тренировки. План продолжается без них."
+          }
+        }
+      }
+    },
     "day.fact.load" : {
       "comment" : "Caption under a first weight that is only an estimate.",
       "extractionState" : "manual",
@@ -4100,6 +4117,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Удалить тренировку"
+          }
+        }
+      }
+    },
+    "history.deleteOlderQuestion" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete this session? Its results cannot be brought back. The plan stays where it is."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить эту тренировку? Её результаты нельзя вернуть. План останется на том же месте."
           }
         }
       }

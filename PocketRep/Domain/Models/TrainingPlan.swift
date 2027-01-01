@@ -27,6 +27,8 @@ struct TrainingPlan: Codable, Hashable, Sendable {
     var blockAnswers = BlockAnswers()
     /// Newest first.
     var changes: [PlanChangeEntry] = []
+    /// Places of older workouts the user deleted. They count as done, so the plan does not go back to them.
+    var deletedWorkouts: Set<WorkoutPosition> = []
 
     var state: PlanState {
         PlanState(
@@ -65,6 +67,7 @@ struct TrainingPlan: Codable, Hashable, Sendable {
         adjustments = try values.decodeIfPresent([NextWorkoutAdjustment].self, forKey: .adjustments) ?? []
         blockAnswers = try values.decodeIfPresent(BlockAnswers.self, forKey: .blockAnswers) ?? BlockAnswers()
         changes = try values.decodeIfPresent([PlanChangeEntry].self, forKey: .changes) ?? []
+        deletedWorkouts = try values.decodeIfPresent(Set<WorkoutPosition>.self, forKey: .deletedWorkouts) ?? []
     }
 
     /// The age today, without asking again.
@@ -79,6 +82,7 @@ struct TrainingPlan: Codable, Hashable, Sendable {
 
     private enum CodingKeys: String, CodingKey {
         case profile, block, machines, notice, skippedLighterBlock, seenTips, stage, wishes, setRules, adjustments, changes, blockAnswers
+        case deletedWorkouts
         case schedule = "plan"
         case emptyBarAnswers = "barAnswers"
         case unloggedBreaks = "filledGaps"

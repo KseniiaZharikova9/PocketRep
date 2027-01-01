@@ -154,8 +154,18 @@ final class TrainingStore {
         return true
     }
 
+    /// The newest workout is open again without its results. An older one is not, so the plan stays where it is.
+    func opensAgainWhenDeleted(_ id: WorkoutLog.ID) -> Bool { draft == nil && workouts.first?.id == id }
+
     func delete(_ id: WorkoutLog.ID) async -> Bool {
         let isDeleted = await attempt(.notDeleted) {
+            // Saved first: a place that is kept for a workout that is still there changes nothing.
+            if !opensAgainWhenDeleted(id), let position = workouts.first(where: { $0.id == id })?.position {
+                var next = plan
+                next.deletedWorkouts.insert(position)
+                try await repository.save(next)
+                plan = next
+            }
             try await repository.delete(id)
             workouts.removeAll { $0.id == id }
             forgetPredictions()

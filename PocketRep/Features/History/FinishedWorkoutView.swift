@@ -40,7 +40,7 @@ struct FinishedWorkoutView: View {
                 } else {
                     // Rare and final, so it is not next to what is only read.
                     Button(.historyDelete, systemImage: Icon.delete, role: .destructive) { confirmsDelete = true }.secondaryActionStyle()
-                        .confirmationDialog(Text(.historyDeleteQuestion), isPresented: $confirmsDelete, titleVisibility: .visible) {
+                        .confirmationDialog(Text(deleteQuestion), isPresented: $confirmsDelete, titleVisibility: .visible) {
                             Button(.historyDelete, role: .destructive) { delete() }
                         }
                 }
@@ -64,6 +64,10 @@ struct FinishedWorkoutView: View {
 
     private var title: LocalizedStringResource? {
         store.workouts.first { $0.id == id }.map { .dayWeekTitle(week: $0.position.week, day: $0.position.day) }
+    }
+
+    private var deleteQuestion: LocalizedStringResource {
+        store.opensAgainWhenDeleted(id) ? .historyDeleteQuestion : .historyDeleteOlderQuestion
     }
 
     private func card(_ log: ExerciseLog, _ exercise: Exercise, at index: Int) -> some View {

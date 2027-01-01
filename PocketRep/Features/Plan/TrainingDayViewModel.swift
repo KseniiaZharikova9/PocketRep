@@ -4,9 +4,9 @@ struct TrainingDayViewModel {
     struct Row: Identifiable {
         let planned: PlannedExercise
         let exercise: Exercise
-        /// Nil for a later week: the results before it decide the weight.
+        /// Nil for a later week, where the results before it decide the weight, and for a deleted workout.
         let weightSuggestion: WeightSuggestion?
-        /// The warm-up first. Without weights in a later week.
+        /// The warm-up first. Without weights where there is no suggestion.
         let sets: [PlannedSet]
         var id: String { planned.id }
     }
@@ -15,6 +15,9 @@ struct TrainingDayViewModel {
     let week: Int
     /// The week has not begun, so it can be read but not started.
     let isLater: Bool
+    /// The user deleted its results, and the plan went on.
+    let isDeleted: Bool
+    var canStart: Bool { !isLater && !isDeleted }
     let leavesOutBar: Bool
     let rows: [Row]
 
@@ -33,9 +36,12 @@ struct TrainingDayViewModel {
         let isLater = week > current
         self.week = week
         self.isLater = isLater
-        // What the user said about today does not reach a later week.
+        let isDeleted = plan.deletedWorkouts.contains(WorkoutPosition(block: plan.block, week: week, day: day.id))
+        self.isDeleted = isDeleted
+        // What the user said about today does not reach another week.
+        let isOnlyPlan = isLater || isDeleted
         let loadReduction =
-            isLater
+            isOnlyPlan
             ? workoutBuilder.blocks.loadReduction(week: week, plan: plan)
             : workoutBuilder.loadReduction(plan: plan, history: history, now: now)
         let workout = workoutBuilder.workout(day, plan: plan, loadReduction: loadReduction)
@@ -55,7 +61,7 @@ struct TrainingDayViewModel {
             guard let exercise = workoutBuilder.catalog[item.exerciseID], let weightSuggestion = weightSuggestions[item.exerciseID] else {
                 return nil
             }
-            guard isLater else {
+            guard isOnlyPlan else {
                 return Row(planned: item, exercise: exercise, weightSuggestion: weightSuggestion, sets: weightSuggestion.sets)
             }
             return Row(

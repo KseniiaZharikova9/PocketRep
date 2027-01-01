@@ -1,4 +1,4 @@
-/// Where the user is in the block. Worked out from the finished workouts, so a break of any length changes nothing.
+/// Where the user is in the block. Worked out from the finished workouts and the deleted older ones, so a break of any length changes nothing.
 struct BlockProgress: Sendable {
     enum State: Sendable { case done, next, upcoming }
 
@@ -15,7 +15,7 @@ struct BlockProgress: Sendable {
     init(plan: TrainingPlan, workouts: [WorkoutLog]) {
         block = plan.block
         days = plan.schedule.days
-        done = Set(workouts.lazy.map(\.position).filter { $0.block == plan.block })
+        done = Set(workouts.lazy.map(\.position)).union(plan.deletedWorkouts).filter { $0.block == plan.block }
     }
 
     /// Nil when the whole block is done.

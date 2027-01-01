@@ -15,7 +15,7 @@ struct TrainingDayDestinationView: View {
             let model = TrainingDayViewModel(
                 day: day, week: position.week, plan: store.plan, history: store.workouts,
                 workoutBuilder: workoutBuilder, now: workoutCoordinator.now())
-            TrainingDayView(model: model, action: model.isLater ? nil : workoutCoordinator.action(for: day)) {
+            TrainingDayView(model: model, action: model.canStart ? workoutCoordinator.action(for: day) : nil) {
                 workoutCoordinator.open(day)
             }
         } else {
