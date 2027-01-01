@@ -103,6 +103,8 @@ struct MachineWeightTests {
         await workout.setStep(2.5)
         workout.changeWeight(up: true)
         #expect(workout.currentSet?.weightKg == 22.5)
+        // Enough repetitions to show that the next weight is possible.
+        for _ in 0..<6 { workout.changeCount(up: true) }
         workout.completeSet()
         #expect(workout.asksFirstSetAnswer && !workout.canChangeMachine)
         // The next set was planned one step heavier, and moves up by one more.

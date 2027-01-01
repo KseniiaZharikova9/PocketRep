@@ -22,7 +22,7 @@ struct ExerciseHeader: View {
                     Text(entry.weightSuggestion.text(for: entry.exercise, steps: entry.steps, locale: locale)).captionColor()
                 }
             } else if let answer = entry.firstSetAnswer, !entry.isDone {
-                Text(answer.result(isHelp: entry.exercise.load == .assistance)).captionColor()
+                Text(entry.staysAsPlanned ? .repsLeftResultKeep : answer.result(isHelp: entry.exercise.load == .assistance)).captionColor()
             }
             if entry.showsSpotterAdvice { Text(.workoutSpotter).fontWeight(.semibold) }
             if let note { Text(note.text).fontWeight(.semibold) }

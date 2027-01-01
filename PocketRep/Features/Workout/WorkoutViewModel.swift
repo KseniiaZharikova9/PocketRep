@@ -150,22 +150,27 @@ final class WorkoutViewModel: Identifiable {
         return current.working.first(where: \.isDone)?.weightKg != nil
     }
 
-    /// Changes only the sets that are still to come.
+    /// Changes only the sets that are still to come, and only where the answer asks for it.
     func answer(_ firstSetAnswer: FirstSetAnswer) {
-        guard asksFirstSetAnswer, let current else { return }
+        guard asksFirstSetAnswer, let current, let first = current.working.first(where: \.isDone) else { return }
+        func corrected(_ set: WorkoutDraft.Row) -> SetLog? {
+            let planned = SetLog(count: set.count, weightKg: set.weightKg)
+            let next = workoutBuilder.firstSetCorrection.corrected(
+                planned, after: SetLog(count: first.count, weightKg: first.weightKg), answer: firstSetAnswer, steps: current.steps)
+            return next == planned ? nil : next
+        }
         var draft = draft
         draft.entries[index].firstSetAnswer = firstSetAnswer
         if let middle = current.middle, !middle.isDone {
-            let next = workoutBuilder.starting.adjust(
-                SetLog(count: middle.count, weightKg: middle.weightKg), answer: firstSetAnswer, steps: current.steps)
-            replaceOpenSets(in: &draft, weightKg: next.weightKg ?? 0, extraReps: next.count - middle.count, of: current)
+            if let next = corrected(middle) {
+                replaceOpenSets(in: &draft, weightKg: next.weightKg ?? 0, extraReps: next.count - middle.count, of: current)
+            }
         } else {
             // Two equal sets, or a workout from an earlier version.
             draft.entries[index].sets.change {
                 !$0.isDone && !$0.isWarmUp
             } to: { set in
-                let next = workoutBuilder.starting.adjust(
-                    SetLog(count: set.count, weightKg: set.weightKg), answer: firstSetAnswer, steps: current.steps)
+                guard let next = corrected(set) else { return }
                 set.suggest(PlannedSet(kind: .working, count: next.count, weightKg: next.weightKg))
             }
         }
