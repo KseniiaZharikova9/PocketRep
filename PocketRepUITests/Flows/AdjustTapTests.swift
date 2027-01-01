@@ -54,7 +54,7 @@ final class AdjustTapTests: XCTestCase {
         for day in days {
             plan.openDay(week: 1, day: day)
             try plan.expectDay(week: 1, day: day)
-            if try app.shows(.Technique.legPressCare) {
+            if try app.finds(.Technique.legPressCare) {
                 try app.reveal(.Technique.legPressCare)
                 app.photo("leg-press-day")
                 return
