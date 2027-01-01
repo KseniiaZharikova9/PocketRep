@@ -11,6 +11,13 @@ extension ElementID {
     static let languageMenu = ElementID("language", "menu")
 }
 
+// MARK: Barbell
+
+extension ElementID {
+    static func barbellScene(at place: String) -> ElementID { ElementID("barbell", "scene", place) }
+    static func barbellPicture(at place: String) -> ElementID { ElementID("barbell", "picture", place) }
+}
+
 // MARK: New block
 
 extension ElementID {

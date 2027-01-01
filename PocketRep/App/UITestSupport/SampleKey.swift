@@ -12,6 +12,8 @@ enum SampleKey: String {
     case restInSeconds = "SAMPLE_REST"
     /// Any value starts with the question about diagnostics. Nothing is sent.
     case asksAboutDiagnostics = "SAMPLE_ASKS_DIAGNOSTICS"
+    /// Any value shows the live barbell and its still picture instead of the app.
+    case comparesBarbells = "SAMPLE_BARBELLS"
 }
 
 /// How the training of the made-up user went.

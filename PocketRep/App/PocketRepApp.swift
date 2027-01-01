@@ -23,6 +23,14 @@ struct PocketRepApp: App {
     }
 
     var body: some Scene {
-        WindowGroup { RootView(coordinator: coordinator, dependencies: dependencies, sessions: sessions) }
+        WindowGroup {
+            #if DEBUG
+                if BarbellComparison.isWanted(in: ProcessInfo.processInfo.environment) { BarbellComparison() } else { root }
+            #else
+                root
+            #endif
+        }
     }
+
+    private var root: some View { RootView(coordinator: coordinator, dependencies: dependencies, sessions: sessions) }
 }
