@@ -96,11 +96,13 @@ struct WorkoutViewModelTests {
         let workout = try user.open()
         let old = try #require(workout.current)
         for _ in 0..<2 { workout.completeSet() }
+        await workout.findSwapOptions()
         let option = try #require(workout.swapOptions.first { !$0.needsConfirmation })
         await workout.swap(to: option)
         #expect(workout.current?.id == option.id && workout.current?.working.count == old.working.count - 1)
         #expect(workout.entries.first?.id == old.id && workout.entries.first?.isDone == true)
-        #expect(!workout.swapOptions.contains { $0.id == old.id })
+        await workout.findSwapOptions()
+        #expect(workout.knowsSwapOptions && !workout.swapOptions.contains { $0.id == old.id })
         for _ in 0..<2 { workout.completeSet() }
         await user.store.finishSaving()
 
@@ -110,6 +112,23 @@ struct WorkoutViewModelTests {
         await workout.finish()
         #expect(user.store.workouts.first?.exercises.map(\.exerciseID).prefix(2) == [old.id, option.id])
         #expect(user.store.plan.schedule.days[0].exercises.first?.exerciseID == option.id)
+    }
+
+    @Test func swapChoicesBelongToTheExerciseInFront() async throws {
+        let user = try await TrainingScenario(repository: try SwiftDataTrainingRepository.inMemory())
+        let workout = try user.open()
+        #expect(!workout.knowsSwapOptions && workout.swapOptions.isEmpty)
+        await workout.findSwapOptions()
+        let first = workout.swapOptions.map(\.id), question = workout.swapQuestion
+        #expect(workout.knowsSwapOptions && !first.isEmpty)
+        // Work on the sets asks for nothing new.
+        workout.completeSet()
+        #expect(workout.swapQuestion == question && workout.swapOptions.map(\.id) == first)
+        workout.goToNext()
+        #expect(workout.swapQuestion != question && !workout.knowsSwapOptions && workout.swapOptions.isEmpty)
+        await workout.findSwapOptions()
+        let current = try #require(workout.current)
+        #expect(!workout.swapOptions.isEmpty && workout.swapOptions.allSatisfy { $0.exercise.muscle == current.exercise.muscle })
     }
 
     @Test func aFailedFirstSetLowersTheWeightWithoutAsking() async throws {

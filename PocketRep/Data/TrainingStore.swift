@@ -185,8 +185,15 @@ final class TrainingStore {
         await change(to: editor.answering(answers, in: plan, history: workouts))
     }
 
-    func alternatives(to id: Exercise.ID, onDay day: TrainingDay.ID) -> [SwapOption] {
-        editor.alternatives(to: id, onDay: day, in: plan, history: workouts, hurts: false)
+    /// The trained model orders the choices, so they are found away from the main actor.
+    func alternatives(to id: Exercise.ID, onDay day: TrainingDay.ID) async -> [SwapOption] {
+        await Self.alternatives(to: id, onDay: day, in: plan, history: workouts, editor: editor)
+    }
+
+    @concurrent private static func alternatives(
+        to id: Exercise.ID, onDay day: TrainingDay.ID, in plan: TrainingPlan, history: [WorkoutLog], editor: any TrainingPlanEditing
+    ) async -> [SwapOption] {
+        editor.alternatives(to: id, onDay: day, in: plan, history: history, hurts: false)
     }
 
     /// Changes the plan from now on. Results of the old exercise stay in the history.

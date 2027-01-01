@@ -34,6 +34,7 @@ struct WorkoutView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { toolbar }
             }
+            .task(id: model.swapQuestion) { await model.findSwapOptions() }
             .alert(Text(.restAlertQuestion), isPresented: $model.asksAboutAlerts) {
                 Button(.restAlertAllow) { Task { await model.allowAlerts() } }
                 Button(.restAlertDecline, role: .cancel) { model.declineAlerts() }
