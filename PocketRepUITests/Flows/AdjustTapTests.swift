@@ -88,7 +88,8 @@ final class AdjustTapTests: XCTestCase {
         ]
         for (from, days, text) in changes {
             let app = SampleApp(self, language: language, days: from, finishedWorkouts: 4)
-            AdjustSheet(app: app).choose(.week, .daysChoice(days))
+            AdjustSheet(app: app).choose(.week)
+            for day in 1...days { app.tap(.weekday(day)) }
             try app.reveal(text)
             try app.reveal(.changeNewBlock)
             app.photo("days-\(from)-\(days)")

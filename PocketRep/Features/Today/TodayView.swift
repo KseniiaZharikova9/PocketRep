@@ -36,7 +36,9 @@ struct TodayView: View {
                 coordinator.present(.planSettings)
             }
         case .planSettings:
-            PlanSettingsView(model: PlanSettingsViewModel(store: store, catalog: workoutBuilder.catalog, now: workoutCoordinator.now))
+            PlanSettingsView(
+                model: PlanSettingsViewModel(
+                    store: store, catalog: workoutBuilder.catalog, reminders: reminders, now: workoutCoordinator.now))
         case .settings:
             SettingsView(
                 store: store, catalog: workoutBuilder.catalog, language: language, now: workoutCoordinator.now, onStartOver: onStartOver)

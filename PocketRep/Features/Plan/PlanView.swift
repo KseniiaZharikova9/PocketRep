@@ -9,6 +9,7 @@ struct PlanView: View {
     let editor: any TrainingPlanEditing
     var onBringBack: () async -> Void = {}
     @Environment(\.locale) private var locale
+    @Environment(ReminderService.self) private var reminders: ReminderService?
 
     var body: some View {
         NavigationStack(path: $coordinator.path) {
@@ -52,8 +53,11 @@ struct PlanView: View {
             }
             .logsScreen(.adjustment)
         case .planSettings:
-            PlanSettingsView(model: PlanSettingsViewModel(store: store, catalog: workoutBuilder.catalog, now: workoutCoordinator.now))
-                .logsScreen(.planSettings)
+            PlanSettingsView(
+                model: PlanSettingsViewModel(
+                    store: store, catalog: workoutBuilder.catalog, reminders: reminders, now: workoutCoordinator.now)
+            )
+            .logsScreen(.planSettings)
         }
     }
 

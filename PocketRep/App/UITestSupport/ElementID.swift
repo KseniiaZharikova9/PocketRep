@@ -17,6 +17,7 @@ extension ElementID {
     static let settings = ElementID("settings", "open")
     static let closeSettings = ElementID("settings", "close")
     static let yourData = ElementID("settings", "yourData")
+    static let trainingDays = ElementID("settings", "trainingDays")
     static let reminderSwitch = ElementID("settings", "reminder")
     static func languageChoice(_ language: String) -> ElementID { ElementID("settings", "language", language) }
     static func unitChoice(_ unit: String) -> ElementID { ElementID("settings", "unit", unit) }
@@ -77,7 +78,7 @@ extension ElementID {
     static let editWorkout = ElementID("history", "edit")
 
     static func workout(week: Int, day: Int) -> ElementID { ElementID("session", week, day) }
-    static func daysChoice(_ days: Int) -> ElementID { ElementID("settings", "days", days) }
+    static func splitChoice(_ split: String) -> ElementID { ElementID("settings", "split", split) }
 }
 
 // MARK: Diagnostics

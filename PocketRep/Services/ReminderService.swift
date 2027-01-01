@@ -54,7 +54,7 @@ final class ReminderService {
         settings = store.load() ?? TrainingReminder()
     }
 
-    func toggle(_ day: Weekday) { change { $0.days.formSymmetricDifference([day]) } }
+    func choose(_ days: Set<Weekday>) { change { $0.days = days } }
     func setTime(hour: Int, minute: Int) { change { ($0.hour, $0.minute) = (hour, minute) } }
 
     func setOn(_ isOn: Bool) async {

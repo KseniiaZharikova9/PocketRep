@@ -5437,42 +5437,6 @@
         }
       }
     },
-    "onboarding.dayCount" : {
-      "comment" : "One choice of training days per week. Only the number, because the heading says what it counts.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%(days)lld"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%(days)lld"
-          }
-        }
-      }
-    },
-    "onboarding.daysPerWeek" : {
-      "comment" : "Heading above the choices from 2 to 5.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Days per week"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Тренировок в неделю"
-          }
-        }
-      }
-    },
     "onboarding.experience" : {
       "comment" : "Picker label.",
       "extractionState" : "manual",
@@ -10479,19 +10443,92 @@
         }
       }
     },
-    "reminder.daysHelp" : {
+    "trainingDays.help" : {
+      "comment" : "Below the weekdays to choose from.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Optional. A missed day changes nothing, the next workout simply waits for you."
+            "value" : "One workout for each day. A missed day changes nothing, the next workout simply waits for you."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Можно не выбирать. Пропущенный день ничего не меняет, следующая тренировка просто подождёт."
+            "value" : "На каждый день одна тренировка. Пропущенный день ничего не меняет, следующая тренировка просто подождёт."
+          }
+        }
+      }
+    },
+    "trainingDays.list" : {
+      "comment" : "The chosen weekdays, such as Mon, Wed, Fri.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(days)@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(days)@"
+          }
+        }
+      }
+    },
+    "trainingDays.notChosen" : {
+      "comment" : "Below the weekdays when none is chosen yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workouts a week in your plan: %(workouts)lld. Choose the days you train on."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тренировок в неделю в вашем плане: %(workouts)lld. Выберите, в какие дни вы тренируетесь."
+          }
+        }
+      }
+    },
+    "trainingDays.tooFew" : {
+      "comment" : "Below the weekdays.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose at least %(days)lld days, so that every muscle gets enough work."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите хотя бы %(days)lld дня, чтобы каждой мышце хватило работы."
+          }
+        }
+      }
+    },
+    "trainingDays.tooMany" : {
+      "comment" : "Below the weekdays.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose %(days)lld days at most. Muscles need days of rest."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите не больше %(days)lld дней. Мышцам нужны дни отдыха."
           }
         }
       }

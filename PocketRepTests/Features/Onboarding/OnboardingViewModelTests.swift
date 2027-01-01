@@ -67,6 +67,40 @@ struct OnboardingViewModelTests {
         #expect(OnboardingStep.allCases.allSatisfy(model.isComplete) && model.sex == .female)
     }
 
+    /// Nobody is asked for the number of workouts. It is the number of days.
+    @Test func theDaysDecideHowManyWorkoutsAWeekHas() async throws {
+        var saved: Set<Weekday>?
+        let model = OnboardingViewModel(
+            generator: FakeGenerator(result: .success(try TrainingPlan.sample().schedule)), logger: .test, saveTrainingDays: { saved = $0 }
+        ) { _ in }
+        #expect(model.trainingDays == [.monday, .wednesday, .friday] && model.profile.daysPerWeek == 3)
+        model.choose(.muscle)
+        model.choose(.beginner)
+        #expect(model.isComplete(.training))
+        for day in [Weekday.monday, .wednesday] { model.toggle(day) }
+        #expect(model.trainingDays.trainingDaysProblem == .tooFew && !model.isComplete(.training))
+        for day in [Weekday.monday, .tuesday, .thursday, .saturday, .sunday] { model.toggle(day) }
+        #expect(model.trainingDays.trainingDaysProblem == .tooMany && !model.isComplete(.training))
+        for day in [Weekday.saturday, .sunday] { model.toggle(day) }
+        #expect(model.isComplete(.training) && model.profile.daysPerWeek == 4 && model.profile.split == .upperLower)
+        model.profile.preferredSplit = .fullBody
+        await model.createPlan()
+        #expect(saved == nil && model.plan?.profile.split == .fullBody)
+        await model.openPlan()
+        #expect(saved == [.monday, .tuesday, .thursday, .friday])
+    }
+
+    @Test func aNewStartRemembersTheDays() {
+        for (earlier, expected) in [
+            ([Weekday.tuesday, .sunday], [Weekday.tuesday, .sunday]), ([.monday], [.monday, .wednesday, .friday]),
+        ] {
+            let model = OnboardingViewModel(
+                generator: FakeGenerator(result: .failure(FakeError())), logger: .test, trainingDays: Set(earlier)
+            ) { _ in }
+            #expect(model.trainingDays == Set(expected) && model.profile.daysPerWeek == expected.count)
+        }
+    }
+
     @Test func aDoubleTapOpensOneStep() async {
         let coordinator = OnboardingCoordinator()
         coordinator.start()

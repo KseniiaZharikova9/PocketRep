@@ -1,16 +1,15 @@
 import SwiftUI
 
-/// Days the user wants to train on, and one reminder for them. Both can be left out.
+/// The days the user trains on, and one reminder for them. The days belong to the plan, so they are changed there.
 struct TrainingDaysCard: View {
     let reminders: ReminderService
+    let isBlocked: Bool
+    let onChange: () -> Void
     @Environment(\.locale) private var locale
 
     var body: some View {
         CardSection(title: .reminderDays) {
-            ChipGroup(
-                options: Weekday.inOrder(of: .current(in: locale)), title: \.title, isSelected: reminders.settings.days.contains,
-                elementID: { .weekday($0.rawValue) }, onTap: reminders.toggle)
-            Note(text: .reminderDaysHelp)
+            Button(action: onChange) { SettingsRow(title: days) }.buttonStyle(.plain).disabled(isBlocked).elementID(.trainingDays)
             if !reminders.settings.days.isEmpty {
                 Toggle(isOn: isOn) { Text(.reminderSwitch).font(Typography.rowTitle) }.tint(Palette.switchOn).elementID(.reminderSwitch)
                 if reminders.settings.isOn {
@@ -19,6 +18,13 @@ struct TrainingDaysCard: View {
                 if reminders.isRefused { Note(text: .reminderRefused) }
             }
         }
+    }
+
+    private var days: LocalizedStringResource {
+        let chosen = Weekday.inOrder(of: .current(in: locale)).filter(reminders.settings.days.contains)
+        guard !chosen.isEmpty else { return .onboardingChoose }
+        return .trainingDaysList(
+            days: chosen.map { $0.title.string(in: locale) }.formatted(.list(type: .and, width: .narrow).locale(locale)))
     }
 
     private var isOn: Binding<Bool> {

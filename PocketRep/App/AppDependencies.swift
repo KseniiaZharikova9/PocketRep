@@ -166,7 +166,9 @@ struct AppDependencies {
     }
 
     func makeOnboarding(onComplete: @escaping (TrainingPlan) async -> Void) -> OnboardingViewModel {
-        OnboardingViewModel(generator: generator, logger: logger, weightUnit: { language.weightUnit }, onComplete: onComplete)
+        OnboardingViewModel(
+            generator: generator, logger: logger, weightUnit: { language.weightUnit }, trainingDays: reminders.settings.days,
+            saveTrainingDays: reminders.choose, onComplete: onComplete)
     }
 
     func makeStore(_ plan: TrainingPlan, repository: any TrainingRepository) -> TrainingStore {

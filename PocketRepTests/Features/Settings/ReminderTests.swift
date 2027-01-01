@@ -28,16 +28,15 @@ struct ReminderTests {
 
     @Test func daysAloneRemindOfNothing() async {
         let service = service
-        service.toggle(.monday)
-        service.toggle(.friday)
-        service.toggle(.friday)
+        service.choose([.monday, .friday])
+        service.choose([.monday])
         await service.finishUpdating()
         #expect(store.saved?.days == [.monday] && store.saved?.isOn == false && alerts.scheduled.isEmpty)
     }
 
     @Test func oneReminderFollowsTheDaysAndTheTime() async {
         let service = service
-        service.toggle(.monday)
+        service.choose([.monday])
         await service.setOn(true)
         service.setTime(hour: 7, minute: 30)
         await service.finishUpdating()
@@ -54,7 +53,7 @@ struct ReminderTests {
     @Test func withoutPermissionTheSwitchStaysOff() async {
         let service = service
         alerts.allows = false
-        service.toggle(.monday)
+        service.choose([.monday])
         await service.setOn(true)
         #expect(service.isRefused && !service.settings.isOn && alerts.scheduled.isEmpty)
     }

@@ -4,6 +4,7 @@ struct OnboardingStepView: View {
     let step: OnboardingStep
     @Environment(\.locale) private var locale
     @Bindable var model: OnboardingViewModel
+    let language: LanguageService
     let onFinish: () async -> Void
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -11,7 +12,7 @@ struct OnboardingStepView: View {
         CardScreen {
             StepProgress(step: step)
             switch step {
-            case .aboutYou: AboutYouQuestions(model: model)
+            case .aboutYou: AboutYouQuestions(model: model, language: language)
             case .training: TrainingQuestions(model: model)
             }
             // At accessibility sizes a pinned bar would cover half the screen, so the action ends the page instead.
@@ -49,6 +50,7 @@ struct OnboardingStepView: View {
 private struct AboutYouQuestions: View {
     @Environment(\.locale) private var locale
     @Bindable var model: OnboardingViewModel
+    let language: LanguageService
 
     var body: some View {
         CardSection(title: .onboardingSex) {
@@ -57,6 +59,8 @@ private struct AboutYouQuestions: View {
                 onTap: model.choose)
             Note(text: .onboardingSexHelp)
         }
+        // Before the weight, which is asked in this unit.
+        UnitsQuestion(language: language)
         VStack(spacing: Spacing.small) {
             WheelRow(
                 title: .onboardingAge, values: UserProfile.ageChoices, selection: $model.profile.age,
@@ -99,11 +103,8 @@ private struct TrainingQuestions: View {
                 options: Experience.allCases, title: \.title,
                 isSelected: { model.experience == $0 }, elementID: { .experienceChoice($0.rawValue) }, onTap: model.choose)
         }
-        CardSection(title: .onboardingDaysPerWeek) {
-            ChipGroup(
-                options: UserProfile.daysChoices, title: { .onboardingDayCount(days: $0) },
-                isSelected: { model.profile.daysPerWeek == $0 }, onTap: { model.profile.daysPerWeek = $0 })
-        }
+        TrainingDaysQuestion(days: model.trainingDays, onTap: model.toggle)
+        SplitQuestion(profile: $model.profile)
         CardSection(title: .onboardingAreasToProtect) {
             ChipGroup(
                 options: Limitation.allCases, title: \.title,

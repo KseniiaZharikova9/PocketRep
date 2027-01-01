@@ -114,4 +114,29 @@ struct PlanChangeTests {
         #expect(await model.apply())
         #expect(user.store.plan.schedule.days.count == 4 && model.changes.isEmpty)
     }
+
+    /// The days of the week and the plan never say different things.
+    @Test func thePlanFollowsTheChosenDays() async throws {
+        let user = try await TrainingScenario(repository: try SwiftDataTrainingRepository.inMemory())
+        let reminders = ReminderService(
+            store: ForgettingReminderStore(), alerts: ReminderAlerts(logger: .test), language: LanguageService.test())
+        func settings() -> PlanSettingsViewModel {
+            PlanSettingsViewModel(store: user.store, catalog: rules.catalog, reminders: reminders, now: { .now })
+        }
+        let first = settings()
+        #expect(first.trainingDays.isEmpty && first.workoutsWithoutDays == 3 && !first.canApply)
+        first.toggle(.monday)
+        #expect(first.trainingDays.trainingDaysProblem == .tooFew && first.changes.isEmpty && !first.canApply)
+        for day in [Weekday.wednesday, .friday] { first.toggle(day) }
+        // The same number of workouts, so only the days are saved.
+        #expect(first.changes.isEmpty && first.canApply)
+        #expect(await first.apply())
+        #expect(reminders.settings.days == [.monday, .wednesday, .friday])
+        let second = settings()
+        #expect(second.trainingDays == reminders.settings.days && second.workoutsWithoutDays == nil)
+        second.toggle(.saturday)
+        #expect(second.changes == [.days(4), .split(.upperLower)])
+        #expect(await second.apply())
+        #expect(user.store.plan.schedule.days.count == 4 && reminders.settings.days.count == 4)
+    }
 }

@@ -20,12 +20,7 @@ struct PlanSettingsView: View {
                         options: Experience.allCases, title: \.title,
                         isSelected: { model.profile.experience == $0 }, onTap: { model.profile.experience = $0 })
                 }
-                CardSection(title: .onboardingDaysPerWeek) {
-                    ChipGroup(
-                        options: UserProfile.daysChoices, title: { .onboardingDayCount(days: $0) },
-                        isSelected: { model.profile.daysPerWeek == $0 }, elementID: ElementID.daysChoice,
-                        onTap: { model.profile.daysPerWeek = $0 })
-                }
+                TrainingDaysQuestion(days: model.trainingDays, workoutsWithoutDays: model.workoutsWithoutDays, onTap: model.toggle)
                 SplitQuestion(profile: $model.profile)
                 CardSection(title: .onboardingAreasToProtect) {
                     ChipGroup(
@@ -49,7 +44,7 @@ struct PlanSettingsView: View {
             .bottomAction {
                 Button(.changeApply) { Task { if await model.apply() { dismiss() } } }
                     .primaryActionStyle()
-                    .disabled(model.isSaving || model.preview == nil)
+                    .disabled(!model.canApply)
             }
             .screenTitle(.planChange)
             .navigationBarTitleDisplayMode(.inline)

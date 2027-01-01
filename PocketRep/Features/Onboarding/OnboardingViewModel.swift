@@ -10,6 +10,7 @@ final class OnboardingViewModel {
     private(set) var isGenerating = false
     /// What the user has answered. The values before that are only where a wheel starts.
     private(set) var answered: Set<Question> = []
+    private(set) var trainingDays: Set<Weekday>
     /// Made, but not opened yet.
     private(set) var plan: TrainingPlan?
     private(set) var isOpening = false
@@ -19,18 +20,24 @@ final class OnboardingViewModel {
     private let logger: any AppLogger
     private let now: () -> Date
     private let weightUnit: () -> WeightUnit
+    private let saveTrainingDays: (Set<Weekday>) -> Void
     private let onComplete: (TrainingPlan) async -> Void
 
+    /// - Parameter trainingDays: chosen for an earlier plan.
     init(
         generator: any PlanGenerating, logger: any AppLogger, now: @escaping () -> Date = { .now },
         weightUnit: @escaping () -> WeightUnit = { .kilograms },
+        trainingDays: Set<Weekday> = [], saveTrainingDays: @escaping (Set<Weekday>) -> Void = { _ in },
         onComplete: @escaping (TrainingPlan) async -> Void
     ) {
         self.generator = generator
         self.logger = logger
         self.now = now
         self.weightUnit = weightUnit
+        self.trainingDays = trainingDays.trainingDaysProblem == nil ? trainingDays : .suggestedTrainingDays
+        self.saveTrainingDays = saveTrainingDays
         self.onComplete = onComplete
+        profile.daysPerWeek = self.trainingDays.count
     }
 
     enum Question: CaseIterable { case sex, age, height, weight, goal, experience }
@@ -56,7 +63,15 @@ final class OnboardingViewModel {
 
     func confirm(_ question: Question) { answered.insert(question) }
 
-    func isComplete(_ step: OnboardingStep) -> Bool { answered.isSuperset(of: step.questions) }
+    func isComplete(_ step: OnboardingStep) -> Bool {
+        answered.isSuperset(of: step.questions) && (step != .training || trainingDays.trainingDaysProblem == nil)
+    }
+
+    /// The plan gets as many workouts as there are days.
+    func toggle(_ day: Weekday) {
+        trainingDays.formSymmetricDifference([day])
+        if trainingDays.trainingDaysProblem == nil { profile.daysPerWeek = trainingDays.count }
+    }
 
     func toggle(_ limitation: Limitation) {
         profile.limitations.formSymmetricDifference([limitation])
@@ -89,6 +104,7 @@ final class OnboardingViewModel {
         guard let plan, !isOpening else { return }
         isOpening = true
         defer { isOpening = false }
+        saveTrainingDays(trainingDays)
         await onComplete(plan)
     }
 

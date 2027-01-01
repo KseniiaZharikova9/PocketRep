@@ -22,13 +22,8 @@ struct SettingsView: View {
                         options: AppLanguage.allCases, title: \.title, isSelected: { $0 == language.current },
                         elementID: { .languageChoice($0.rawValue) }, onTap: language.select)
                 }
-                CardSection(title: .settingsUnits) {
-                    ChipGroup(
-                        options: WeightUnit.allCases, title: \.title, isSelected: { $0 == language.weightUnit },
-                        elementID: { .unitChoice($0.rawValue) }, onTap: language.select)
-                    Note(text: .settingsUnitsHelp)
-                }
-                if let reminders { TrainingDaysCard(reminders: reminders) }
+                UnitsQuestion(language: language)
+                if let reminders { TrainingDaysCard(reminders: reminders, isBlocked: store.draft != nil) { changesPlan = true } }
                 VStack(spacing: 0) {
                     Button {
                         changesPlan = true
@@ -70,7 +65,8 @@ struct SettingsView: View {
                 }
             }
             .sheet(isPresented: $changesPlan) {
-                PlanSettingsView(model: PlanSettingsViewModel(store: store, catalog: catalog, now: now)).logsScreen(.planSettings)
+                PlanSettingsView(model: PlanSettingsViewModel(store: store, catalog: catalog, reminders: reminders, now: now))
+                    .logsScreen(.planSettings)
             }
         }
         .logsScreen(.settings)
@@ -84,7 +80,7 @@ struct SettingsView: View {
     }
 }
 
-private struct SettingsRow: View {
+struct SettingsRow: View {
     let title: LocalizedStringResource
 
     var body: some View {

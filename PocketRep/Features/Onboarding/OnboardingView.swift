@@ -35,7 +35,7 @@ struct OnboardingView: View {
             WelcomeView(onBringBack: onBringBack) { coordinator.start() }
                 .toolbar { LanguageMenu(settings: language) }
                 .navigationDestination(for: OnboardingStep.self) { step in
-                    OnboardingStepView(step: step, model: model) {
+                    OnboardingStepView(step: step, model: model, language: language) {
                         model.finished(step)
                         await coordinator.finish(step, onLastStep: model.createPlan)
                     }
