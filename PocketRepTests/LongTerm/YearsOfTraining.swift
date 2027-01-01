@@ -167,12 +167,16 @@ struct YearsOfTraining {
 
     /// The question after the first set of a new exercise, as the workout screen handles it.
     private func correctWeight(_ entry: inout WorkoutDraft.Entry, _ exercise: Exercise, _ suggestion: WeightSuggestion, repsLeft: Int) {
-        guard let middle = entry.sets.first(where: { $0.role == .middle }), let weight = middle.weightKg else { return }
+        guard let middle = entry.sets.first(where: { $0.role == .middle }), let weight = middle.weightKg,
+            let first = entry.working.first(where: \.isDone)
+        else { return }
         let limits = Habits.repsLeftForTheMiddleAnswer
         let answer: FirstSetAnswer =
             repsLeft < limits.few ? .zeroToOne : repsLeft < limits.some ? .twoToThree : repsLeft < limits.many ? .fourToFive : .sixOrMore
         let steps = WeightSteps(exercise, bodyWeightKg: plan.profile.weightKg)
-        let next = builder.starting.adjust(SetLog(count: middle.count, weightKg: weight), answer: answer, steps: steps)
+        let next = builder.firstSetCorrection.corrected(
+            SetLog(count: middle.count, weightKg: weight), after: SetLog(count: first.count, weightKg: first.weightKg), answer: answer,
+            steps: steps)
         let sets = builder.scheme.sets(
             of: exercise.id, weightKg: next.weightKg ?? weight, mode: suggestion.mode, count: entry.working.count,
             extraReps: suggestion.extraReps + next.count - middle.count,

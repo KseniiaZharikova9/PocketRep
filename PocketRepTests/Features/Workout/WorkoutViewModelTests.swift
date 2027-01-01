@@ -177,6 +177,25 @@ struct WorkoutViewModelTests {
         #expect(workout.current?.middle?.weightKg == chosen && chosen != middle.weightKg)
     }
 
+    /// The answer alone is no reason for more weight: the repetitions of the first set have to show that it is possible.
+    @Test func aLightFirstSetKeepsThePlanUntilItShowsMore() async throws {
+        let user = try await TrainingScenario(repository: try SwiftDataTrainingRepository.inMemory())
+        let workout = try user.openDumbbells()
+        workout.completeSet()
+        let planned = try #require(workout.current).working, first = try #require(planned.first)
+        workout.completeSet()
+        workout.answer(.fourToFive)
+        #expect(workout.current?.working.dropFirst() == planned.dropFirst() && workout.current?.staysAsPlanned == true)
+
+        workout.undoSet(first.id)
+        for _ in 0..<20 { workout.changeCount(up: true) }
+        workout.completeSet()
+        workout.answer(.fourToFive)
+        let middle = try #require(workout.current?.middle), before = try #require(planned.first { $0.role == .middle })
+        #expect(try #require(middle.weightKg) > #require(before.weightKg) || middle.count > before.count)
+        #expect(workout.current?.staysAsPlanned == false)
+    }
+
     @Test func theFirstWorkoutAsksAfterTheFirstWorkingSetOnly() async throws {
         let user = try await TrainingScenario(repository: try SwiftDataTrainingRepository.inMemory())
         let workout = try user.openDumbbells()

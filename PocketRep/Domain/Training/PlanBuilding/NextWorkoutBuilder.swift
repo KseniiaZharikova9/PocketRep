@@ -11,6 +11,7 @@ struct NextWorkoutBuilder: Sendable {
     let progression: ProgressionRules
     let personal: PersonalAdvisor
     let scheme: SetScheme
+    let firstSetCorrection: FirstSetCorrection
     private let order: ExerciseOrderRules
     private let numbers: TrainingRuleValues
     private let walks: WalkRules?
@@ -32,6 +33,7 @@ struct NextWorkoutBuilder: Sendable {
         progression = ProgressionRules(
             blocks: blocks, starting: starting, numbers: rules.numbers, scheme: rules.scheme, top: rules.progress?.topOfEquipment)
         scheme = rules.scheme
+        firstSetCorrection = FirstSetCorrection(starting: rules.starting, scheme: rules.scheme)
     }
 
     /// How the next workout differs from the plan. Every reason that holds now is in it.

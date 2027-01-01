@@ -22,4 +22,13 @@ struct WorkoutEntry: Identifiable {
     var isBegun: Bool { sets.contains(where: \.isDone) }
     /// The set that decides how the weight goes on.
     var middle: WorkoutDraft.Row? { sets.first { $0.role == .middle } }
+    /// True while the app has not changed the sets to come. Sets without a role are all planned alike.
+    var staysAsPlanned: Bool {
+        working.filter { !$0.isDone }.allSatisfy { row in
+            guard let role = row.role, let planned = weightSuggestion.sets.first(where: { $0.role == role }) else {
+                return row.plannedCount == working.first?.plannedCount && row.plannedWeightKg == working.first?.plannedWeightKg
+            }
+            return row.plannedCount == planned.count && row.plannedWeightKg == planned.weightKg
+        }
+    }
 }

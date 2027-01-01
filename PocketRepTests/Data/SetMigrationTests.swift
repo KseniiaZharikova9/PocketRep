@@ -113,7 +113,7 @@ struct SetMigrationTests {
         let repository = try SwiftDataTrainingRepository.inMemory(), plan = try TrainingPlan.sample()
         try await repository.save(plan)
         let draft =
-            #"{"slot":{"block":1,"week":1,"day":1},"startedAt":100,"index":0,"isWarmedUp":true,"entries":[{"exerciseID":"leg-press","sets":[{"id":1,"count":8,"weightKg":30,"isDone":true},{"id":2,"count":8,"weightKg":30,"isDone":false}]}]}"#
+            #"{"slot":{"block":1,"week":1,"day":1},"startedAt":100,"index":0,"isWarmedUp":true,"entries":[{"exerciseID":"leg-press","sets":[{"id":1,"count":12,"weightKg":30,"isDone":true},{"id":2,"count":8,"weightKg":30,"isDone":false}]}]}"#
         try await repository.save(try JSONDecoder().decode(WorkoutDraft.self, from: Data(draft.utf8)))
         let user = try await TrainingScenario(repository: repository, plan: plan)
         user.workoutCoordinator.resume()
