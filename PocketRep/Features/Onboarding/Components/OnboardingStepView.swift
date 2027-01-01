@@ -105,7 +105,6 @@ private struct TrainingQuestions: View {
                 options: UserProfile.daysChoices, title: { .onboardingDayCount(days: $0) },
                 isSelected: { model.profile.daysPerWeek == $0 }, onTap: { model.profile.daysPerWeek = $0 })
         }
-        SplitQuestion(profile: $model.profile)
     }
 }
 

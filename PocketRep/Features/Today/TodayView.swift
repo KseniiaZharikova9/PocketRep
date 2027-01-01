@@ -104,8 +104,8 @@ struct TodayView: View {
                 BodyWeightCard(store: store, now: now)
             }
         }
-        // One question at a time.
-        if question == nil, store.plan.notice == nil, !store.emptyBarQuestions.isEmpty {
+        // One card with a button at a time.
+        if question == nil, store.plan.notice == nil, !LastChangeNote.isShown(store, now: now), !store.emptyBarQuestions.isEmpty {
             EmptyBarCard(isEarned: store.emptyBarQuestions.contains(where: \.isEarned)) { coordinator.present(.emptyBarQuestions) }
         }
         if store.workouts.isEmpty { Note(text: .todayHowItWorks) }

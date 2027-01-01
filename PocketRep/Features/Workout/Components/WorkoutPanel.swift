@@ -26,6 +26,7 @@ struct WorkoutPanel: View {
                 if model.panel == .repsInReserveQuestion, entry.isDone { goOn }
             }
             .card(.focus)
+            .modifier(SteadyHeight(exercise: model.index))
         }
     }
 
@@ -35,6 +36,26 @@ struct WorkoutPanel: View {
         } else {
             Button(.workoutNext, action: model.goToNext).focusCardActionStyle().elementID(.nextExercise)
         }
+    }
+}
+
+/// Keeps the room of the tallest panel until the next exercise. When the rest ends by itself and its row goes away, a page that is
+/// scrolled to its end would otherwise move under the finger.
+private struct SteadyHeight: ViewModifier {
+    let exercise: Int
+    @State private var height: CGFloat = 0
+    @State private var tallest: CGFloat = 0
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    func body(content: Content) -> some View {
+        content
+            .onGeometryChange(for: CGFloat.self, of: \.size.height) {
+                height = $0
+                tallest = max(tallest, $0)
+            }
+            .onChange(of: exercise) { tallest = height }
+            // With very large text the panel is a part of the page, and the room would be a hole in it.
+            .frame(minHeight: dynamicTypeSize.isAccessibilitySize ? 0 : tallest, alignment: .bottom)
     }
 }
 
