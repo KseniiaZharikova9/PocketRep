@@ -6,7 +6,8 @@ import Observation
 @Observable
 final class PlanSettingsViewModel {
     var profile: UserProfile
-    var birthYear: Int
+    /// Today, which can be more than the age the plan was made for.
+    var age: Int
     let catalog: ExerciseCatalog
     private(set) var isSaving = false
     private let store: TrainingStore
@@ -17,10 +18,9 @@ final class PlanSettingsViewModel {
         self.catalog = catalog
         self.now = now
         profile = store.plan.profile
-        birthYear = store.plan.birthYear(history: store.workouts, now: now())
+        age = store.plan.age(history: store.workouts, now: now())
     }
 
-    var birthYears: [Int] { UserProfile.birthYearChoices(on: now()) }
     var plan: TrainingPlan { store.plan }
 
     var changes: [PlanChange] {
@@ -31,7 +31,7 @@ final class PlanSettingsViewModel {
         if profile.daysPerWeek != old.daysPerWeek { changes.append(.days(profile.daysPerWeek)) }
         if profile.split != old.split { changes.append(.split(profile.split)) }
         if profile.limitations != old.limitations { changes.append(.protected(profile.limitations)) }
-        if birthYear != store.plan.birthYear(history: store.workouts, now: now()) { changes.append(.birthYear(birthYear)) }
+        if age != store.plan.age(history: store.workouts, now: now()) { changes.append(.age(age)) }
         if profile.weightKg != old.weightKg { changes.append(.bodyWeight(profile.weightKg)) }
         return changes
     }

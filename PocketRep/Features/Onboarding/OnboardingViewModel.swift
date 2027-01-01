@@ -20,12 +20,6 @@ final class OnboardingViewModel {
         self.onComplete = onComplete
     }
 
-    var birthYears: [Int] { UserProfile.birthYearChoices(on: now()) }
-    var birthYear: Int {
-        get { profile.birthYear(ifAgeIsFrom: now()) }
-        set { profile.setBirthYear(newValue, on: now()) }
-    }
-
     func toggle(_ limitation: Limitation) {
         profile.limitations.formSymmetricDifference([limitation])
     }
@@ -35,7 +29,7 @@ final class OnboardingViewModel {
         isGenerating = true
         error = nil
         defer { isGenerating = false }
-        birthYear = birthYear
+        profile.setAge(profile.age, on: now())
         profile.weightCheckedAt = now()
         let profile = profile
         do {

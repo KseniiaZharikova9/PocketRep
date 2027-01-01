@@ -48,7 +48,9 @@ private struct AboutYouQuestions: View {
             Note(text: .onboardingSexHelp)
         }
         VStack(spacing: Spacing.small) {
-            WheelRow(title: .onboardingBirthYear, values: model.birthYears, selection: $model.birthYear) { Units.year($0, locale: locale) }
+            WheelRow(title: .onboardingAge, values: UserProfile.ageChoices, selection: $model.profile.age) {
+                Units.number($0, locale: locale)
+            }
             Divider()
             WheelRow(title: .onboardingHeight, values: UserProfile.heightChoices, selection: $model.profile.heightCm) {
                 Units.centimeters($0, locale: locale)

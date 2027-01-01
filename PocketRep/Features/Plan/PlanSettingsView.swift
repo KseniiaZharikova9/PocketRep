@@ -33,8 +33,8 @@ struct PlanSettingsView: View {
                         isSelected: model.profile.limitations.contains, onTap: { model.toggle($0) })
                 }
                 VStack(spacing: Spacing.small) {
-                    WheelRow(title: .onboardingBirthYear, values: model.birthYears, selection: $model.birthYear) {
-                        Units.year($0, locale: locale)
+                    WheelRow(title: .onboardingAge, values: UserProfile.ageChoices, selection: $model.age) {
+                        Units.number($0, locale: locale)
                     }
                     Divider()
                     WheelRow(title: .onboardingWeight, values: UserProfile.weightChoices, selection: $model.profile.weightKg) {

@@ -324,14 +324,14 @@ struct NewBlockTests {
     @Test func theAgeGrowsOnlyWithANewBlock() throws {
         var plan = try plan(UserProfile(age: 49, experience: .intermediate), after: 1)
         let log = try history(plan, blocks: 1) { exercise, _, workout in growing(exercise, workout) }
-        let year = Calendar(identifier: .gregorian).component(.year, from: Sample.start)
-        #expect(plan.birthYear(history: log, now: .now) == year - 49)
-        let later = Sample.start.addingTimeInterval(366 * TimeConstants.secondsPerDay)
+        let firstWorkout = try #require(log.last?.finishedAt)
+        let later = firstWorkout.addingTimeInterval(366 * TimeConstants.secondsPerDay)
+        #expect(plan.age(history: log, now: later) == 50 && plan.profile.age == 49)
         plan = editor.startingNextBlock(plan, with: .nothing, history: log, on: later)
-        #expect(plan.profile.age == 50 && plan.profile.birthYear == year - 49)
+        #expect(plan.profile.age == 50 && plan.age(history: log, now: later) == 50)
         let issues = PlanValidator(rules: rules).issues(in: plan.schedule, for: plan.profile, confirmed: plan.confirmed)
         #expect(issues.isEmpty)
-        let corrected = try #require(editor.changing([.birthYear(year - 50)], in: plan, history: log, on: later))
+        let corrected = try #require(editor.changing([.age(51)], in: plan, history: log, on: later))
         #expect(corrected.profile.age == 51 && corrected.block == plan.block && editor.undoing(in: corrected) == plan)
     }
 

@@ -4,7 +4,7 @@ An iOS 27 strength coach that runs entirely on the device.
 
 ## What it does
 
-- Asks for the year of birth, weight, height, sex, goal and experience, and builds a week for an ordinary gym: full body, or upper and lower body.
+- Asks for the age, weight, height, sex, goal and experience, and builds a week for an ordinary gym: full body, or upper and lower body.
 - Leads through every workout set by set: one warm-up and three working sets, each with its own weight, a looping animation and the technique of the exercise.
 - Works out the next weights from what was really lifted. The last week of a six-week block is lighter.
 - Starts every exercise with a number in kilograms from a table by sex, level, age and body weight. The question after the first working set corrects it.

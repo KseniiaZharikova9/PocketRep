@@ -14,6 +14,8 @@ enum PlanChange: Codable, Hashable, Sendable {
     case adjust(NextWorkoutAdjustment.Kind)
     /// From this weight the exercise is built up again.
     case lighterStart(Exercise.ID, weightKg: Double)
+    case age(Int)
+    /// Only read from what was saved when the app asked for the year of birth.
     case birthYear(Int)
     case bodyWeight(Double)
     /// Other exercises for the same answers.
@@ -23,7 +25,7 @@ enum PlanChange: Codable, Hashable, Sendable {
     var startsNewBlock: Bool {
         switch self {
         case .goal, .experience, .days, .split, .protected, .newPlan: true
-        case .hurts, .leaveOut, .include, .emphasize, .replace, .adjust, .lighterStart, .birthYear, .bodyWeight: false
+        case .hurts, .leaveOut, .include, .emphasize, .replace, .adjust, .lighterStart, .age, .birthYear, .bodyWeight: false
         }
     }
 }

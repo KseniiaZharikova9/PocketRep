@@ -67,15 +67,15 @@ struct NewBlockViewModelTests {
         #expect(workout.current?.steps.heaviest == nil)
     }
 
-    @Test func yearOfBirthAndWeightCanBeCorrectedAtAnyTime() async throws {
+    @Test func ageAndWeightCanBeCorrectedAtAnyTime() async throws {
         let settings = PlanSettingsViewModel(store: user.store, catalog: rules.catalog, now: { [user] in user.date })
         let block = user.store.plan.block, age = user.store.plan.profile.age
-        #expect(settings.changes.isEmpty && settings.birthYears.contains(settings.birthYear))
-        settings.birthYear -= 1
+        #expect(settings.changes.isEmpty && settings.age == age && UserProfile.ageChoices.contains(age))
+        settings.age += 1
         settings.profile.weightKg += 5
-        #expect(settings.changes == [.birthYear(settings.birthYear), .bodyWeight(settings.profile.weightKg)])
+        #expect(settings.changes == [.age(age + 1), .bodyWeight(settings.profile.weightKg)])
         #expect(await settings.apply())
         #expect(user.store.plan.profile.age == age + 1 && user.store.plan.block == block && settings.changes.isEmpty)
-        #expect(user.store.plan.profile.weightCheckedAt == user.date)
+        #expect(user.store.plan.profile.weightCheckedAt == user.date && user.store.plan.profile.ageCheckedAt == user.date)
     }
 }

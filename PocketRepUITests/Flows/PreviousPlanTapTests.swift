@@ -3,10 +3,10 @@ import XCTest
 /// Starts over and brings the plan back.
 @MainActor
 final class PreviousPlanTapTests: XCTestCase {
-    func testStartOverAndBringBackInEnglish() { startOverAndBringBack(.english) }
-    func testStartOverAndBringBackInRussian() { startOverAndBringBack(.russian) }
+    func testStartOverAndBringBackInEnglish() throws { try startOverAndBringBack(.english) }
+    func testStartOverAndBringBackInRussian() throws { try startOverAndBringBack(.russian) }
 
-    private func startOverAndBringBack(_ language: AppLanguage) {
+    private func startOverAndBringBack(_ language: AppLanguage) throws {
         let app = SampleApp(self, language: language, days: 3, finishedWorkouts: 4), plan = PlanScreens(app: app)
         plan.expectNextDay(week: 2, day: 2)
 
@@ -19,7 +19,10 @@ final class PreviousPlanTapTests: XCTestCase {
 
         // Back from the new plan, and forth again.
         startOver(app)
-        for step in [ElementID.begin, .nextStep, .nextStep, .createPlan] { app.tap(step) }
+        app.tap(.begin)
+        try app.expect(.onboardingAge)
+        app.photo("about-you")
+        for step in [ElementID.nextStep, .nextStep, .createPlan] { app.tap(step) }
         plan.expectNextDay(week: 1, day: 1)
         bringBack(app)
         plan.expectNextDay(week: 2, day: 2)

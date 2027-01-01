@@ -21,7 +21,7 @@ extension PlanChange {
         case .split: before.profile.daysPerWeek == after.profile.daysPerWeek ? work(from: before, to: after, catalog: catalog) : nil
         case .goal: .changeWhyGoal
         case .experience: .changeWhyExperience
-        case .leaveOut, .include, .replace, .adjust, .newPlan, .lighterStart, .birthYear, .bodyWeight: nil
+        case .leaveOut, .include, .replace, .adjust, .newPlan, .lighterStart, .age, .birthYear, .bodyWeight: nil
         }
     }
 
@@ -81,7 +81,8 @@ extension PlanChange {
             case .lighterStart(let id, let weight):
                 .changeLighterStart(
                     exercise: name(id), weight: catalog[id].map { SetText($0, locale: locale).weight(weight) } ?? "")
-            case .birthYear(let year): .changeBirthYear(year: Units.year(year, locale: locale))
+            case .age(let years): .changeAge(age: Units.number(years, locale: locale))
+            case .birthYear: .changeAgeCorrected
             case .bodyWeight(let weight): .changeBodyWeight(weight: Units.kilograms(weight, locale: locale))
             case .adjust(let kind):
                 switch kind {

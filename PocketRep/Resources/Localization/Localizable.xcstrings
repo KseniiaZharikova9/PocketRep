@@ -1395,6 +1395,42 @@
         }
       }
     },
+    "change.age" : {
+      "comment" : "One line in the list of plan changes.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Age: %(age)@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возраст: %(age)@"
+          }
+        }
+      }
+    },
+    "change.ageCorrected" : {
+      "comment" : "One line in the list of plan changes, for older changes without the new age.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Age corrected"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возраст исправлен"
+          }
+        }
+      }
+    },
     "change.apply" : {
       "comment" : "Used in the app as: change.apply",
       "extractionState" : "manual",
@@ -1409,24 +1445,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Применить"
-          }
-        }
-      }
-    },
-    "change.birthYear" : {
-      "comment" : "One line in the list of plan changes.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Year of birth: %(year)@"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Год рождения: %(year)@"
           }
         }
       }
@@ -4918,6 +4936,24 @@
         }
       }
     },
+    "onboarding.age" : {
+      "comment" : "Row title. The age in years is shown next to it. Opens a wheel.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How old are you?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сколько вам лет?"
+          }
+        }
+      }
+    },
     "onboarding.areasToProtect" : {
       "comment" : "Section with body areas that need care.",
       "extractionState" : "manual",
@@ -4932,24 +4968,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Что беречь"
-          }
-        }
-      }
-    },
-    "onboarding.birthYear" : {
-      "comment" : "Row title. The year is shown next to it. Opens a wheel.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Year of birth"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Год рождения"
           }
         }
       }

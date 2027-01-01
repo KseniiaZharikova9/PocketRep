@@ -106,7 +106,7 @@ struct TrainingPlanEditor: TrainingPlanEditing {
 
     func startingNextBlock(_ plan: TrainingPlan, with answer: NewBlockAnswer, history: [WorkoutLog], on date: Date) -> TrainingPlan {
         var base = plan
-        base.profile.setBirthYear(plan.birthYear(history: history, now: date), on: date)
+        base.profile.growOlder(on: date, countedFrom: history.last?.finishedAt ?? date)
         if let weight = answer.bodyWeightKg { base.profile.setWeight(weight, on: date) }
         var next = startingNextBlock(fitting(base, history: history))
         for offer in answer.offer?.exercises ?? [] { next.blockAnswers.note(.declined, for: offer.exercise, stage: next.stage) }
@@ -189,9 +189,10 @@ struct TrainingPlanEditor: TrainingPlanEditing {
                 next.blockAnswers.lighterStarts[id] = BlockAnswers.LighterStart(
                     weightKg: weight, machine: next.machine(for: id).current, date: date)
                 continue
-            case .birthYear(let year):
+            case .birthYear: continue
+            case .age(let years):
                 let reserve = rules.effort.minimumReserve(for: next.profile)
-                next.profile.setBirthYear(year, on: date)
+                next.profile.setAge(years, on: date)
                 next = fitting(next, history: history)
                 if rules.effort.minimumReserve(for: next.profile) != reserve { next = prescribedAnew(next) }
                 continue

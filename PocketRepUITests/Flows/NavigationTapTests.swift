@@ -102,6 +102,7 @@ final class NavigationTapTests: XCTestCase {
         }
         app.tap(.adjustTopic(.week))
         try app.expectTitle(.planChange)
+        try app.reveal(.onboardingAge)
         app.photo("change-plan")
     }
 

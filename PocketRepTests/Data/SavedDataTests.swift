@@ -61,15 +61,70 @@ struct SavedDataTests {
         }
         let repository = SwiftDataTrainingRepository(modelContainer: try .training(configuration))
         let opened = try #require(try await repository.load())
-        #expect(opened.profile == changed.profile && opened.profile.birthYear == nil && opened.blockAnswers == BlockAnswers())
+        #expect(opened.profile == changed.profile && opened.profile.ageCheckedAt == nil && opened.blockAnswers == BlockAnswers())
         #expect(editor.undoing(in: opened).schedule == start.schedule)
-        // The first workout was in 2001, so somebody of 40 was born in 1961.
-        #expect(opened.birthYear(history: [workout], now: now) == 1961)
+        // The first workout was on 1 January 2001, and now it is January 2027.
+        #expect(opened.age(history: [workout], now: now) == 66)
         let next = editor.startingNextBlock(opened, with: .nothing, history: [workout], on: now)
-        #expect(next.profile.age == 66 && next.profile.birthYear == 1961)
+        #expect(next.profile.age == 66 && next.age(history: [], now: now) == 66)
         try await repository.save(next)
         #expect(try await repository.load() == next)
         try FileManager.default.removeItem(at: folder)
+    }
+
+    /// The version of 30 December 2026 asked for the year of birth. Nothing is asked again, and nothing is lost.
+    @Test func aPlanWithAYearOfBirthOpensWithTheAge() async throws {
+        let editor = TrainingPlanEditor(rules: try .test()), calendar = Calendar(identifier: .gregorian)
+        let now = try #require(calendar.date(from: DateComponents(year: 2027, month: 6, day: 15)))
+        let nextYear = try #require(calendar.date(from: DateComponents(year: 2028, month: 2, day: 1)))
+        let changed = try #require(editor.changing([.age(40)], in: try .sample(UserProfile(age: 39)), history: [], on: now))
+        var json = try #require(try JSONSerialization.jsonObject(with: JSONEncoder().encode(changed)) as? [String: Any])
+        var profile = try #require(json["profile"] as? [String: Any]), changes = try #require(json["changes"] as? [[String: Any]])
+        #expect(profile.removeValue(forKey: "ageCheckedAt") != nil)
+        profile["birthYear"] = 1987
+        changes[0]["changes"] = [["birthYear": ["_0": 1987]]]
+        (json["profile"], json["changes"]) = (profile, changes)
+
+        let folder = URL.temporaryDirectory.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let configuration = ModelConfiguration(url: folder.appending(path: "old.store"))
+        do {
+            let context = ModelContext(try ModelContainer.training(configuration))
+            context.insert(StoredProgram(createdAt: .now, payload: try JSONSerialization.data(withJSONObject: json)))
+            let event = Data(#"{"date":0,"kind":{"planChanged":{"_0":[{"birthYear":{"_0":1987}}]}}}"#.utf8)
+            context.insert(StoredEvent(date: .now, payload: event))
+            try context.save()
+        }
+        let repository = SwiftDataTrainingRepository(modelContainer: try .training(configuration))
+        let opened = try #require(try await repository.load())
+        #expect(try await repository.events().map(\.kind) == [.planChanged([.birthYear(1987)])])
+        #expect(opened.age(history: [], now: now) == 40 && opened.age(history: [], now: nextYear) == 41)
+        #expect(opened.changes.map(\.changes) == [[.birthYear(1987)]] && editor.undoing(in: opened).profile.age == 39)
+        #expect(editor.startingNextBlock(opened, with: .nothing, history: [], on: nextYear).profile.age == 41)
+        let corrected = try #require(editor.changing([.age(39)], in: opened, history: [], on: now))
+        #expect(corrected.age(history: [], now: now) == 39 && corrected.age(history: [], now: nextYear) == 39)
+        try await repository.save(corrected)
+        #expect(try await repository.load() == corrected)
+        try FileManager.default.removeItem(at: folder)
+    }
+
+    /// Somebody who enters 29 on the last day of a year is not 30 the next morning.
+    @Test func theAgeGrowsAYearAfterItWasEntered() throws {
+        let calendar = Calendar(identifier: .gregorian)
+        func day(_ year: Int, _ month: Int, _ day: Int) throws -> Date {
+            try #require(calendar.date(from: DateComponents(year: year, month: month, day: day, hour: 12)))
+        }
+        let entered = try day(2026, 12, 31)
+        var profile = UserProfile()
+        profile.setAge(29, on: entered)
+        func age(_ date: Date) -> Int { profile.age(on: date, countedFrom: date) }
+        #expect(try age(day(2027, 1, 1)) == 29 && age(day(2027, 12, 30)) == 29 && age(day(2027, 12, 31)) == 30)
+        // A new block in the middle of a year keeps the day on which the age grows.
+        let block = try day(2028, 6, 1)
+        profile.growOlder(on: block, countedFrom: block)
+        #expect(try profile.age == 30 && age(day(2028, 12, 30)) == 30 && age(day(2028, 12, 31)) == 31)
+        profile.setAge(PersonalDataLimits.ageInYears.upperBound, on: entered)
+        #expect(try age(day(2040, 1, 1)) == PersonalDataLimits.ageInYears.upperBound)
     }
 
     @Test func unknownGoalsAreAnError() {

@@ -67,8 +67,8 @@ struct TrainingPlan: Codable, Hashable, Sendable {
         changes = try values.decodeIfPresent([PlanChangeEntry].self, forKey: .changes) ?? []
     }
 
-    /// Worked out from the age and the first workout for people the app asked for their age.
-    func birthYear(history: [WorkoutLog], now: Date) -> Int { profile.birthYear(ifAgeIsFrom: history.last?.finishedAt ?? now) }
+    /// The age today, without asking again.
+    func age(history: [WorkoutLog], now: Date) -> Int { profile.age(on: now, countedFrom: history.last?.finishedAt ?? now) }
 
     /// Nil before the first workout, when it was just entered.
     func daysSinceBodyWeight(history: [WorkoutLog], now: Date, dayCounter: any DayCounting) -> Int? {

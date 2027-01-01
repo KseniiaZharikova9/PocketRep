@@ -336,7 +336,7 @@ struct ScreenPhotoTests {
         try await save(
             CardScreen { BodyWeightCard(store: user.store, now: user.date) }, as: "14-body-weight" + suffix, text: text, language)
         let settings = PlanSettingsViewModel(store: user.store, catalog: workoutBuilder.catalog, now: { [user] in user.date })
-        settings.birthYear -= 1
+        settings.age += 1
         try await save(PlanSettingsView(model: settings), as: "14-settings" + suffix, text: text, language, scroll: true)
     }
 }

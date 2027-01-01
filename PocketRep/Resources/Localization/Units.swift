@@ -5,8 +5,6 @@ enum Units {
     private static let maximumFractionDigits = 2
 
     static func number(_ value: Int, locale: Locale) -> String { value.formatted(.number.locale(locale)) }
-    /// Without a separator for thousands.
-    static func year(_ value: Int, locale: Locale) -> String { value.formatted(.number.grouping(.never).locale(locale)) }
     static func kilograms(_ value: Double, locale: Locale, isSpoken: Bool = false) -> String {
         format(value, UnitMass.kilograms, locale, isSpoken: isSpoken)
     }
