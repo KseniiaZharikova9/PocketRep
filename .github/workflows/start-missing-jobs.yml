@@ -1,0 +1,40 @@
+name: Start missing jobs
+
+# GitHub cancels a job that found no free Mac for too long. This starts such jobs again, without a new build.
+# A run with a failed test stays as it is, so that no failure disappears.
+on:
+  workflow_run:
+    workflows: [Tests]
+    types: [completed]
+
+permissions:
+  actions: write
+  checks: read
+
+jobs:
+  start:
+    name: Start missing jobs
+    if: github.event.workflow_run.conclusion != 'success' && github.event.workflow_run.run_attempt < 5
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN: repos/${{ github.repository }}/actions/runs/${{ github.event.workflow_run.id }}
+      CHECKS: repos/${{ github.repository }}/check-runs
+    steps:
+      - run: |
+          gh api --paginate "$RUN/jobs?per_page=100" --jq '.jobs[] | "\(.id) \(.conclusion)"' > jobs.txt
+          cat jobs.txt
+          if grep -qE ' (failure|timed_out)$' jobs.txt; then echo "A job failed."; exit 0; fi
+          missing=0
+          while read -r id conclusion; do
+            [ "$conclusion" = cancelled ] || continue
+            if gh api "$CHECKS/$id/annotations" --jq '.[].message' | grep -q "not acquired by Runner"; then
+              missing=$((missing + 1))
+            else
+              echo "Job $id was stopped on purpose."; exit 0
+            fi
+          done < jobs.txt
+          [ "$missing" -gt 0 ] || exit 0
+          echo "$missing jobs found no machine."
+          gh api -X POST "$RUN/rerun-failed-jobs"
