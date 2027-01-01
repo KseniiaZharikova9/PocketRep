@@ -43,10 +43,9 @@ struct OnboardingViewModelTests {
         coordinator.start()
         #expect(coordinator.path == [.aboutYou])
         await coordinator.finish(.aboutYou, onLastStep: model.createPlan)
-        await coordinator.finish(.training, onLastStep: model.createPlan)
-        #expect(coordinator.path == [.aboutYou, .training, .setup])
+        #expect(coordinator.path == [.aboutYou, .training])
         #expect(completed.isEmpty)
-        await coordinator.finish(.setup, onLastStep: model.createPlan)
+        await coordinator.finish(.training, onLastStep: model.createPlan)
         // The plan is shown first, and opened with a tap.
         #expect(completed.isEmpty && model.plan != nil)
         await model.openPlan()
@@ -58,7 +57,7 @@ struct OnboardingViewModelTests {
     @Test func nothingIsAnsweredForTheUser() {
         let model = OnboardingViewModel(generator: FakeGenerator(result: .failure(FakeError())), logger: .test) { _ in }
         #expect(model.sex == nil && model.goal == nil && model.experience == nil)
-        #expect(!model.isComplete(.aboutYou) && !model.isComplete(.training) && model.isComplete(.setup))
+        #expect(!model.isComplete(.aboutYou) && !model.isComplete(.training))
         model.choose(.female)
         for question in [OnboardingViewModel.Question.age, .height] { model.confirm(question) }
         #expect(!model.isComplete(.aboutYou))

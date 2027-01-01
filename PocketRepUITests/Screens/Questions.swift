@@ -18,7 +18,6 @@ struct Questions {
         app.tap(.nextStep)
         app.tap(.goalChoice("muscle"))
         app.tap(.experienceChoice(1))
-        app.tap(.nextStep)
         app.tap(.createPlan)
         app.wait(for: .toFirstWorkout)
         app.photo("plan-ready")
