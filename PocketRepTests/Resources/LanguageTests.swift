@@ -34,7 +34,7 @@ struct LanguageTests {
         #expect(calendar.standaloneWeekdaySymbols == expected.standaloneWeekdaySymbols && calendar.firstWeekday == expected.firstWeekday)
     }
 
-    @Test func englishIsTheDefaultAndOnlyTheUserChangesIt() {
+    @Test func theChoiceOfTheUserIsKept() {
         let repository = FakeLanguageStore()
         let settings = LanguageService(store: repository)
         #expect(settings.current == .english && repository.saved == "en")
@@ -46,16 +46,24 @@ struct LanguageTests {
         #expect(LanguageService(store: FakeLanguageStore("de-DE")).current == .english)
     }
 
-    /// The phone's own list must not count as a choice for this app.
-    @Test func aRussianPhoneStillStartsInEnglish() throws {
+    @Test(arguments: [("ru-RU", AppLanguage.russian), ("ru-KZ", .russian), ("en-GB", .english), ("kk-KZ", .english)])
+    func theFirstLaunchFollowsThePhone(phoneLanguage: String, expected: AppLanguage) {
+        #expect(LanguageService(store: FakeLanguageStore(phoneLanguage: phoneLanguage)).current == expected)
+        for chosen in AppLanguage.allCases {
+            #expect(LanguageService(store: FakeLanguageStore(chosen.rawValue, phoneLanguage: phoneLanguage)).current == chosen)
+        }
+    }
+
+    /// The phone's own list is not a choice for this app.
+    @Test func thePhoneAndTheAppAreReadApart() throws {
         let domain = "PocketRepTests.language"
         let defaults = try #require(UserDefaults(suiteName: domain))
         defaults.removePersistentDomain(forName: domain)
         defer { defaults.removePersistentDomain(forName: domain) }
         defaults.register(defaults: ["AppleLanguages": ["ru-RU"]])
         let repository = SystemLanguageStore(defaults: defaults, domain: domain)
-        #expect(defaults.stringArray(forKey: "AppleLanguages") != nil && repository.load() == nil)
-        #expect(LanguageService(store: repository).current == .english)
+        #expect(repository.load() == nil && repository.loadPhoneLanguage() != nil)
+        LanguageService(store: repository).select(.english)
         LanguageService(store: repository).select(.russian)
         #expect(repository.load() == "ru")
     }

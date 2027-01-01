@@ -1,5 +1,7 @@
 # Privacy policy of PocketRep
 
+[На русском](PRIVACY.ru.md)
+
 Last changed: 1 January 2027
 
 PocketRep is an iPhone app that builds a strength program. It has no accounts, no advertising and no tracking.
@@ -29,6 +31,10 @@ The app asks once whether it may share diagnostics, and again if it is ever to s
 - a random number for this installation. It does not contain your name or the number of your device, and a new installation gets a new one.
 
 It never sends your weight, height, age, sex, protected areas, answers about pain, exercises, weights or repetitions.
+
+## Where nothing is sent at all
+
+If you use the App Store of Kazakhstan or Turkmenistan, the app does not ask and sends no diagnostics. To know this, it reads the country of your App Store each time it opens. The country is saved only on your iPhone. If you move to one of these App Stores after a yes, sending stops when the app next opens and reads the new country.
 
 ## Why, and who receives it
 

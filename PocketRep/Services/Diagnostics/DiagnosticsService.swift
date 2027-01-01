@@ -26,31 +26,54 @@ struct DiagnosticsConsentStore: DiagnosticsConsentStoring {
     }
 }
 
-/// The one owner of the consent. The connection runs only after a yes.
+/// The one owner of the consent. The connection runs only after a yes, and only in countries where that is allowed.
 @MainActor
 @Observable
 final class DiagnosticsService {
     /// Nil until the user has answered.
     private(set) var isAllowed: Bool?
+    /// Nil until the App Store has told it. Nothing is asked or sent until then.
+    private var country: String?
     private let connection: (any DiagnosticsConnecting)?
     private let store: any DiagnosticsConsentStoring
+    private let countries: any StoreCountryReading
 
     /// - Parameter connection: nil when this build has nowhere to send to.
-    init(connection: (any DiagnosticsConnecting)?, store: any DiagnosticsConsentStoring) {
+    init(connection: (any DiagnosticsConnecting)?, store: any DiagnosticsConsentStoring, countries: any StoreCountryReading) {
         self.connection = connection
         self.store = store
+        self.countries = countries
         isAllowed = store.load()
-        if isAllowed == true { connection?.start() }
+        country = countries.lastKnown()
+        if isRunning { connection?.start() }
     }
 
-    var isAvailable: Bool { connection != nil }
+    var isAvailable: Bool {
+        guard connection != nil, let country else { return false }
+        return !PrivacyConstants.countriesWithoutDiagnostics.contains(country)
+    }
     var needsAnswer: Bool { isAvailable && isAllowed == nil }
+    private var isRunning: Bool { isAvailable && isAllowed == true }
 
     func answer(_ allows: Bool) {
-        guard let connection, allows != isAllowed else { return }
-        let wasRunning = isAllowed == true
-        isAllowed = allows
-        store.save(allows)
-        if allows { connection.start() } else if wasRunning { connection.stop() }
+        guard isAvailable, allows != isAllowed else { return }
+        change {
+            isAllowed = allows
+            store.save(allows)
+        }
+    }
+
+    /// The user may have moved to the App Store of another country since the last launch.
+    func checkCountry() async {
+        guard let found = await countries.current(), found != country else { return }
+        change { country = found }
+    }
+
+    /// Starts or stops the connection only if the change makes a difference to it.
+    private func change(_ apply: () -> Void) {
+        let wasRunning = isRunning
+        apply()
+        guard isRunning != wasRunning else { return }
+        if isRunning { connection?.start() } else { connection?.stop() }
     }
 }

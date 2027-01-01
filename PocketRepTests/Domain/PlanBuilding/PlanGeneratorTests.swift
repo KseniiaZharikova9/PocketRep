@@ -28,7 +28,8 @@ struct PlanGeneratorTests {
     @MainActor @Test func theAppMakesNewPlansWithTheModel() async throws {
         let logger = RecordingLogger()
         let app = AppDependencies.make(
-            language: .test(), diagnostics: DiagnosticsService(connection: nil, store: FakeConsentStore()), logger: logger
+            language: .test(), diagnostics: DiagnosticsService(connection: nil, store: FakeConsentStore(), countries: FakeStoreCountry()),
+            logger: logger
         ) { throw FakeError() }
         let plan = try await app.generator.generateSchedule(for: profile)
         #expect(plan == (try await TrainingPlanBuilder.withModel(rules).makeSchedule(for: profile)))

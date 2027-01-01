@@ -51,6 +51,8 @@ extension ElementID {
     static let allWeeks = ElementID("plan", "allWeeks")
     static let sources = ElementID("plan", "sources")
     static let privacy = ElementID("plan", "privacy")
+    static let licences = ElementID("plan", "licences")
+    static let sentryLicence = ElementID("licences", "sentry")
     static let bringBack = ElementID("plan", "bringBack")
     static let startOver = ElementID("plan", "startOver")
     static let confirmStartOver = ElementID("plan", "confirmStartOver")

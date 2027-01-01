@@ -23,7 +23,8 @@ struct AppDependencies {
 
     static func live() -> AppDependencies {
         // First, so that a crash in everything below is reported too.
-        let diagnostics = DiagnosticsService(connection: SentryConnection(), store: DiagnosticsConsentStore())
+        let diagnostics = DiagnosticsService(
+            connection: SentryConnection(), store: DiagnosticsConsentStore(), countries: AppStoreCountry())
         return make(
             language: LanguageService(store: SystemLanguageStore(), units: WeightUnitStore()), reminderStore: ReminderStore(),
             diagnostics: diagnostics,

@@ -164,10 +164,11 @@ struct ScreenPhotoTests {
             TodayView(
                 coordinator: TodayCoordinator(), store: experienced, workoutCoordinator: workoutCoordinator, workoutBuilder: workoutBuilder,
                 language: language, editor: editor, advisor: advisor), as: "3-today-bar" + suffix, text: text, language, scroll: true)
-        let diagnostics = DiagnosticsService(connection: FakeConnection(), store: FakeConsentStore())
+        let diagnostics = DiagnosticsService(connection: FakeConnection(), store: FakeConsentStore(), countries: FakeStoreCountry())
         try await save(DiagnosticsQuestionView { _ in }, as: "1-diagnostics" + suffix, text: text, language)
         try await save(
             NavigationStack { PrivacyView() }.environment(diagnostics), as: "3-privacy" + suffix, text: text, language)
+        try await save(NavigationStack { LicencesView() }, as: "3-licences" + suffix, text: text, language)
         try await save(StorageUnavailableView {}, as: "6-storage-error" + suffix, text: text, language)
     }
 

@@ -14,6 +14,9 @@ enum ResourceNames {
     static let trainingDataExtension = "json"
     static let exerciseDemoExtension = "mp4"
 
+    static let sentryLicence = "SentryLicence"
+    static let licenceExtension = "txt"
+
     static let exerciseTexts = "Exercises"
     static let techniqueTexts = "Technique"
 }

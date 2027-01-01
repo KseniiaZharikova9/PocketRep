@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// The languages of the app. English is the default, whatever the phone uses.
+/// The languages of the app. Until the user chooses, a Russian phone gets Russian and every other phone English.
 enum AppLanguage: String, CaseIterable, Sendable {
     case english = "en"
     case russian = "ru"

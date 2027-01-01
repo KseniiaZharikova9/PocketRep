@@ -45,7 +45,7 @@ enum AppEvent: Hashable, Sendable {
 }
 
 enum AppScreen: String, Sendable {
-    case onboarding, today, plan, history, workout, adjustment, privacy, sources, settings
+    case onboarding, today, plan, history, workout, adjustment, privacy, sources, licences, settings
     case planSettings = "plan_settings"
     case allWeeks = "all_weeks"
     case trainingDay = "training_day"

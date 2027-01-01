@@ -20,7 +20,7 @@ Anyone who starts at the gym has the same three questions: what should I do, how
 - **Adapts to your life.** Say "short on time" or "something hurts", or come back after a break, and it offers a change. You see every change first and can undo it.
 - **Shows your progress.** There is a chart for every exercise and a summary of every block of training.
 
-The app speaks English and Russian.
+The app speaks English and Russian. It opens in Russian on a Russian iPhone and in English on every other one.
 
 ## How it decides
 
@@ -32,7 +32,7 @@ The app speaks English and Russian.
 
 ## Your data
 
-Your profile, plan and workouts are saved on your iPhone, and the app never sends them. Reports about crashes and about how the app is used can be sent only after you say yes, and they never contain your body data or your results. If the app is ever to send more than you agreed to, it asks you again first. The [privacy policy](PRIVACY.md) lists everything.
+Your profile, plan and workouts are saved on your iPhone, and the app never sends them. Reports about crashes and about how the app is used can be sent only after you say yes, and they never contain your body data or your results. If the app is ever to send more than you agreed to, it asks you again first. The [privacy policy](PRIVACY.md) lists everything, also [in Russian](PRIVACY.ru.md).
 
 ## Status
 
@@ -66,7 +66,7 @@ App       AppDependencies connects all of them
 | Folder | What is inside |
 |---|---|
 | `PocketRep/App` | The start: `PocketRepApp`, `RootView`, `AppCoordinator` (which screen the app opens with) and `AppDependencies`, the only place that creates concrete services. `UITestSupport` has the made-up user for UI tests; it is in Debug builds only, apart from the names of buttons. |
-| `PocketRep/Features` | One folder for each part of the app: `Onboarding`, `Today`, `Plan`, `Workout`, `Adjust`, `History`, `ExerciseDemo`, `Settings`, `Privacy`. Inside: `…View`, `…ViewModel`, `…Coordinator` where screens lead to other screens, and `Components` with the small views of that part. |
+| `PocketRep/Features` | One folder for each part of the app: `Onboarding`, `Today`, `Plan`, `Workout`, `Adjust`, `History`, `ExerciseDemo`, `Settings`, `Privacy`, `Licences`. Inside: `…View`, `…ViewModel`, `…Coordinator` where screens lead to other screens, and `Components` with the small views of that part. |
 | `PocketRep/Domain/Models` | Plain values: `TrainingPlan`, `TrainingDay`, `WorkoutDraft`, `WorkoutLog`, `Exercise`, `UserProfile`. |
 | `PocketRep/Domain/Diagnostics` | What the app may log: closed lists of events, problems and timed work. |
 | `PocketRep/Domain/Training` | The rules: `PlanBuilding`, `StartingWeights`, `Progression`, `NewBlock`, `Breaks`, `Adjustments`, `Validation`. No SwiftUI and no SwiftData. |
@@ -167,7 +167,8 @@ Every workout keeps what was planned and what was done: each set with its weight
 Crashes, errors, log lines and metrics go to [Sentry](https://sentry.io), if the user agrees and the build has an address.
 
 - **Code.** Everything logs through the protocol `AppLogger`. It takes only `AppEvent`, `AppProblem` and `AppWork`, never free text, so body data and results cannot get in by accident. `ConsoleLogger` writes to the log of the phone, `SentryReporter` sends. Only `SentryReporter` and `SentryConnection` know Sentry.
-- **Consent.** `DiagnosticsService` starts Sentry only after a yes. The app asks after the first workout. The switch is in Settings > Privacy. [PRIVACY.md](PRIVACY.md) says what is sent. Change it together with the lists. When more is sent than before, raise `PrivacyConstants.diagnosticsVersion`, and everyone who agreed is asked again.
+- **Consent.** `DiagnosticsService` starts Sentry only after a yes. The app asks after the first workout. The switch is in Settings > Privacy. [PRIVACY.md](PRIVACY.md) and [PRIVACY.ru.md](PRIVACY.ru.md) say what is sent. Change them together with the lists. When more is sent than before, raise `PrivacyConstants.diagnosticsVersion`, and everyone who agreed is asked again.
+- **Countries.** In the App Stores of `PrivacyConstants.countriesWithoutDiagnostics` the app neither asks nor sends. Until the App Store has told the country, Sentry does not start.
 - **Address.** Create `Sentry.local.xcconfig` beside the project with `SENTRY_DSN = <key>@<host>/<project>`, without `https://`. Git ignores the file. Without it the app sends nothing and does not ask.
 - **Settings of the Sentry project.** Security & Privacy: prevent storing of IP addresses, data scrubber on, and an advanced rule that removes anything from `$user.geo.**`. Without the rule Sentry adds the city and the country it works out from the connection.
 - **Readable crashes.** Sentry needs the debug symbols of every released build. After archiving, with the [Sentry CLI](https://cli.sentry.dev/getting-started/) and its token in `SENTRY_AUTH_TOKEN`:
@@ -204,6 +205,8 @@ PocketRep is a personal portfolio project, not a medical device and not medical 
 - **Starting weights:** one source is the data of "Long-term time-course of strength adaptation to minimal dose resistance training" by James Steele, James Fisher, Jürgen Giessing, Patroklos Androulakis-Korakakis, Milo Wolf, Bram Kroeske and Rob Reuters, with training logs of fit20 International BV ([OSF](https://osf.io/jn6ay/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Changes: only percentiles of first sessions were calculated for this app, and the data itself is not here. The authors have not reviewed or endorsed the app. All sources are in `StartingWeights.json`.
 - **Rules:** the sources are listed in the app under "Sources", and in the JSON files of `Resources/TrainingData`.
 - **The two models:** data and licences are in the [README of PocketRepAI](https://github.com/KseniiaZharikova9/PocketRepAI#data-and-credits). The 1,219 articles behind the choice of exercises are credited in its [ProgrammeSources.csv](https://github.com/KseniiaZharikova9/PocketRepAI/blob/2.0.0/ProgrammeSources.csv).
+
+The same credits are in the app under Settings > Licences. `SentryLicence.txt` holds the licence texts of Sentry 9.38.0: replace it when the package is updated.
 
 The raw research data and the training scripts are not in this repository.
 

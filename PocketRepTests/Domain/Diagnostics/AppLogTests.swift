@@ -52,7 +52,8 @@ struct AppLogTests {
     @Test func theAppStartsWithoutAProblem() {
         let logger = RecordingLogger()
         _ = AppDependencies.make(
-            language: .test(), diagnostics: DiagnosticsService(connection: nil, store: FakeConsentStore()), logger: logger
+            language: .test(), diagnostics: DiagnosticsService(connection: nil, store: FakeConsentStore(), countries: FakeStoreCountry()),
+            logger: logger
         ) { FakeRepository() }
         #expect(logger.problems.isEmpty)
     }

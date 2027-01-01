@@ -5,6 +5,8 @@ import Observation
 protocol LanguageStoring {
     /// Nil when the user never chose a language for this app.
     func load() -> String?
+    /// The first language of the phone.
+    func loadPhoneLanguage() -> String?
     func save(_ identifier: String)
 }
 
@@ -16,6 +18,8 @@ struct SystemLanguageStore: LanguageStoring {
 
     /// Reads only the app's own value. The plain key would also return the languages of the phone.
     func load() -> String? { (defaults.persistentDomain(forName: domain)?[StorageKeys.appLanguages] as? [String])?.first }
+    /// The same key without a choice for this app returns the list of the phone.
+    func loadPhoneLanguage() -> String? { defaults.stringArray(forKey: StorageKeys.appLanguages)?.first }
     func save(_ identifier: String) { defaults.set([identifier], forKey: StorageKeys.appLanguages) }
 }
 
@@ -52,7 +56,7 @@ final class LanguageService {
         self.store = store
         self.units = units
         weightUnit = units?.load() ?? .kilograms
-        current = store.load().flatMap(AppLanguage.init(identifier:)) ?? .english
+        current = (store.load() ?? store.loadPhoneLanguage()).flatMap(AppLanguage.init(identifier:)) ?? .english
         // Settings should show what the app shows.
         store.save(current.rawValue)
     }

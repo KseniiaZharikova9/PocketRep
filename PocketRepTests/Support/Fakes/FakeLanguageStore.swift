@@ -6,8 +6,13 @@ import OSLog
 @MainActor
 final class FakeLanguageStore: LanguageStoring {
     private(set) var saved: String?
-    init(_ saved: String? = nil) { self.saved = saved }
+    private let phoneLanguage: String?
+    init(_ saved: String? = nil, phoneLanguage: String? = nil) {
+        self.saved = saved
+        self.phoneLanguage = phoneLanguage
+    }
     func load() -> String? { saved }
+    func loadPhoneLanguage() -> String? { phoneLanguage }
     func save(_ identifier: String) { saved = identifier }
 }
 

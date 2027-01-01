@@ -61,6 +61,8 @@ struct MainTabView: View {
             workoutCoordinator.languageChanged()
             Task { await store.setWeightUnit(dependencies.language.weightUnit) }
         }
+        // The country can become known after the workouts are loaded.
+        .onChange(of: dependencies.diagnostics.isAvailable) { askAboutDiagnostics() }
         .sheet(isPresented: $asksAboutDiagnostics, onDismiss: declineWithoutAnswer) {
             DiagnosticsQuestionView {
                 dependencies.diagnostics.answer($0)

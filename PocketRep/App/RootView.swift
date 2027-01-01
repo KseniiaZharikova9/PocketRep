@@ -32,6 +32,7 @@ struct RootView: View {
         .task { await coordinator.start() }
         .onChange(of: coordinator.phase) { if coordinator.phase == .onboarding { sessions.close() } }
         .task { await dependencies.movementModel.load() }
+        .task { await dependencies.diagnostics.checkCountry() }
         .alert(Text(.alertTitle), isPresented: hasError, presenting: coordinator.error) { _ in
             Button(.alertDismiss, role: .cancel) {}
         } message: { error in

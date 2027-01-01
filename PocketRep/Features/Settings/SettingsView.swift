@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Everything about the app and the user that is not a workout. The only place for it.
 struct SettingsView: View {
-    private enum Route: Hashable { case sources, privacy }
+    private enum Route: Hashable { case sources, privacy, licences }
 
     let store: TrainingStore
     let catalog: ExerciseCatalog
@@ -41,6 +41,8 @@ struct SettingsView: View {
                     NavigationLink(value: Route.privacy) { SettingsRow(title: .privacyTitle) }.elementID(.privacy)
                     Divider()
                     NavigationLink(value: Route.sources) { SettingsRow(title: .sourcesTitle) }.elementID(.sources)
+                    Divider()
+                    NavigationLink(value: Route.licences) { SettingsRow(title: .licencesTitle) }.elementID(.licences)
                 }
                 .buttonStyle(.plain)
                 .padding(.vertical, -Spacing.small)
@@ -59,6 +61,7 @@ struct SettingsView: View {
                 switch route {
                 case .sources: SourcesView().logsScreen(.sources)
                 case .privacy: PrivacyView()
+                case .licences: LicencesView().logsScreen(.licences)
                 }
             }
             .toolbar {

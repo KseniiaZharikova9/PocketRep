@@ -33,7 +33,8 @@
         }
 
         @MainActor private var diagnostics: DiagnosticsService {
-            DiagnosticsService(connection: asksAboutDiagnostics ? NoConnection() : nil, store: NoAnswerYet())
+            DiagnosticsService(
+                connection: asksAboutDiagnostics ? NoConnection() : nil, store: NoAnswerYet(), countries: SampleCountry())
         }
 
         @MainActor private func openStore() async throws -> any TrainingRepository {
@@ -151,9 +152,16 @@
         func save(_ isAllowed: Bool) {}
     }
 
+    private struct SampleCountry: StoreCountryReading {
+        private static let code = "GEO"
+        func lastKnown() -> String? { Self.code }
+        func current() async -> String? { Self.code }
+    }
+
     private struct ChosenLanguage: LanguageStoring {
         let identifier: String
         func load() -> String? { identifier }
+        func loadPhoneLanguage() -> String? { nil }
         func save(_ identifier: String) {}
     }
 #endif

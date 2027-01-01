@@ -5957,19 +5957,19 @@
       }
     },
     "privacy.nothingSent" : {
-      "comment" : "Shown when this build has no service for diagnostics.",
+      "comment" : "Shown when this build has no service for diagnostics, or the country of the user gets none.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This version sends no diagnostics."
+            "value" : "No diagnostics are sent."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Эта версия не отправляет диагностику."
+            "value" : "Диагностика не отправляется."
           }
         }
       }
@@ -7493,6 +7493,235 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Источники"
+          }
+        }
+      }
+    },
+    "licences.title" : {
+      "comment" : "Button and title of the screen with credits and licences.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licences"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лицензии"
+          }
+        }
+      }
+    },
+    "licences.notEndorsed" : {
+      "comment" : "Above the list of credits.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PocketRep uses the work of other people. They have not reviewed or endorsed the app."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PocketRep использует работу других людей. Они не проверяли и не одобряли приложение."
+          }
+        }
+      }
+    },
+    "licences.trainingLogsTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Training logs"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Журналы тренировок"
+          }
+        }
+      }
+    },
+    "licences.trainingLogsCredit" : {
+      "comment" : "The title of the work and the names stay as published.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Long-term time-course of strength adaptation to minimal dose resistance training”. James Steele, James Fisher, Jürgen Giessing, Patroklos Androulakis-Korakakis, Milo Wolf, Bram Kroeske, Rob Reuters. Logs of fit20 International BV. Our changes: we calculated percentiles of first workouts for the starting weights, and chose the settings of the model that learns from your workouts. The logs themselves are not in the app."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Long-term time-course of strength adaptation to minimal dose resistance training”. Авторы: James Steele, James Fisher, Jürgen Giessing, Patroklos Androulakis-Korakakis, Milo Wolf, Bram Kroeske, Rob Reuters. Журналы компании fit20 International BV. Что изменили мы: посчитали перцентили первых тренировок для стартовых весов и подобрали настройки модели, которая учится на ваших тренировках. Самих журналов в приложении нет."
+          }
+        }
+      }
+    },
+    "licences.articlesTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Research articles"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Научные статьи"
+          }
+        }
+      }
+    },
+    "licences.articlesCredit" : {
+      "comment" : "Same number as in sources.exerciseChoice.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The model that chooses exercises learned from strength programs in 1,219 open articles. We took only the exercises, sex, age and training level from them. The list names every article and its licence."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Модель, которая подбирает упражнения, обучена на силовых программах из 1219 открытых статей. Мы взяли из них только упражнения, пол, возраст и уровень подготовки. В списке указаны все статьи и лицензия каждой."
+          }
+        }
+      }
+    },
+    "licences.figureTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Figure in the animations"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фигура в анимациях"
+          }
+        }
+      }
+    },
+    "licences.figureCredit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The body comes from MakeHuman and MPFB. We made the movements and the machines ourselves."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тело взято из MakeHuman и MPFB. Движения и тренажёры мы сделали сами."
+          }
+        }
+      }
+    },
+    "licences.sentryTitle" : {
+      "comment" : "Name of the service. The same in every language.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sentry"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sentry"
+          }
+        }
+      }
+    },
+    "licences.sentryCredit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The code that sends reports about crashes, if you agree to it. It includes the work of others, named in the full text."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код, который отправляет отчёты о сбоях, если вы согласились. В него входит работа других авторов, они названы в полном тексте."
+          }
+        }
+      }
+    },
+    "licences.fullText" : {
+      "comment" : "Opens the licence inside the app. The licence is in English.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full text of the licences"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Полный текст лицензий на английском"
+          }
+        }
+      }
+    },
+    "licences.attribution" : {
+      "comment" : "Link to the licence.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licence: CC BY 4.0"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лицензия: CC BY 4.0"
+          }
+        }
+      }
+    },
+    "licences.publicDomain" : {
+      "comment" : "Link to the licence.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licence: CC0 1.0"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лицензия: CC0 1.0"
           }
         }
       }
