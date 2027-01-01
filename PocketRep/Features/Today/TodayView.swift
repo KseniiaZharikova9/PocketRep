@@ -85,8 +85,8 @@ struct TodayView: View {
                     loadReduction: loadReduction, reasons: workoutBuilder.reasons(for: day, plan: store.plan, loadReduction: loadReduction),
                     store: store, workoutBuilder: workoutBuilder, now: now)
             }
-            if loadReduction?.isReturn != true {
-                RecoveryNote(day: day, store: store, workoutBuilder: workoutBuilder, workoutCoordinator: workoutCoordinator, now: now)
+            if loadReduction?.isReturn != true, workoutBuilder.recovery.advisesRest(before: day, history: store.workouts, now: now) {
+                Note(text: .recoveryRestFirst)
             }
         } else {
             BlockDoneCard(

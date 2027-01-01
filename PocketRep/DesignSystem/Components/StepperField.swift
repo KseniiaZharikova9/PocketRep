@@ -36,7 +36,6 @@ struct StepperField: View {
             VStack(alignment: .leading) {
                 Button(action: startTyping) {
                     Text(value).font(Typography.mainValue).lineLimit(1).contentTransition(.numericText())
-                        .underline(pattern: .dot)
                         .contentShape(.rect)
                 }
                 .buttonStyle(.plain)

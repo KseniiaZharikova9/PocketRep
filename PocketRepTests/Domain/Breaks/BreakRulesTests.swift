@@ -159,17 +159,16 @@ struct BreakRulesTests {
         let user = try await TrainingScenario(
             repository: try SwiftDataTrainingRepository.inMemory(),
             plan: try .sample(UserProfile(experience: .intermediate, daysPerWeek: 4)))
-        func advice(_ day: Int) throws -> RecoveryRules.Advice? {
-            let days = user.store.plan.schedule.days
-            return workoutBuilder.recovery.advice(
-                for: try #require(days.first { $0.id == day }), others: days, history: user.store.workouts, now: user.date)
+        func advisesRest(_ day: Int) throws -> Bool {
+            workoutBuilder.recovery.advisesRest(
+                before: try #require(user.store.plan.schedule.days.first { $0.id == day }), history: user.store.workouts, now: user.date)
         }
         _ = try await user.train()
         user.wait(-2 * 86_400)
-        #expect(try advice(2) == nil)
-        #expect(try advice(3) == .instead(user.store.plan.schedule.days[1]))
+        #expect(try !advisesRest(2))
+        #expect(try advisesRest(3))
         user.wait(86_400)
-        #expect(try advice(3) == nil)
+        #expect(try !advisesRest(3))
     }
 
     /// A year with random missed days. Nothing gets lost and no weight jumps after a break.

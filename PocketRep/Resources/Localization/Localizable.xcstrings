@@ -6705,42 +6705,6 @@
         }
       }
     },
-    "recovery.instead" : {
-      "comment" : "Used in the app as: recovery.instead",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You trained these muscles less than two days ago. Another day of your plan fits better today."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Эти мышцы работали меньше двух дней назад. Сегодня лучше подойдёт другой день плана."
-          }
-        }
-      }
-    },
-    "recovery.openDay" : {
-      "comment" : "Used in the app as: recovery.openDay",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Do day %(day)lld today"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сделать сегодня день %(day)lld"
-          }
-        }
-      }
-    },
     "recovery.restFirst" : {
       "comment" : "Used in the app as: recovery.restFirst",
       "extractionState" : "manual",
