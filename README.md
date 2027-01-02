@@ -133,7 +133,7 @@ Open `PocketRep.xcodeproj` in Xcode 27 or later, choose the scheme `PocketRep` a
 
 - **⌘R** runs the app. For a real iPhone, create `Signing.local.xcconfig` beside the project with `DEVELOPMENT_TEAM = <your team ID>`, and use a bundle identifier of your own.
 - **⌘U** runs the unit tests and the tap tests. The tap tests are slow: they go through whole workouts in both languages.
-- **On GitHub** every push to any branch runs all tests (`.github/workflows/tests.yml`). `gh run download <run> -p 'screens-*'` gets pictures of the screens, and `results-*` has the result bundles for Xcode.
+- **On GitHub** every push to any branch runs all tests on iOS 27, and the unit tests and half of the tap tests on iOS 26 too (`.github/workflows/tests.yml`). `gh run download <run> -p 'screens-*'` gets pictures of the screens, and `results-*` has the result bundles for Xcode.
 
 <details>
 <summary>Slow tests, five years of training, and a new version of the models</summary>

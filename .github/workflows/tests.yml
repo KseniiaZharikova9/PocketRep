@@ -17,8 +17,6 @@ concurrency:
 env:
   # The newest Xcode whose iOS simulator is also on the runner.
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
-  SIMULATOR: iPhone 18 Pro
-  RUNTIME: com.apple.CoreSimulator.SimRuntime.iOS-27-2
 
 jobs:
   build:
@@ -73,6 +71,9 @@ jobs:
     needs: build
     runs-on: xcode-27
     timeout-minutes: 200
+    env:
+      IOS: ${{ matrix.ios || '27.2' }}
+      SIMULATOR: ${{ matrix.simulator || 'iPhone 18 Pro' }}
     strategy:
       fail-fast: false
       matrix:
@@ -95,6 +96,22 @@ jobs:
             tests: >-
               -only-testing:PocketRepUITests -skip-testing:PocketRepUITests/NavigationTapTests
               -skip-testing:PocketRepUITests/FirstWorkoutTapTests -skip-testing:PocketRepUITests/AdjustTapTests
+          # The oldest major version the app supports. The runner does not have it, so these jobs download it.
+          - name: Unit tests, iOS 26
+            id: unit-ios-26
+            ios: '26.5'
+            simulator: iPhone 17 Pro
+            tests: -only-testing:PocketRepTests
+          - name: Tap tests 1, iOS 26
+            id: taps-1-ios-26
+            ios: '26.5'
+            simulator: iPhone 17 Pro
+            tests: -only-testing:PocketRepUITests/NavigationTapTests -skip-testing:PocketRepUITests/NavigationTapTests/testTwoDays -skip-testing:PocketRepUITests/NavigationTapTests/testThreeDays
+          - name: Tap tests 2, iOS 26
+            id: taps-2-ios-26
+            ios: '26.5'
+            simulator: iPhone 17 Pro
+            tests: -only-testing:PocketRepUITests/FirstWorkoutTapTests -only-testing:PocketRepUITests/NavigationTapTests/testTwoDays
     steps:
       # Some unit tests read the sources.
       - uses: actions/checkout@v7
@@ -108,11 +125,27 @@ jobs:
       - name: Unpack the build
         run: tar -xzf build.tar.gz
 
+      - name: Download the older iOS
+        if: matrix.ios
+        timeout-minutes: 45
+        run: |
+          df -h /
+          runtime="com.apple.CoreSimulator.SimRuntime.iOS-${IOS//./-}"
+          if ! xcrun simctl list runtimes available | grep -qF "$runtime"; then
+            xcodebuild -downloadPlatform iOS -buildVersion "$IOS" -architectureVariant arm64
+          fi
+          xcrun simctl list runtimes
+          if ! xcrun simctl list devices available -j | jq -e --arg runtime "$runtime" 'any(.devices[$runtime][]?; .name == env.SIMULATOR)' > /dev/null; then
+            xcrun simctl create "$SIMULATOR" "$SIMULATOR" "$runtime"
+          fi
+          df -h /
+
       # A simulator that has just started keeps the small runner so busy that the tap tests cannot begin.
       - name: Start the simulator and let it settle
         timeout-minutes: 30
         run: |
-          id=$(xcrun simctl list devices available -j | jq -r '.devices[env.RUNTIME][] | select(.name == env.SIMULATOR) | .udid' | head -1)
+          runtime="com.apple.CoreSimulator.SimRuntime.iOS-${IOS//./-}"
+          id=$(xcrun simctl list devices available -j | jq -r --arg runtime "$runtime" '.devices[$runtime][] | select(.name == env.SIMULATOR) | .udid' | head -1)
           echo "SIMULATOR_ID=$id" >> "$GITHUB_ENV"
           xcrun simctl boot "$id"
           xcrun simctl bootstatus "$id"
@@ -143,7 +176,7 @@ jobs:
           exit 1
 
       - name: Photograph every screen
-        if: ${{ !cancelled() && matrix.id == 'unit' }}
+        if: ${{ !cancelled() && startsWith(matrix.id, 'unit') }}
         timeout-minutes: 30
         env:
           TEST_RUNNER_DESIGN_DIR: ${{ github.workspace }}/screens
@@ -156,7 +189,7 @@ jobs:
             | tee screens.log | xcbeautify --renderer github-actions
 
       - name: Collect the pictures of the tap tests
-        if: ${{ !cancelled() && matrix.id != 'unit' }}
+        if: ${{ !cancelled() && !startsWith(matrix.id, 'unit') }}
         run: |
           [ -d Result.xcresult ] || exit 0
           mkdir -p screens
