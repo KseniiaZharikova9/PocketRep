@@ -42,7 +42,7 @@ PocketRep is a personal portfolio project. It is not in the App Store, so to try
 
 **Stack:** Swift 6 language mode, SwiftUI, Observation, SwiftData in a `@ModelActor` with versioned migrations, Swift Charts, Live Activities, Swift Testing. The only dependencies are [PocketRepAI](https://github.com/KseniiaZharikova9/PocketRepAI) and the [Sentry SDK](https://github.com/getsentry/sentry-cocoa) (MIT).
 
-**Start:** open `PocketRep.xcodeproj` in Xcode 27 or later, choose the scheme `PocketRep` and an iPhone simulator with iOS 27, and press **⌘R**. The details are under [Run and test](#run-and-test).
+**Start:** open `PocketRep.xcodeproj` in Xcode 27 or later, choose the scheme `PocketRep` and an iPhone simulator with iOS 26 or later, and press **⌘R**. The details are under [Run and test](#run-and-test).
 
 **The two models** are in a package of their own, [PocketRepAI](https://github.com/KseniiaZharikova9/PocketRepAI). One chooses the exercises of a new plan and puts the choices for a swap in order, after the same movement. The other only records its forecast beside every result and changes nothing: all weights come from the rules. The README there says what they do and do not do, and the [list of versions](https://github.com/KseniiaZharikova9/PocketRepAI/blob/main/CHANGELOG.md) what each model learned from.
 
@@ -129,7 +129,7 @@ Some saved names are older than the names in the code: the class `StoredProgram`
 
 ## Run and test
 
-Open `PocketRep.xcodeproj` in Xcode 27 or later, choose the scheme `PocketRep` and an iPhone simulator with iOS 27.
+Open `PocketRep.xcodeproj` in Xcode 27 or later, choose the scheme `PocketRep` and an iPhone simulator with iOS 26 or later.
 
 - **⌘R** runs the app. For a real iPhone, create `Signing.local.xcconfig` beside the project with `DEVELOPMENT_TEAM = <your team ID>`, and use a bundle identifier of your own.
 - **⌘U** runs the unit tests and the tap tests. The tap tests are slow: they go through whole workouts in both languages.
