@@ -7,7 +7,7 @@ extension View {
             .controlSize(.large)
             .buttonSizing(.flexible)
             .foregroundStyle(Palette.onAccent)
-            .solidCapsule()
+            .modifier(PrimaryActionSurface())
     }
 
     /// The main button on the light card: black, full width.
@@ -36,6 +36,18 @@ extension View {
         // The buttons have their own surface. The effect would draw a strip behind them and blur a bright card into a glow.
         .scrollEdgeEffectHidden(for: .bottom)
     }
+}
+
+/// The glass of a disabled button is light grey on iOS 27 and almost clear on iOS 26, where its dark text needs a lighter surface.
+private struct PrimaryActionSurface: ViewModifier {
+    @Environment(\.isEnabled) private var isEnabled
+
+    private var surface: Color {
+        if #available(iOS 27, *) { return Palette.card }
+        return isEnabled ? Palette.card : Palette.unavailableAction
+    }
+
+    func body(content: Content) -> some View { content.background(surface, in: .capsule) }
 }
 
 private struct FocusCardButtonStyle: ButtonStyle {

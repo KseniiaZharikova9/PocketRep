@@ -17,5 +17,7 @@ enum Palette {
     static let onAccentGuide = Color(.onAccentGuide)
     /// A switch that is on. Grey enough for its white knob to stand out.
     static let switchOn = Color(.switchOn)
+    /// Behind a main button that is disabled, where its glass lets the background through.
+    static let unavailableAction = Color(.unavailableAction)
     static let error = Color.red
 }
