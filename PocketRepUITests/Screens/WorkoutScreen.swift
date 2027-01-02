@@ -33,7 +33,12 @@ struct WorkoutScreen {
     func doAllSets() {
         let steps: [ElementID] = [.firstSetAnswer(Self.usualAnswer), .setDone, .nextExercise]
         for _ in 0..<Self.mostTaps where !app.exists(.skipWalk) {
-            if let step = steps.first(where: app.exists) { app.tap(step) }
+            if let step = steps.first(where: app.exists) {
+                app.tap(step)
+            } else if app.exists(.skipRest) {
+                // The question about the middle set is left open. It goes away with the rest.
+                app.tapInFront(.skipRest)
+            }
         }
         app.wait(for: .skipWalk)
     }
