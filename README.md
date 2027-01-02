@@ -12,7 +12,7 @@ Anyone who starts at the gym has the same three questions: what should I do, how
 
 ## What it does
 
-- **Builds your program.** From your age, weight, height, sex, goal and experience it makes a plan for an ordinary gym, with two to five days a week.
+- **Builds your program.** Two short screens ask for your age, weight, height, sex, goal and experience. You pick the weekdays, two to five of them, and full body or a split where both fit. From this the app makes a plan for an ordinary gym.
 - **Gives you a weight from day one.** Every exercise with weights starts with a careful estimate, in kilograms or pounds. One question after the first working set corrects it.
 - **Leads the workout.** You see each set with its weight, a moving picture of the exercise, a short technique tip and a rest timer. An easy treadmill walk opens and closes every session.
 - **Works from the Lock Screen.** Finish a set, pause or add rest without opening the app.
