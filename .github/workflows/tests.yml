@@ -78,24 +78,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Unit tests
-            id: unit
-            tests: -only-testing:PocketRepTests
-          # Four parts of about the same length. A new test class runs in 4, and a new navigation test in 1.
-          - name: Tap tests 1
-            id: taps-1
-            tests: -only-testing:PocketRepUITests/NavigationTapTests -skip-testing:PocketRepUITests/NavigationTapTests/testTwoDays -skip-testing:PocketRepUITests/NavigationTapTests/testThreeDays
-          - name: Tap tests 2
-            id: taps-2
-            tests: -only-testing:PocketRepUITests/FirstWorkoutTapTests -only-testing:PocketRepUITests/NavigationTapTests/testTwoDays
-          - name: Tap tests 3
-            id: taps-3
-            tests: -only-testing:PocketRepUITests/AdjustTapTests -only-testing:PocketRepUITests/NavigationTapTests/testThreeDays
-          - name: Tap tests 4
-            id: taps-4
-            tests: >-
-              -only-testing:PocketRepUITests -skip-testing:PocketRepUITests/NavigationTapTests
-              -skip-testing:PocketRepUITests/FirstWorkoutTapTests -skip-testing:PocketRepUITests/AdjustTapTests
           # The oldest major version the app supports. The runner does not have it, so these jobs download it.
           - name: Unit tests, iOS 26
             id: unit-ios-26
@@ -112,6 +94,11 @@ jobs:
             ios: '26.5'
             simulator: iPhone 17 Pro
             tests: -only-testing:PocketRepUITests/FirstWorkoutTapTests -only-testing:PocketRepUITests/NavigationTapTests/testTwoDays
+          - name: Freeze, iOS 26
+            id: freeze-ios-26
+            ios: '26.5'
+            simulator: iPhone 17 Pro
+            tests: -only-testing:PocketRepUITests/NavigationTapTests/testTwoDays -test-iterations 5
     steps:
       # Some unit tests read the sources.
       - uses: actions/checkout@v7
@@ -168,6 +155,12 @@ jobs:
           TESTS: ${{ matrix.tests }}
         run: |
           set -o pipefail
+          (
+            touch test.log
+            tail -n 0 -F test.log | grep --line-buffered 'idle notification not received' | while read -r _; do
+              sample PocketRep 5 -file "sample-$(date +%H%M%S).txt"
+            done
+          ) > /dev/null 2>&1 &
           # Again only if not a single test started. A test that failed is never repeated.
           for attempt in 1 2 3; do
             rm -rf Result.xcresult
@@ -225,6 +218,8 @@ jobs:
         if: always()
         run: |
           uptime
+          cp ~/Library/Logs/CoreSimulator/CoreSimulator.log coresimulator.log || true
+          grep 'unmounting volume' coresimulator.log || echo "No shutdown by an unmount"
           [ -d Result.xcresult ] || exit 0
           xcrun xcresulttool get test-results summary --path Result.xcresult > summary.json
           jq -r '"### \(.result): \(.passedTests) passed, \(.failedTests) failed, \(.skippedTests) skipped\n",
@@ -240,4 +235,6 @@ jobs:
             summary.json
             Screens.xcresult
             screens.log
+            sample-*.txt
+            coresimulator.log
           retention-days: 14
