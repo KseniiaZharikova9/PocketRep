@@ -132,9 +132,15 @@ jobs:
           df -h /
           runtime="com.apple.CoreSimulator.SimRuntime.iOS-${IOS//./-}"
           if ! xcrun simctl list runtimes available | grep -qF "$runtime"; then
-            xcodebuild -downloadPlatform iOS -buildVersion "$IOS" -architectureVariant arm64
+            # Installed from a file. What the system downloads for itself is registered again every ten minutes on these virtual Macs,
+            # and each time the running simulator is shut down.
+            xcodebuild -downloadPlatform iOS -buildVersion "$IOS" -architectureVariant arm64 -exportPath "$RUNNER_TEMP/runtime" | tail -3
+            ls -l "$RUNNER_TEMP/runtime"
+            xcodebuild -importPlatform "$(find "$RUNNER_TEMP/runtime" -mindepth 1 -maxdepth 1 | head -1)"
+            rm -rf "$RUNNER_TEMP/runtime"
           fi
           xcrun simctl list runtimes
+          xcrun simctl runtime list
           if ! xcrun simctl list devices available -j | jq -e --arg runtime "$runtime" 'any(.devices[$runtime][]?; .name == env.SIMULATOR)' > /dev/null; then
             xcrun simctl create "$SIMULATOR" "$SIMULATOR" "$runtime"
           fi
